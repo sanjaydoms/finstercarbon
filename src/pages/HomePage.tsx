@@ -7,7 +7,6 @@ import { Engineering } from "../components/Engineering";
 import { BrandStatement } from "../components/BrandStatement";
 import { Capabilities } from "../components/Capabilities";
 import { Partnerships } from "../components/Partnerships";
-import { Testimonials } from "../components/Testimonials";
 import { FinalCta } from "../components/FinalCta";
 
 export function HomePage() {
@@ -31,8 +30,7 @@ export function HomePage() {
       <Capabilities />
       {/* 7. Partnerships */}
       <Partnerships />
-      {/* 8. Customer Testimonials */}
-      <Testimonials />
+      {/* 8. Customer Testimonials: removed until the client supplies real, approved testimonials */}
       {/* 9. Contact (Final CTA) */}
       <FinalCta />
     </>

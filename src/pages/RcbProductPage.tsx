@@ -95,37 +95,37 @@ export function RcbProductPage() {
   const appData = {
     rubber: {
       tagline: "Built for Demanding Rubber Formulations",
-      desc: "Recovered carbon black can be incorporated into selected industrial rubber compounds as a reinforcing or semi-reinforcing filler, delivering high tensile endurance, dynamic resilience, and cost efficiency.",
+      desc: "Recovered carbon black (rCB), derived from end-of-life tyre pyrolysis, is a sustainable, semi-reinforcing filler used to replace or blend with virgin carbon black. It improves tensile strength, abrasion resistance and durability, with UV resistance, in tyres, conveyor belts, sealants and moulded rubber goods.",
       primaryApplications: [
-        { name: "Tyres & Retreading", detail: "Inner liners, carcass plies, apex, and tread base compounds." },
-        { name: "Industrial Conveyor Belting", detail: "Abrasion-resistant cover sheets and inter-ply skim rubbers." },
-        { name: "Rubber Fenders & Marine Bumpers", detail: "Heavy-duty harbour bumpers and maritime impact absorption." },
-        { name: "Moulded & Extruded Goods", detail: "Weatherstrips, grommets, automotive mounts, and architectural gaskets." },
-        { name: "Oil Seals & High-Torque Gaskets", detail: "Dimensional stability under compressive mechanical loads." },
-        { name: "Footwear Outsoles & Soling", detail: "Dense polymer matrices requiring uniform black jetness." }
+        { name: "Tyres", detail: "Reinforcing filler that blends with or replaces virgin carbon black." },
+        { name: "Tubes", detail: "Strength and durability with a lower carbon footprint." },
+        { name: "Conveyor Belts", detail: "Abrasion resistance for demanding duty." },
+        { name: "Rubber Fenders", detail: "Durable, impact-absorbing rubber compounds." },
+        { name: "Oil Seals", detail: "Consistent quality for sealing components." },
+        { name: "Gaskets", detail: "Strength and durability in sealing goods." },
+        { name: "Rubber Profiles", detail: "Black reinforcement for extruded profiles." },
+        { name: "Moulded & Extruded Rubber Products", detail: "Improved processing characteristics and consistent quality." }
       ],
       substitutionRate: "Up to 25% – 100% substitution of N660 / N774 virgin furnace grades depending on compound specs."
     },
     plastics: {
       tagline: "Circular Black Pigment & UV Stabilisation",
-      desc: "Designed as an engineered circular pigment and functional filler for plastics compounding, masterbatches, and extruded technical polymer systems requiring uniform jetness and thermal stability.",
+      desc: "Used in the plastics industry as a sustainable, cost-effective filler and pigment. Our rCB gives deep black colour, UV stabilisation, and antistatic and conductive properties to plastic products such as containers, films and pipes.",
       primaryApplications: [
-        { name: "Black Masterbatch Production", detail: "Cost-effective pigment concentrates for LDPE, HDPE, and PP carriers." },
-        { name: "Agricultural Mulch & Silage Films", detail: "High opacity and UV absorption for prolonged outdoor weathering." },
-        { name: "Technical Extruded Pipes", detail: "Irrigation tubing, drainage profiles, and non-pressure conduit systems." },
-        { name: "Industrial Crates & Injection Parts", detail: "High-impact packaging containers, pallets, and automotive trim." },
-        { name: "Conductive & Anti-Static Polymers", detail: "Electrical volume resistivity modulation in secondary polymer matrices." }
+        { name: "Black Masterbatch", detail: "Deep black pigmentation with consistent quality." },
+        { name: "PVC Pipes", detail: "UV protection that extends product lifespan." },
+        { name: "PVC Compounds", detail: "Black colourant with antistatic and conductive properties." },
+        { name: "Reprocess Granules", detail: "Supports circular economy initiatives." }
       ],
       substitutionRate: "Complete or partial replacement of standard utility pigment blacks in masterbatch recipes."
     },
     coatings: {
       tagline: "Industrial Primers, Sealants & Protective Mastics",
-      desc: "Provides consistent tinting strength, anti-corrosive barrier performance, and viscosity control across protective industrial primers, asphalt emulsions, and automotive underbody coatings.",
+      desc: "Carbon black is a key pigment and performance additive in protective, decorative and functional finishes. Finster Black's rCB is a high-quality black pigment and functional additive for paints, inks and coatings, giving intense colour, UV resistance and improved durability.",
       primaryApplications: [
-        { name: "Automotive Underbody Coatings", detail: "Chip-resistant mastic layers and acoustic barrier formulations." },
-        { name: "Industrial Protective Primers", detail: "Steel anti-corrosion maintenance primers and workshop coaters." },
-        { name: "Asphalt Sealers & Bituminous Coatings", detail: "Roof waterproofing membranes and pavement preservation mastics." },
-        { name: "Architectural Joint Sealants", detail: "Polyurethane and polysulfide joint filling compounds." }
+        { name: "Paints", detail: "Deep, rich black colour and superior UV absorption." },
+        { name: "Inks", detail: "Good dispersion properties in various binders." },
+        { name: "Coatings", detail: "Enhanced scratch resistance; cost-effective, environmentally friendly pigment source." }
       ],
       substitutionRate: "Direct inclusion for pigmentary tinting and rheological reinforcement."
     }
@@ -153,7 +153,7 @@ export function RcbProductPage() {
     },
     {
       q: "How is rCB different from virgin carbon black?",
-      a: "Virgin carbon black is manufactured via the partial combustion of virgin petroleum or coal tar feedstocks, generating up to 2.5–3.0 kg of direct CO2 emissions per kilogram produced. In contrast, Finster rCB is recovered from existing end-of-life rubber materials without burning virgin oil, reducing lifecycle greenhouse gas emissions by up to 80% while offering comparable reinforcing properties in selected rubber and plastic formulations."
+      a: "Virgin carbon black is manufactured via the partial combustion of virgin petroleum or coal tar feedstocks, generating up to 2.5–3.0 kg of direct CO2 emissions per kilogram produced. In contrast, Finster rCB is recovered from existing end-of-life rubber materials without burning virgin oil, reducing CO2 emissions by 85% compared with virgin carbon black production, while offering comparable reinforcing properties in selected rubber and plastic formulations."
     },
     {
       q: "Which industries use recovered carbon black?",
@@ -169,7 +169,7 @@ export function RcbProductPage() {
     },
     {
       q: "Is recovered carbon black a truly sustainable material?",
-      a: "Yes. By transforming discarded tyres—an urgent global waste hazard—into secondary carbon, rCB diverts valuable elastomers from landfills and scrap piles, prevents spontaneous landfill fires, and enables closed-loop circular manufacturing with up to 80% lower lifecycle carbon emissions compared to virgin furnace black."
+      a: "Yes. By transforming discarded tyres—an urgent global waste hazard—into secondary carbon, rCB diverts valuable elastomers from landfills and scrap piles, prevents spontaneous landfill fires, and enables closed-loop circular manufacturing with 85% lower CO2 emissions compared to virgin carbon black production."
     },
     {
       q: "How can I request a sample lot or formal quotation?",
@@ -223,7 +223,7 @@ export function RcbProductPage() {
 
             <Reveal delay={0.12}>
               <p className="mt-8 text-lg sm:text-xl text-purple-100/80 max-w-2xl leading-relaxed font-light">
-                A recovered carbon material produced through the continuous pyrolysis of end-of-life tyres, offering a resource-conscious alternative to conventional carbon black for selected industrial applications.
+                Recovered carbon black (rCB) is a sustainable output from the pyrolysis of end-of-life tyres. It serves as a greener alternative to conventional petroleum-based carbon black, offering a lower carbon footprint for reinforcing rubber, plastics and coatings.
               </p>
             </Reveal>
 
@@ -261,7 +261,7 @@ export function RcbProductPage() {
           <Reveal delay={0.24}>
             <div className="mt-16 sm:mt-24 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div>
-                <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">80%+</span>
+                <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">85%</span>
                 <span className="text-xs text-purple-200/60 uppercase tracking-wider font-mono">CO2e Footprint Reduction</span>
               </div>
               <div>
@@ -305,10 +305,10 @@ export function RcbProductPage() {
               <Reveal delay={0.12}>
                 <div className="mt-6 space-y-4 text-[#4b3e5e] text-base sm:text-lg leading-relaxed font-normal">
                   <p>
-                    Recovered Carbon Black (rCB) is obtained through the continuous pyrolysis of end-of-life tyres. The process recovers carbon-rich material that can be further processed and prepared for use in rubber, plastics, paints and coatings.
+                    Recovered Carbon Black (rCB) is a sustainable output from the pyrolysis of end-of-life tyres, and a greener alternative to conventional petroleum-based carbon black. Our rCB serves rubber, plastics, and paints and coatings, maintaining performance while reducing environmental impact.
                   </p>
                   <p>
-                    At Finster Carbon, rCB represents an opportunity to give recovered resources a new industrial purpose while supporting the transition towards more circular material systems.
+                    It reduces carbon footprint, offers cost-effective material solutions, enhances material strength and durability, and contributes to circular economy initiatives. Production is ISO 9001:2015 certified.
                   </p>
                 </div>
               </Reveal>
@@ -317,10 +317,10 @@ export function RcbProductPage() {
               <Reveal delay={0.18}>
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
-                    "Recovered from end-of-life tyre resources.",
-                    "Suitable for selected rubber and polymer formulations.",
-                    "Alternative source of black pigment and filler.",
-                    "Supports circular material utilisation."
+                    "Reduces carbon footprint.",
+                    "Cost-effective material solution.",
+                    "Consistent particle size distribution.",
+                    "Excellent dispersion properties."
                   ].map((highlight, idx) => (
                     <div
                       key={idx}
@@ -471,7 +471,7 @@ export function RcbProductPage() {
                     </li>
                     <li className="flex items-center gap-3">
                       <CheckCircle2 className="w-4 h-4 text-purple-300 flex-shrink-0" />
-                      <span>Up to 80% reduction in direct CO2e emissions</span>
+                      <span>85% reduction in CO2 emissions vs virgin carbon black</span>
                     </li>
                     <li className="flex items-center gap-3">
                       <CheckCircle2 className="w-4 h-4 text-purple-300 flex-shrink-0" />
@@ -486,7 +486,7 @@ export function RcbProductPage() {
 
                 <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-purple-300">
                   <span>SOURCE: End-of-Life Tyres</span>
-                  <span>FOOTPRINT: Up to 80% Lower CO2</span>
+                  <span>FOOTPRINT: 85% Lower CO2</span>
                 </div>
               </div>
             </Reveal>
@@ -1136,7 +1136,7 @@ export function RcbProductPage() {
             <div className="mt-12 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div className="p-6 rounded-2xl bg-white/5 border border-emerald-500/20 backdrop-blur-sm">
                 <Leaf className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
-                <span className="block text-3xl font-extrabold text-white font-mono">~80%</span>
+                <span className="block text-3xl font-extrabold text-white font-mono">85%</span>
                 <span className="text-xs text-emerald-200/70 font-mono uppercase mt-1 block">CO2e Emissions Cut</span>
               </div>
               <div className="p-6 rounded-2xl bg-white/5 border border-emerald-500/20 backdrop-blur-sm">

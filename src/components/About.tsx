@@ -1,7 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
-import { images } from "../data/siteContent";
+import { images, companyStats } from "../data/siteContent";
 
 export function About() {
   return (
@@ -52,11 +52,10 @@ export function About() {
 
             <Reveal delay={0.12}>
               <p className="mt-6 text-base sm:text-[17.5px] leading-relaxed text-purple-200/80">
-                Finster Carbon is committed to advancing resource recovery
-                through industrial capabilities, process-driven operations, and a
-                forward-looking approach to sustainability. We continue to build
-                on the principle that industrial development and responsible
-                resource utilisation should move forward together.
+                Founded in 1957 in the USA and in 2009 in India, we are the
+                world&apos;s largest vertically integrated tyre recycling
+                company. Our fleet collects scrap tyres and converts them into
+                products used in tyre manufacturing.
               </p>
             </Reveal>
 
@@ -74,25 +73,27 @@ export function About() {
               </div>
             </Reveal>
 
-            {/* Industrial Metrics Snapshot */}
+            {/* Company Metrics (from the live finstercarbon.com home page) */}
             <Reveal delay={0.22}>
-              <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 gap-8">
-                <div className="border-l-2 border-white/20 pl-4">
-                  <span className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    Industrial
-                  </span>
-                  <p className="mt-1 text-xs sm:text-sm text-purple-200/70 font-medium">
-                    Precision Operations
-                  </p>
-                </div>
-                <div className="border-l-2 border-[#c084fc]/40 pl-4">
-                  <span className="text-2xl sm:text-3xl font-bold text-[#c084fc] tracking-tight">
-                    Circular
-                  </span>
-                  <p className="mt-1 text-xs sm:text-sm text-purple-200/70 font-medium">
-                    Resource Stewardship
-                  </p>
-                </div>
+              <div className="mt-10 pt-8 border-t border-white/10 grid grid-cols-2 gap-x-8 gap-y-7">
+                {companyStats.map((stat, i) => (
+                  <div
+                    key={stat.label}
+                    className={`border-l-2 pl-4 ${i % 2 ? "border-[#c084fc]/40" : "border-white/20"}`}
+                  >
+                    <span
+                      className={`text-2xl sm:text-3xl font-bold tracking-tight ${i % 2 ? "text-[#c084fc]" : "text-white"}`}
+                    >
+                      {stat.value}
+                    </span>
+                    <p className="mt-1 text-xs sm:text-sm text-white font-semibold">
+                      {stat.label}
+                    </p>
+                    <p className="mt-1 text-xs text-purple-200/70 leading-snug">
+                      {stat.detail}
+                    </p>
+                  </div>
+                ))}
               </div>
             </Reveal>
           </div>

@@ -10,12 +10,19 @@ import { SustainabilityPage } from "./pages/SustainabilityPage";
 import { EventsPage } from "./pages/EventsPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
+import { ProductDetailPage, productDetails, type ProductSlug } from "./pages/ProductDetailPage";
+
+const productSlugs = Object.keys(productDetails) as ProductSlug[];
+const detailSlug = (raw: string) =>
+  productSlugs.find((slug) => raw === `products/${slug}` || raw.startsWith(`products/${slug}#`));
 
 export function App() {
   const [showPreloader, setShowPreloader] = useState<boolean>(true);
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
     const raw = window.location.hash.replace(/^#\/?/, "") || "home";
     if (raw.startsWith("products/rcb") || raw.startsWith("rcb")) return "rcb";
+    const slug = detailSlug(raw);
+    if (slug) return `product:${slug}`;
     return raw;
   });
 
@@ -25,6 +32,8 @@ export function App() {
       // Clean up anchor targets like "#top" or "#specs" on the current page
       if (raw.startsWith("products/rcb") || raw.startsWith("rcb")) {
         setCurrentRoute("rcb");
+      } else if (detailSlug(raw)) {
+        setCurrentRoute(`product:${detailSlug(raw)}`);
       } else if (raw.startsWith("about")) {
         setCurrentRoute("about");
       } else if (raw.startsWith("products")) {
@@ -42,7 +51,7 @@ export function App() {
       }
 
       // If switching to a main page, scroll to top
-      if (raw === "" || raw === "/" || ["about", "products", "rcb", "products/rcb", "sustainability", "events", "blog", "contact"].includes(raw)) {
+      if (raw === "" || raw === "/" || ["about", "products", "rcb", "products/rcb", ...productSlugs.map((slug) => `products/${slug}`), "sustainability", "events", "blog", "contact"].includes(raw)) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     };
@@ -52,6 +61,9 @@ export function App() {
   }, []);
 
   const renderCurrentPage = () => {
+    if (currentRoute.startsWith("product:")) {
+      return <ProductDetailPage slug={currentRoute.slice(8) as ProductSlug} />;
+    }
     switch (currentRoute) {
       case "about":
         return <AboutPage />;

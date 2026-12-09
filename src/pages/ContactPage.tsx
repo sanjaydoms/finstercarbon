@@ -140,8 +140,8 @@ export function ContactPage() {
                     </div>
                     <div>
                       <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Manufacturing Complex</span>
-                      <p className="text-sm font-semibold text-[#240643] mt-0.5">Khalapur Facility</p>
-                      <p className="text-xs text-[#4b3e5e]">Taluka Khalapur, District Raigad, Maharashtra 410203</p>
+                      <p className="text-sm font-semibold text-[#240643] mt-0.5">M/s. Finster Black Pvt. Ltd.</p>
+                      <p className="text-xs text-[#4b3e5e]">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad</p>
                     </div>
                   </div>
                 </div>
@@ -333,7 +333,7 @@ export function ContactPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
                   <span className="text-xs font-mono text-[#c084fc] font-bold">KHALAPUR PLANT GATE</span>
-                  <p className="text-sm text-white font-semibold mt-1">Raigad District, Maharashtra 410203</p>
+                  <p className="text-sm text-white font-semibold mt-1">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad</p>
                 </div>
               </div>
             </div>

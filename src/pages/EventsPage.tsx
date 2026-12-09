@@ -301,6 +301,34 @@ export function EventsPage() {
       </section>
 
       {/* ============================================================== */}
+      {/* 04b. CSR (from the live finstercarbon.com CSR page)            */}
+      {/* ============================================================== */}
+      <section id="csr" className="relative py-24 sm:py-28 bg-[#faf9fc] text-[#240643] scroll-mt-24 border-t border-[#240643]/10">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
+          <Reveal>
+            <SectionLabel tone="dark">CSR</SectionLabel>
+          </Reveal>
+          <Reveal delay={0.06}>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
+              Corporate Social Responsibility
+            </h2>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {["Education & Development", "Vaishali School"].map((title, i) => (
+              <Reveal key={title} delay={0.06 * i}>
+                <div className="h-full p-8 rounded-3xl bg-white border border-[#240643]/10 shadow-sm">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#7c3aed] font-semibold">
+                    CSR Work
+                  </span>
+                  <h3 className="mt-2 text-2xl font-bold leading-snug">{title}</h3>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
       {/* 05. FINAL CTA                                                  */}
       {/* ============================================================== */}
       <section className="relative py-24 sm:py-28 bg-[#7c3aed] text-white text-center">
