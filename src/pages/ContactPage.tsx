@@ -3,21 +3,31 @@ import { ArrowUpRight, Mail, Phone, MapPin, CheckCircle2, Send, Building } from 
 import { Reveal } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
+import { useLeadForm } from "../lib/leads";
+import { LeadFormExtras } from "../components/LeadFormExtras";
 
 export function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const lead = useLeadForm("Contact page");
+  const submitted = lead.status === "sent";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
     product: "Recovered Carbon Black (rCB)",
-    enquiryType: "Technical Specification & CoA",
+    enquiryType: "Technical Specification & Certificate of Analysis",
     message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    lead.send({
+      name: formData.name,
+      email: formData.email,
+      company: formData.company,
+      product: formData.product,
+      enquiryType: formData.enquiryType,
+      message: formData.message,
+    });
   };
 
   return (
@@ -177,14 +187,17 @@ export function ContactPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => setSubmitted(false)}
+                      onClick={() => {
+                        lead.reset();
+                        setFormData({ ...formData, message: "" });
+                      }}
                       className="mt-6 px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold"
                     >
                       Send Another Enquiry
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                  <form onSubmit={handleSubmit} className="relative mt-8 space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label className="block text-xs font-mono uppercase font-semibold text-[#240643] mb-1.5">
@@ -276,11 +289,21 @@ export function ContactPage() {
                       />
                     </div>
 
+                    <LeadFormExtras
+                      tone="light"
+                      consent={lead.consent}
+                      onConsent={lead.setConsent}
+                      trap={lead.trap}
+                      onTrap={lead.setTrap}
+                      error={lead.error}
+                    />
+
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] text-white text-sm font-bold tracking-wider uppercase transition-all duration-300 shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2"
+                      disabled={lead.status === "sending"}
+                      className="w-full py-4 rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] disabled:opacity-60 disabled:cursor-wait text-white text-sm font-bold tracking-wider uppercase transition-all duration-300 shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2"
                     >
-                      <span>Prepare &amp; Submit Enquiry</span>
+                      <span>{lead.status === "sending" ? "Sending…" : "Send Enquiry"}</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </form>

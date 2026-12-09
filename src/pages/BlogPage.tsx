@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLeadForm } from "../lib/leads";
+import { LeadFormExtras } from "../components/LeadFormExtras";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
@@ -6,7 +8,6 @@ import { images } from "../data/siteContent";
 
 export function BlogPage() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [subscribed, setSubscribed] = useState(false);
   const [email, setEmail] = useState("");
 
   const articles = [
@@ -65,10 +66,13 @@ export function BlogPage() {
       ? articles
       : articles.filter((a) => a.category === activeCategory);
 
+  const newsletter = useLeadForm("Newsletter");
+  const subscribed = newsletter.status === "sent";
+
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    setSubscribed(true);
+    newsletter.send({ email });
   };
 
   return (
@@ -264,7 +268,8 @@ export function BlogPage() {
               ✓ Thank you for subscribing to Finster Carbon insights!
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} className="mt-8 flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <form onSubmit={handleSubscribe} className="relative mt-8 max-w-md mx-auto space-y-4">
+              <div className="flex flex-col sm:flex-row gap-3">
               <input
                 type="email"
                 required
@@ -275,10 +280,20 @@ export function BlogPage() {
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] px-7 py-3.5 text-sm font-bold text-white transition-colors"
+                disabled={newsletter.status === "sending"}
+                className="rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] disabled:opacity-60 disabled:cursor-wait px-7 py-3.5 text-sm font-bold text-white transition-colors"
               >
-                Subscribe
+                {newsletter.status === "sending" ? "Subscribing…" : "Subscribe"}
               </button>
+              </div>
+              <LeadFormExtras
+                tone="dark"
+                consent={newsletter.consent}
+                onConsent={newsletter.setConsent}
+                trap={newsletter.trap}
+                onTrap={newsletter.setTrap}
+                error={newsletter.error}
+              />
             </form>
           )}
         </div>

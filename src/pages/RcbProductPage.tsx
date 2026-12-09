@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { useLeadForm } from "../lib/leads";
+import { LeadFormExtras } from "../components/LeadFormExtras";
 
 export function RcbProductPage() {
   // State for interactive Process Step
@@ -29,7 +31,8 @@ export function RcbProductPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // State for Contact Enquiry Form
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const enquiry = useLeadForm("rCB enquiry");
+  const formSubmitted = enquiry.status === "sent";
   const [formData, setFormData] = useState({
     fullName: "",
     workEmail: "",
@@ -42,7 +45,13 @@ export function RcbProductPage() {
 
   // State for TDS Request Modal
   const [showTdsModal, setShowTdsModal] = useState(false);
-  const [tdsSubmitted, setTdsSubmitted] = useState(false);
+  const tds = useLeadForm("rCB datasheet request");
+  const tdsSubmitted = tds.status === "sent";
+  const [tdsEmail, setTdsEmail] = useState("");
+  const closeTds = () => {
+    setShowTdsModal(false);
+    tds.reset();
+  };
 
   const processSteps = [
     {
@@ -1263,7 +1272,10 @@ export function RcbProductPage() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => setFormSubmitted(false)}
+                      onClick={() => {
+                        enquiry.reset();
+                        setFormData({ ...formData, message: "" });
+                      }}
                       className="mt-4 px-6 py-2.5 rounded-full bg-white/10 text-xs font-mono uppercase tracking-wider text-purple-200 hover:text-white"
                     >
                       Submit Another Enquiry
@@ -1273,9 +1285,17 @@ export function RcbProductPage() {
                   <form
                     onSubmit={e => {
                       e.preventDefault();
-                      setFormSubmitted(true);
+                      enquiry.send({
+                        name: formData.fullName,
+                        email: formData.workEmail,
+                        company: formData.company,
+                        product: `rCB – ${formData.application}`,
+                        grade: formData.gradePreference,
+                        volume: formData.estimatedVolume,
+                        message: formData.message,
+                      });
                     }}
-                    className="space-y-5"
+                    className="relative space-y-5"
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
@@ -1387,12 +1407,22 @@ export function RcbProductPage() {
                       />
                     </div>
 
+                    <LeadFormExtras
+                      tone="dark"
+                      consent={enquiry.consent}
+                      onConsent={enquiry.setConsent}
+                      trap={enquiry.trap}
+                      onTrap={enquiry.setTrap}
+                      error={enquiry.error}
+                    />
+
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-full bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#6d28d9] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-900/40"
+                      disabled={enquiry.status === "sending"}
+                      className="w-full py-4 rounded-full bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#6d28d9] disabled:opacity-60 disabled:cursor-wait transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-900/40"
                     >
                       <Send className="w-4 h-4" />
-                      Submit Product Enquiry
+                      {enquiry.status === "sending" ? "Sending…" : "Send Product Enquiry"}
                     </button>
                   </form>
                 )}
@@ -1410,10 +1440,8 @@ export function RcbProductPage() {
           <div className="relative w-full max-w-md rounded-3xl bg-[#120224] border border-white/20 p-8 shadow-2xl text-white">
             <button
               type="button"
-              onClick={() => {
-                setShowTdsModal(false);
-                setTdsSubmitted(false);
-              }}
+              onClick={closeTds}
+              aria-label="Close"
               className="absolute top-5 right-5 text-purple-300 hover:text-white text-lg"
             >
               ✕
@@ -1422,16 +1450,13 @@ export function RcbProductPage() {
             {tdsSubmitted ? (
               <div className="text-center py-6 space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-purple-300 mx-auto" />
-                <h4 className="text-xl font-bold">TDS Document Prepared</h4>
+                <h4 className="text-xl font-bold">Request received</h4>
                 <p className="text-xs text-purple-200/80 leading-relaxed">
-                  The Finster Carbon Recovered Carbon Black (rCB) Technical Data Sheet has been sent to your email.
+                  Our team will email the rCB technical datasheet to {tdsEmail}.
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setShowTdsModal(false);
-                    setTdsSubmitted(false);
-                  }}
+                  onClick={closeTds}
                   className="mt-4 px-6 py-2.5 rounded-full bg-white text-[#120224] text-xs font-bold uppercase"
                 >
                   Close Window
@@ -1446,28 +1471,40 @@ export function RcbProductPage() {
                   Request rCB Specification Sheet
                 </h4>
                 <p className="text-xs text-purple-200/70 mt-2 leading-relaxed">
-                  Enter your work email to receive the complete laboratory ASTM D1765 / D6556 specification guide and safety data.
+                  Enter your work email and our team will send you the rCB technical datasheet.
                 </p>
 
                 <form
                   onSubmit={e => {
                     e.preventDefault();
-                    setTdsSubmitted(true);
+                    tds.send({ email: tdsEmail, product: "rCB technical datasheet" });
                   }}
-                  className="mt-6 space-y-4"
+                  className="relative mt-6 space-y-4"
                 >
                   <input
                     type="email"
                     required
+                    aria-label="Work email"
+                    value={tdsEmail}
+                    onChange={e => setTdsEmail(e.target.value)}
                     placeholder="s.jenkins@company.com"
                     className="w-full px-4 py-3 rounded-xl bg-[#1b0533] border border-white/15 text-white placeholder-purple-300/40 text-sm focus:outline-none focus:border-purple-400"
                   />
+                  <LeadFormExtras
+                    tone="dark"
+                    consent={tds.consent}
+                    onConsent={tds.setConsent}
+                    trap={tds.trap}
+                    onTrap={tds.setTrap}
+                    error={tds.error}
+                  />
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-full bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#6d28d9] transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-900/40"
+                    disabled={tds.status === "sending"}
+                    className="w-full py-3.5 rounded-full bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#6d28d9] disabled:opacity-60 disabled:cursor-wait transition-colors flex items-center justify-center gap-2 shadow-lg shadow-purple-900/40"
                   >
                     <Download className="w-4 h-4" />
-                    Send Technical Datasheet
+                    {tds.status === "sending" ? "Sending…" : "Request Datasheet"}
                   </button>
                 </form>
               </div>
