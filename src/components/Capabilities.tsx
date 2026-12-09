@@ -79,7 +79,7 @@ export function Capabilities() {
                             badgeColors[i % badgeColors.length]
                           } ring-4 ring-white shadow-[0_6px_20px_rgba(43,8,72,0.12)] flex items-center justify-center text-white font-semibold text-base sm:text-xl select-none group-hover:scale-105 transition-transform duration-300`}
                         >
-                          0{i + 1}
+                          <span className="h-3 w-3 sm:h-4 sm:w-4 rounded-full bg-white/90" aria-hidden="true" />
                         </div>
                       </div>
 

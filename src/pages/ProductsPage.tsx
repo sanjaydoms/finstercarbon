@@ -220,7 +220,7 @@ export function ProductsPage() {
 
                   <div className="relative z-10 w-full px-6 sm:px-8 xl:px-10 pb-10 pt-24 mt-auto flex flex-col justify-end">
                     <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
-                      {product.number}. {product.title}
+                      {product.title}
                     </h3>
                     <div className="mt-3.5 h-[3px] w-14 bg-[#a855f7] group-hover:w-20 transition-all duration-300" />
                     <p className="mt-4 text-xs font-mono font-semibold tracking-wider text-[#c084fc] uppercase">

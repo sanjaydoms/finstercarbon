@@ -99,9 +99,9 @@ export function Products() {
                 {/* Bottom-Aligned Content Block with Accent Underline */}
                 <div className="relative z-10 w-full px-6 sm:px-8 lg:px-6 xl:px-10 pb-8 sm:pb-10 lg:pb-12 pt-20 sm:pt-24 mt-auto flex flex-col justify-end">
                   <div>
-                    {/* Title with Index */}
+                    {/* Title */}
                     <h3 className="text-xl sm:text-2xl lg:text-[21px] xl:text-[25px] font-semibold tracking-tight text-white leading-[1.22] sm:min-h-[3.6rem] lg:min-h-[4rem] flex items-end">
-                      {product.number}. {product.title}
+                      {product.title}
                     </h3>
 
                     {/* Signature Horizontal Accent Line */}

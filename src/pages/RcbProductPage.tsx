@@ -537,14 +537,7 @@ export function RcbProductPage() {
                       : "bg-[#1b0533] text-white border-white/10 hover:border-purple-300/40 hover:bg-[#230842]"
                   }`}
                 >
-                  <span
-                    className={`text-xs font-mono font-bold block ${
-                      activeProcessStep === idx ? "text-[#7c3aed]" : "text-purple-300"
-                    }`}
-                  >
-                    STEP {step.num}
-                  </span>
-                  <h4 className="text-sm font-bold mt-1 leading-snug">{step.title}</h4>
+                  <h4 className="text-sm font-bold leading-snug">{step.title}</h4>
                 </button>
               ))}
             </div>
@@ -555,9 +548,6 @@ export function RcbProductPage() {
                 {/* Left Description & Specs */}
                 <div className="lg:col-span-6 space-y-6">
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/40 flex items-center justify-center font-mono font-bold text-sm">
-                      {processSteps[activeProcessStep].num}
-                    </span>
                     <div>
                       <span className="text-xs font-mono tracking-widest text-purple-300 uppercase">
                         {processSteps[activeProcessStep].subtitle}
@@ -605,7 +595,7 @@ export function RcbProductPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#120224]/80 via-transparent to-transparent pointer-events-none" />
                     <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-purple-200">
-                      Stage {activeProcessStep + 1} of 5 — {processSteps[activeProcessStep].title}
+                      {processSteps[activeProcessStep].title}
                     </div>
                   </div>
                 </div>
@@ -679,9 +669,6 @@ export function RcbProductPage() {
               <Reveal key={feature.num} delay={0.06 * idx}>
                 <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#240643]/10 hover:border-[#7c3aed]/40 transition-all duration-300 relative group shadow-sm">
                   <div className="flex items-center justify-between pb-4 border-b border-[#240643]/10">
-                    <span className="text-xs font-mono font-bold text-[#7c3aed] tracking-widest">
-                      FEATURE {feature.num}
-                    </span>
                     <span className="text-[11px] font-mono text-[#4b3e5e] uppercase">
                       {feature.subtitle}
                     </span>

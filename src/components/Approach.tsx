@@ -178,12 +178,8 @@ function ProcessStepCard({
 }) {
   return (
     <div className="relative bg-white rounded-2xl sm:rounded-3xl p-8 sm:p-9 shadow-[0_4px_24px_rgba(43,8,72,0.05)] border border-[#2b0848]/10 hover:border-[#7c3aed]/35 hover:shadow-[0_12px_36px_rgba(124,58,237,0.08)] transition-all duration-300 group max-w-lg w-full">
-      {/* Top Row: Numeral + Circular Molecule Badge */}
+      {/* Top Row: Circular Molecule Badge */}
       <div className="flex items-start justify-between">
-        <span className="text-2xl font-bold tracking-tight text-[#2b0848]">
-          {stage.number}
-        </span>
-
         {/* Circular Glowing Emblem Badge matching reference */}
         <div className="w-13 h-13 rounded-full bg-[#f6efff] border border-[#e4d4fb] flex items-center justify-center shadow-sm ring-4 ring-[#fbf8fe] group-hover:scale-105 transition-transform duration-300">
           <MoleculeBadge count={moleculeCount} />

@@ -187,10 +187,7 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
             {p.applications.map((a, i) => (
               <Reveal key={a} delay={0.05 * i}>
                 <div className="h-full p-6 rounded-2xl border border-[#240643]/10 bg-[#faf9fc]">
-                  <span className="text-xs font-mono font-bold text-[#7c3aed]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="mt-3 text-base font-semibold leading-snug">{a}</p>
+                  <p className="text-base font-semibold leading-snug">{a}</p>
                 </div>
               </Reveal>
             ))}

@@ -594,9 +594,6 @@ export function AboutPage() {
                   className="flex-shrink-0 w-[270px] rounded-2xl bg-white text-[#240643] p-5 shadow-xl border border-purple-100"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="w-7 h-7 rounded-full bg-[#7c3aed] text-white flex items-center justify-center text-xs font-mono font-bold">
-                      0{idx + 1}
-                    </span>
                     <span className="text-xl font-extrabold font-mono text-[#7c3aed]">{evt.year}</span>
                     <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-purple-50 text-[#7c3aed] font-bold">
                       {evt.badge}
@@ -721,9 +718,6 @@ export function AboutPage() {
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[11px] font-mono text-white font-semibold">
-                      0{idx + 1}
-                    </div>
                   </div>
                   <div className="p-6">
                     <h3 className="text-lg font-bold text-[#240643] group-hover:text-[#7c3aed] transition-colors">
