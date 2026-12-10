@@ -77,7 +77,7 @@ export function RcbProductPage() {
       title: "Pyrolysis",
       subtitle: "Continuous Thermal Decomposition",
       desc: "Thermal conversion takes place within an oxygen-depleted, sealed continuous reactor under precisely modulated vacuum and temperature curves, cracking long-chain hydrocarbons into oil vapor, syngas, and raw solid char.",
-      image: "/images/timeline/present-pyrolysis-refinery.jpg",
+      image: "/images/plant/reactor-hall.webp",
       highlight: "Zero-Direct Flaring Closed Reactor",
       metrics: "Controlled Oxygen-Depleted Atmosphere"
     },

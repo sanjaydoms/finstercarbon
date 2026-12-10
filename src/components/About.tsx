@@ -118,7 +118,7 @@ export function About() {
                 >
                   <img
                     src={images.about}
-                    alt="Finster Carbon operations facility and engineering team"
+                    alt="Pyrolysis reactor hall at the Finster Carbon plant"
                     className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>

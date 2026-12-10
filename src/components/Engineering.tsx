@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
-import { images, operations } from "../data/siteContent";
+import { operations } from "../data/siteContent";
 
 export function Engineering() {
   const ref = useRef<HTMLDivElement>(null);
@@ -69,9 +69,9 @@ export function Engineering() {
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[21/9] shadow-xl border border-white/[0.08]">
           <motion.img
             style={{ y, transform: "translateZ(0)", willChange: "transform" }}
-            src={images.engineering}
-            alt="Heavy industrial machinery inside a processing hall"
-            className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+            src="/images/plant/storage-tanks.webp"
+            alt="Storage tanks at the Finster Carbon plant with solar panels and hills behind"
+            className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover object-[center_34%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#120224]/60 via-transparent to-transparent" />
         </div>

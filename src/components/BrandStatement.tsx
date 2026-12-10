@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
-import { images } from "../data/siteContent";
 
 export function BrandStatement() {
   const ref = useRef<HTMLDivElement>(null);
@@ -58,9 +57,9 @@ export function BrandStatement() {
               <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-purple-50 shadow-lg border border-purple-100">
                 <motion.img
                   style={{ y, transform: "translateZ(0)", willChange: "transform" }}
-                  src={images.brand}
-                  alt="Engineer reviewing precision mechanical engineering blueprints and technical machinery schematics"
-                  className="h-[114%] w-full object-cover -translate-y-[7%]"
+                  src="/images/plant/material-inspection.webp"
+                  alt="Worker in protective clothing recording stored materials on a clipboard"
+                  className="h-[114%] w-full object-cover object-left -translate-y-[7%]"
                 />
               </div>
             </Reveal>

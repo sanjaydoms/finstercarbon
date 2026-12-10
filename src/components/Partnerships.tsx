@@ -1,7 +1,6 @@
 import { ArrowButton } from "./ArrowButton";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
-import { images } from "../data/siteContent";
 
 export function Partnerships() {
   return (
@@ -49,8 +48,8 @@ export function Partnerships() {
         <Reveal className="lg:col-span-6" delay={0.1}>
           <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-purple-50 shadow-lg border border-purple-100">
             <img
-              src={images.partners}
-              alt="Engineers collaborating over drawings and a tablet at an industrial facility"
+              src="/images/partnership-globe.svg"
+              alt="Globe connected by a network of people"
               className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
             />
           </div>

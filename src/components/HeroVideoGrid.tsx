@@ -10,36 +10,33 @@ interface VideoTile {
 }
 
 const VIDEO_TILES: VideoTile[] = [
-  // Tile 1: Hero Large Landscape (Cols 1-5, Rows 1-4 on Desktop) - PRIMARY VIDEO
+  // Tile 1: Hero Large Landscape (Cols 1-5, Rows 1-4 on Desktop) - STILL until plant footage is supplied
   {
-    src: "/videos/hero-factory.mp4",
-    poster: "/images/engineering.jpg",
-    alt: "Industrial processing plant facility",
+    poster: "/images/infrastructure/infra-tyre-sorting.jpg",
+    alt: "Stacks of used tyres",
     className: "col-span-12 md:col-span-6 lg:col-span-5 row-span-4",
-    isVideo: true,
+    isVideo: false,
   },
-  // Tile 2: Vertical Portrait (Cols 6-8, Rows 1-4 on Desktop) - SECONDARY VIDEO
+  // Tile 2: Vertical Portrait (Cols 6-8, Rows 1-4 on Desktop) - STILL (plant photo)
   {
-    src: "/videos/grid-1.mp4",
-    poster: "/images/hero-bg.jpg",
-    alt: "Engineers inspecting facility control panels",
+    poster: "/images/plant/processing-hall.webp",
+    alt: "Inside the Finster Carbon processing hall",
     className: "col-span-6 md:col-span-6 lg:col-span-3 row-span-4",
-    isVideo: true,
+    isVideo: false,
   },
   // Tile 3: Top-Right Landscape (Cols 9-12, Rows 1-2 on Desktop) - HIGH RES POSTER (Zero GPU decode penalty)
   {
-    poster: "/images/brand.jpg",
-    alt: "Precision automated robotic machinery",
+    poster: "/images/plant/plant-exterior.webp",
+    alt: "Finster Carbon plant exterior",
     className: "col-span-6 md:col-span-4 lg:col-span-4 row-span-2",
     isVideo: false,
   },
-  // Tile 4: Mid-Right Technical Detail (Cols 9-12, Rows 3-4 on Desktop) - LIGHTWEIGHT VIDEO (1.1MB)
+  // Tile 4: Mid-Right Technical Detail (Cols 9-12, Rows 3-4 on Desktop) - STILL until plant footage is supplied
   {
-    src: "/videos/grid-4.mp4",
-    poster: "/images/cta.jpg",
-    alt: "Engineering blueprints and mechanical measurement",
+    poster: "/images/products/crumb-rubber.jpg",
+    alt: "Hand holding crumb rubber granules",
     className: "col-span-6 md:col-span-4 lg:col-span-4 row-span-2",
-    isVideo: true,
+    isVideo: false,
   },
   // Tile 5: Bottom-Left Heavy Industrial (Cols 1-4, Rows 5-6 on Desktop) - VIDEO
   {
@@ -52,7 +49,7 @@ const VIDEO_TILES: VideoTile[] = [
   // Tile 6: Bottom-Center Material Transformation (Cols 5-9, Rows 5-6 on Desktop) - VIDEO
   {
     src: "/videos/grid-3-opt.mp4",
-    poster: "/images/about.jpg",
+    poster: "/images/engineering.jpg",
     alt: "Advanced secondary material recovery and processing plant",
     className: "col-span-6 md:col-span-6 lg:col-span-5 row-span-2",
     isVideo: true,
@@ -60,7 +57,7 @@ const VIDEO_TILES: VideoTile[] = [
   // Tile 7: Bottom-Right Precision Systems (Cols 10-12, Rows 5-6 on Desktop) - VIDEO
   {
     src: "/videos/grid-5.mp4",
-    poster: "/images/sustainability.jpg",
+    poster: "/images/engineering.jpg",
     alt: "Precision automated robotic machinery and operations",
     className: "col-span-12 md:col-span-6 lg:col-span-3 row-span-2",
     isVideo: true,

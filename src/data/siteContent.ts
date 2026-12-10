@@ -1,11 +1,11 @@
 export const images = {
   hero: "/images/engineering.jpg",
   brand: "/images/brand.jpg",
-  about: "/images/about.jpg",
+  about: "/images/plant/reactor-hall.webp",
   engineering: "/images/engineering.jpg",
-  sustainability: "/images/sustainability.jpg",
+  sustainability: "/images/products/crumb-rubber.jpg",
   partners: "/images/partners.jpg",
-  cta: "/images/cta.jpg"
+  cta: "/images/plant/plant-exterior.webp"
 };
 
 export const navLinks = [

@@ -350,12 +350,12 @@ export function ContactPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-zinc-900">
                 <img
-                  src={images.engineering}
-                  alt="Finster Carbon Facility Operations"
-                  className="w-full h-full object-cover"
+                  src="/images/plant/admin-building.webp"
+                  alt="Finster Carbon administrative building, Khalapur plant"
+                  className="w-full h-full object-cover object-[center_62%]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
-                  <span className="text-xs font-mono text-[#c084fc] font-bold">KHALAPUR PLANT GATE</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent sm:via-black/30 flex flex-col justify-end p-6">
+                  <span className="text-xs font-mono text-purple-100 font-bold">KHALAPUR PLANT</span>
                   <p className="text-sm text-white font-semibold mt-1">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad</p>
                 </div>
               </div>

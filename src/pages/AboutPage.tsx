@@ -14,7 +14,7 @@ export function AboutPage() {
       description:
         "Company heritage established in the USA, setting foundational principles of industrial material processing and recovery discipline.",
       badge: "Inception",
-      image: "/images/timeline/timeline-1957.jpg",
+      image: "/images/cta.jpg",
     },
     {
       year: "2009",
@@ -38,7 +38,7 @@ export function AboutPage() {
       description:
         "Pioneering next-generation polymer compounding, closed-loop syngas capture, and cross-border circular commodity supply chains.",
       badge: "Vision 2030",
-      image: "/images/timeline/future-circular-polymers.jpg",
+      image: "/images/products/black-masterbatch.jpg",
     },
   ];
 
@@ -51,12 +51,12 @@ export function AboutPage() {
     {
       title: "Automated Processing Facilities",
       description: "High-throughput shredding, magnetic de-wiring, and mechanical granulating halls.",
-      image: "/images/infrastructure/infra-shredding-facility.jpg",
+      image: "/images/plant/processing-hall.webp",
     },
     {
       title: "Continuous Pyrolysis Operations",
       description: "Closed-loop, zero-flaring thermal conversion reactors generating primary recovered vapours.",
-      image: "/images/infrastructure/infra-pyrolysis-reactors.jpg",
+      image: "/images/plant/reactor-hall.webp",
     },
     {
       title: "Secondary Material Recovery",
@@ -66,7 +66,7 @@ export function AboutPage() {
     {
       title: "Quality Testing Laboratories",
       description: "In-house spectrometry, ash-content determination, and colloidal reinforcement verification.",
-      image: "/images/infrastructure/infra-lab-testing.jpg",
+      image: "/images/plant/quality-lab.webp",
     },
     {
       title: "Finished Product Handling",
@@ -109,8 +109,8 @@ export function AboutPage() {
       {/* ============================================================== */}
       <section className="relative min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
         <img
-          src={images.engineering}
-          alt="Finster Carbon Industrial Hall"
+          src={images.about}
+          alt="Finster Carbon reactor hall"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/80 to-[#120224]/50" />
@@ -185,8 +185,8 @@ export function AboutPage() {
               <Reveal>
                 <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-purple-100 bg-purple-50 group">
                   <img
-                    src={images.about}
-                    alt="Finster Carbon Facility"
+                    src={images.cta}
+                    alt="Finster Carbon plant exterior"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#240643]/60 via-transparent to-transparent pointer-events-none" />
@@ -387,9 +387,9 @@ export function AboutPage() {
                   ? "bg-white text-[#120224] scale-125 shadow-[0_0_20px_#ffffff]"
                   : "bg-[#c084fc] text-[#120224] hover:scale-110"
               }`}
-              aria-label="Step 01"
+              aria-label="1957"
             >
-              01
+              <span className="h-2.5 w-2.5 rounded-full bg-[#120224]" aria-hidden="true" />
             </button>
 
             {/* Vertical Connector Stem Down to Card */}
@@ -439,9 +439,9 @@ export function AboutPage() {
                   ? "bg-white text-[#120224] scale-125 shadow-[0_0_20px_#ffffff]"
                   : "bg-[#c084fc] text-[#120224] hover:scale-110"
               }`}
-              aria-label="Step 02"
+              aria-label="2009"
             >
-              02
+              <span className="h-2.5 w-2.5 rounded-full bg-[#120224]" aria-hidden="true" />
             </button>
 
             {/* Vertical Connector Stem Up to Card */}
@@ -491,9 +491,9 @@ export function AboutPage() {
                   ? "bg-white text-[#120224] scale-125 shadow-[0_0_20px_#ffffff]"
                   : "bg-[#c084fc] text-[#120224] hover:scale-110"
               }`}
-              aria-label="Step 03"
+              aria-label="Present"
             >
-              03
+              <span className="h-2.5 w-2.5 rounded-full bg-[#120224]" aria-hidden="true" />
             </button>
 
             {/* Vertical Connector Stem Down to Card */}
@@ -543,9 +543,9 @@ export function AboutPage() {
                   ? "bg-white text-[#120224] scale-125 shadow-[0_0_20px_#ffffff]"
                   : "bg-[#c084fc] text-[#120224] hover:scale-110"
               }`}
-              aria-label="Step 04"
+              aria-label="Future"
             >
-              04
+              <span className="h-2.5 w-2.5 rounded-full bg-[#120224]" aria-hidden="true" />
             </button>
 
             {/* Vertical Connector Stem Up to Card */}
