@@ -57,9 +57,9 @@ export function BrandStatement() {
               <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-purple-50 shadow-lg border border-purple-100">
                 <motion.img
                   style={{ y, transform: "translateZ(0)", willChange: "transform" }}
-                  src="/images/plant/material-inspection.webp"
-                  alt="Worker in protective clothing recording stored materials on a clipboard"
-                  className="h-[114%] w-full object-cover object-left -translate-y-[7%]"
+                  src="/images/plant/processing-hall.webp"
+                  alt="Recovered granules and bulk bags inside the Finster Carbon processing hall"
+                  className="h-[114%] w-full object-cover object-[center_72%] -translate-y-[7%]"
                 />
               </div>
             </Reveal>
