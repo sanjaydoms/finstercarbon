@@ -82,7 +82,7 @@ export function ContactPage() {
       {/* ============================================================== */}
       {/* 02. CONTACT INFO & 03. ENQUIRY FORM                            */}
       {/* ============================================================== */}
-      <SectionRise id="form" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise className="relative py-24 sm:py-32 bg-white text-[#240643]">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Column: Direct Contact Info */}
@@ -167,7 +167,7 @@ export function ContactPage() {
 
             {/* Right Column: Interactive B2B Form */}
             <div className="lg:col-span-7">
-              <div className="rounded-[32px] bg-[#faf9fc] p-8 sm:p-12 border border-[#240643]/10 shadow-xl">
+              <div id="form" className="scroll-mt-24 rounded-[32px] bg-[#faf9fc] p-8 sm:p-12 border border-[#240643]/10 shadow-xl">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#7c3aed]">
                   COMMERCIAL &amp; TECHNICAL ENQUIRY
                 </span>

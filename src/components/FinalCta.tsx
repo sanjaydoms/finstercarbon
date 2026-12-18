@@ -88,7 +88,7 @@ export function FinalCta() {
             className="lg:col-span-4 lg:col-start-9 lg:self-end lg:justify-self-end"
           >
             <ArrowButton
-              href={`mailto:${contactDetails.email}`}
+              href="#/contact"
               label="Contact Our Team"
               variant="accent"
             />

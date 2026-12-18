@@ -170,7 +170,7 @@ export function HeroVideoGrid() {
 
             {/* Secondary CTA */}
             <a
-              href="#about"
+              href="#/about"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 hover:border-white/40 text-white text-[15px] font-medium tracking-wide transition-all duration-300 backdrop-blur-sm group active:scale-[0.98]"
             >
               <span>Explore Our Story</span>

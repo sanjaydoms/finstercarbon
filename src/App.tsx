@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -34,6 +34,13 @@ const labelFor = (route: string) =>
     ? `${productDetails[route.slice(8) as ProductSlug].title} ${productDetails[route.slice(8) as ProductSlug].accent}`
     : pageLabels[route] ?? pageLabels.home;
 
+// Contact links land on the enquiry form itself; every other page opens at the top
+const scrollToStart = (route: string, behavior: ScrollBehavior) => {
+  const form = route === "contact" ? document.getElementById("form") : null;
+  if (form) form.scrollIntoView({ block: "start", behavior });
+  else window.scrollTo({ top: 0, behavior });
+};
+
 export function App() {
   const reduce = useReducedMotion();
   const mainRef = useRef<HTMLElement>(null);
@@ -52,14 +59,21 @@ export function App() {
 
   const showNextPage = () => {
     setCurrentRoute(nextRouteRef.current);
-    window.scrollTo({ top: 0, behavior: "instant" });
     mainRef.current?.focus({ preventScroll: true });
   };
+
+  // Position the new page before it is painted (not on first load, which keeps the browser's own position)
+  const shownRouteRef = useRef(currentRoute);
+  useLayoutEffect(() => {
+    if (shownRouteRef.current === currentRoute) return;
+    shownRouteRef.current = currentRoute;
+    scrollToStart(currentRoute, "instant");
+  }, [currentRoute]);
 
   useEffect(() => {
     const goTo = (route: string) => {
       if (route === nextRouteRef.current) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToStart(route, reduce ? "instant" : "smooth");
         return;
       }
       nextRouteRef.current = route;
@@ -93,8 +107,18 @@ export function App() {
       }
     };
 
+    // Clicking a link to the page already in the address bar fires no hashchange
+    const handleClick = (e: MouseEvent) => {
+      const href = (e.target as Element).closest("a")?.getAttribute("href");
+      if (href === window.location.hash && (href.startsWith("#/") || href === "#contact")) handleHashChange();
+    };
+
     window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    document.addEventListener("click", handleClick);
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+      document.removeEventListener("click", handleClick);
+    };
   }, [reduce]);
 
   const renderCurrentPage = () => {

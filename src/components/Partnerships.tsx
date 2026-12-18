@@ -36,7 +36,7 @@ export function Partnerships() {
 
             <Reveal delay={0.2} className="pt-4">
               <ArrowButton
-                href="#contact"
+                href="#/contact"
                 label="Explore a Partnership"
                 variant="dark"
               />
