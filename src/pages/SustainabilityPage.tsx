@@ -1,5 +1,5 @@
 import { ArrowUpRight, ShieldCheck, Leaf, Flame, Zap, RefreshCw, TrendingDown } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
 
@@ -122,10 +122,11 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 02. OUR MISSION                                                */}
       {/* ============================================================== */}
-      <section id="mission" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise id="mission" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6">
+              <Wipe>
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-zinc-200">
                 <img
                   src={images.brand}
@@ -133,6 +134,7 @@ export function SustainabilityPage() {
                   className="w-full h-full object-cover"
                 />
               </div>
+              </Wipe>
             </div>
 
             <div className="lg:col-span-6 flex flex-col justify-center">
@@ -154,7 +156,7 @@ export function SustainabilityPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* 03. CIRCULAR ECONOMY & CARBON REDUCTION                        */}

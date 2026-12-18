@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Calendar, MapPin, Award } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
 
@@ -130,7 +130,7 @@ export function EventsPage() {
       {/* ============================================================== */}
       {/* 02. FEATURED EVENT (MRAI Conference)                           */}
       {/* ============================================================== */}
-      <section id="featured" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise id="featured" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="rounded-[32px] bg-gradient-to-br from-[#faf9fc] to-[#f4edff] p-8 sm:p-14 border border-purple-200/60 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
@@ -167,7 +167,7 @@ export function EventsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* 03. UPCOMING EVENTS                                            */}

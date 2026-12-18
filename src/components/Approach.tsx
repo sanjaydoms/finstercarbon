@@ -1,8 +1,16 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { approachStages } from "../data/siteContent";
 
 export function Approach() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: gridRef, offset: ["start 60%", "end 80%"] });
+  const draw1 = useTransform(scrollYProgress, [0, 0.35], [0, 1]);
+  const draw2 = useTransform(scrollYProgress, [0.35, 0.65], [0, 1]);
+  const draw3 = useTransform(scrollYProgress, [0.65, 1], [0, 1]);
   const stage01 = approachStages[0];
   const stage02 = approachStages[1];
   const stage03 = approachStages[2];
@@ -37,7 +45,7 @@ export function Approach() {
         </div>
 
         {/* Desktop Asymmetric Stepped Process Grid */}
-        <div className="relative">
+        <div ref={gridRef} className="relative">
           {/* Desktop Dashed Process Connector SVG Path */}
           <svg
             className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0"
@@ -45,6 +53,13 @@ export function Approach() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
+            {/* Mask that draws the dashed path from card to card as the visitor scrolls */}
+            <mask id="approach-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1150">
+              <motion.path d="M 440 130 H 710 Q 740 130 740 160 V 220" fill="none" stroke="#fff" strokeWidth="12" style={{ pathLength: draw1 }} />
+              <motion.path d="M 740 440 V 590" fill="none" stroke="#fff" strokeWidth="12" style={{ pathLength: draw2 }} />
+              <motion.path d="M 740 810 V 870 Q 740 900 710 900 H 440" fill="none" stroke="#fff" strokeWidth="12" style={{ pathLength: draw3 }} />
+            </mask>
+            <g mask={reduce ? undefined : "url(#approach-draw)"}>
             {/* Step 01 to Step 02: Exits right of Card 01, turns down into Card 02 */}
             <path
               d="M 440 130 H 710 Q 740 130 740 160 V 220"
@@ -72,6 +87,7 @@ export function Approach() {
               strokeDasharray="7 7"
               opacity="0.85"
             />
+            </g>
           </svg>
 
           {/* Mobile & Tablet Sequential Process Flow (01 -> 02 -> 03 -> 04 in order) */}

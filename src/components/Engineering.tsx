@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { Reveal, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { operations } from "../data/siteContent";
 
@@ -66,6 +66,7 @@ export function Engineering() {
         ref={ref}
         className="relative z-10 mx-auto mt-12 max-w-[1360px] px-6 sm:px-10 lg:px-12"
       >
+        <Wipe>
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[21/9] shadow-xl border border-white/[0.08]">
           <motion.img
             style={{ y, transform: "translateZ(0)", willChange: "transform" }}
@@ -75,6 +76,7 @@ export function Engineering() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#120224]/60 via-transparent to-transparent" />
         </div>
+        </Wipe>
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-[1360px] gap-12 px-6 sm:px-10 lg:px-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">

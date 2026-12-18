@@ -1,11 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { Reveal, SectionRise, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { products } from "../data/siteContent";
 
 export function Products() {
   return (
-    <section
+    <SectionRise
       id="products"
       className="relative w-full scroll-mt-24 bg-[#f8f6fc] text-[#240643] overflow-hidden py-20 sm:py-24 lg:py-32"
     >
@@ -76,7 +76,7 @@ export function Products() {
       <div className="mt-12 sm:mt-16 w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full">
           {products.map((product, i) => (
-            <Reveal key={product.number} delay={0.08 * i} className="h-full">
+            <Wipe key={product.number} delay={0.1 * i} className="h-full">
               <div className="group relative min-h-[440px] sm:min-h-[500px] lg:min-h-[600px] xl:min-h-[640px] w-full overflow-hidden bg-[#1e2530] border-b lg:border-b-0 sm:border-r sm:even:border-r-0 lg:even:border-r border-white/10 lg:last:border-r-0 flex flex-col justify-end">
                 {/* Full-Bleed Background Image */}
                 <img
@@ -130,10 +130,10 @@ export function Products() {
                   </div>
                 </div>
               </div>
-            </Reveal>
+            </Wipe>
           ))}
         </div>
       </div>
-    </section>
+    </SectionRise>
   );
 }

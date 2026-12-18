@@ -1,5 +1,5 @@
 import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 
 type ProductDetail = {
@@ -167,7 +167,7 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
       </section>
 
       {/* Features & certifications */}
-      <section className="py-20 sm:py-28 bg-[#faf9fc] border-b border-[#240643]/10">
+      <SectionRise className="py-20 sm:py-28 bg-[#faf9fc] border-b border-[#240643]/10">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <Reveal>
             <SectionLabel tone="dark">KEY FEATURES & BENEFITS</SectionLabel>
@@ -202,7 +202,7 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
             </Reveal>
           )}
         </div>
-      </section>
+      </SectionRise>
 
       {/* Commercial grade */}
       {p.grade && (

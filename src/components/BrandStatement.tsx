@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { Reveal, SectionRise, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
 export function BrandStatement() {
@@ -17,7 +17,7 @@ export function BrandStatement() {
   );
 
   return (
-    <section id="statement" className="w-full bg-white text-[#22053d] scroll-mt-28 py-20 lg:py-28">
+    <SectionRise id="statement" className="w-full bg-white text-[#22053d] scroll-mt-28 py-20 lg:py-28">
       <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Narrative */}
@@ -53,7 +53,7 @@ export function BrandStatement() {
 
           {/* Right Column: Visual Card */}
           <div ref={ref} className="lg:col-span-6">
-            <Reveal delay={0.1}>
+            <Wipe delay={0.1}>
               <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-purple-50 shadow-lg border border-purple-100">
                 <motion.img
                   style={{ y, transform: "translateZ(0)", willChange: "transform" }}
@@ -62,10 +62,10 @@ export function BrandStatement() {
                   className="h-[114%] w-full object-cover object-[center_72%] -translate-y-[7%]"
                 />
               </div>
-            </Reveal>
+            </Wipe>
           </div>
         </div>
       </div>
-    </section>
+    </SectionRise>
   );
 }

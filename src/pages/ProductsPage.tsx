@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { ValueChain } from "../components/ValueChain";
 import { products } from "../data/siteContent";
@@ -269,7 +269,7 @@ export function ProductsPage() {
       {/* ============================================================== */}
       {/* 03. TECHNICAL SPECIFICATIONS (B2B Spec Sheet Explorer)         */}
       {/* ============================================================== */}
-      <section id="specs" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise id="specs" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-12 border-b border-[#240643]/10">
             <div>
@@ -340,7 +340,7 @@ export function ProductsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* VALUE CHAIN & END-USE INDUSTRIES (client diagram)             */}

@@ -1,5 +1,5 @@
 import { ArrowButton } from "./ArrowButton";
-import { Reveal } from "./Reveal";
+import { Reveal, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
 export function Partnerships() {
@@ -45,7 +45,7 @@ export function Partnerships() {
         </div>
 
         {/* Right Column: Visual Card */}
-        <Reveal className="lg:col-span-6" delay={0.1}>
+        <Wipe className="lg:col-span-6" delay={0.1}>
           <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/3] w-full overflow-hidden rounded-2xl bg-purple-50 shadow-lg border border-purple-100">
             <img
               src="/images/partnership-globe.svg"
@@ -53,7 +53,7 @@ export function Partnerships() {
               className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
             />
           </div>
-        </Reveal>
+        </Wipe>
       </div>
     </section>
   );

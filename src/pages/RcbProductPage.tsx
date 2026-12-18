@@ -15,7 +15,7 @@ import {
   Flame,
   Award
 } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
@@ -293,7 +293,7 @@ export function RcbProductPage() {
       {/* ============================================================== */}
       {/* 02. PRODUCT INTRODUCTION (Warm White Crisp Editorial)          */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-32 bg-[#faf9fc] text-[#240643] border-b border-[#240643]/10">
+      <SectionRise className="relative py-24 sm:py-32 bg-[#faf9fc] text-[#240643] border-b border-[#240643]/10">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Headline & Editorial Overview */}
@@ -373,7 +373,7 @@ export function RcbProductPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* 03. WHAT IS rCB? (Architectural Material Comparison)            */}

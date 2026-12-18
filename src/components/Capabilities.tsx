@@ -1,8 +1,14 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { capabilities } from "../data/siteContent";
 
 export function Capabilities() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start 60%", "end 70%"] });
+
   // Rich progressive violet palette for the circular step badges
   const badgeColors = [
     "bg-[#1b0430]", // Capability 1: Deepest carbon plum
@@ -53,10 +59,17 @@ export function Capabilities() {
           </div>
 
           {/* RIGHT SIDE (Light Theme Panel with Overlapping Split Circular Badges) */}
-          <div className="lg:col-span-7 bg-white px-6 sm:px-10 lg:pl-16 lg:pr-12 py-14 sm:py-18 lg:py-28 relative">
+          <div ref={trackRef} className="lg:col-span-7 bg-white px-6 sm:px-10 lg:pl-16 lg:pr-12 py-14 sm:py-18 lg:py-28 relative">
             {/* Desktop Center Boundary Vertical Line */}
             <div
               className="hidden lg:block absolute left-0 top-20 bottom-20 w-1 bg-[#2b0848]/25 -translate-x-1/2 z-0"
+              aria-hidden="true"
+            />
+
+            {/* Progress line that fills as the visitor scrolls down the list */}
+            <motion.div
+              className="absolute left-[48px] sm:left-[72px] lg:left-0 top-20 bottom-20 w-0.5 lg:w-1 origin-top bg-[#7c3aed] z-0"
+              style={{ x: "-50%", scaleY: reduce ? 1 : scrollYProgress }}
               aria-hidden="true"
             />
 

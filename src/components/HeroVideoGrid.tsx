@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { LineRise, Reveal } from "./Reveal";
 
 interface VideoTile {
   src?: string;
@@ -142,18 +143,21 @@ export function HeroVideoGrid() {
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
           {/* H1 Headline */}
           <h1 className="font-extrabold tracking-tight text-white leading-[1.06] text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem] text-center">
-            Engineering a More <br className="hidden sm:inline" />
-            <span className="text-white/95">
-              Circular Future.
-            </span>
+            <LineRise delay={0.1}>Engineering a More</LineRise>{" "}
+            <LineRise delay={0.22}>
+              <span className="text-white/95">Circular Future.</span>
+            </LineRise>
           </h1>
 
           {/* Subheading */}
+          <Reveal delay={0.4}>
           <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-zinc-200/90 font-normal leading-relaxed max-w-2xl mx-auto text-center">
             Building a future where industrial expertise and responsible resource management come together to create lasting value.
           </p>
+          </Reveal>
 
           {/* CTA Buttons in one horizontal row */}
+          <Reveal delay={0.5}>
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
             {/* Primary CTA */}
             <a
@@ -173,6 +177,7 @@ export function HeroVideoGrid() {
               <ArrowDown className="h-4 w-4 stroke-[2] transition-transform duration-200 group-hover:translate-y-0.5 text-zinc-300 group-hover:text-white" />
             </a>
           </div>
+          </Reveal>
         </div>
       </div>
     </section>

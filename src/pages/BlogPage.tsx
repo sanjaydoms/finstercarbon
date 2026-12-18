@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
 import { ArrowUpRight, Clock } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
 
@@ -161,7 +161,7 @@ export function BlogPage() {
       {/* ============================================================== */}
       {/* 03. CATEGORIES & EDITORIAL MAGAZINE GRID                       */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-32 bg-white text-[#240643]">
+      <SectionRise className="relative py-24 sm:py-32 bg-white text-[#240643]">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-[#240643]/10">
             <div>
@@ -246,7 +246,7 @@ export function BlogPage() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* 04. NEWSLETTER / UPDATES                                       */}

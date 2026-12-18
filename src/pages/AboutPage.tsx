@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Factory, TrendingUp, Cpu, Sparkles } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
 
@@ -160,7 +160,7 @@ export function AboutPage() {
       {/* ============================================================== */}
       {/* 02. OUR STORY                                                  */}
       {/* ============================================================== */}
-      <section id="story" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24 overflow-hidden">
+      <SectionRise id="story" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24 overflow-hidden">
         {/* Full-Section Ambient Brand Pattern Watermark across the overall section */}
         <div
           className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
@@ -254,7 +254,7 @@ export function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* 03. OUR EVOLUTION (Interactive Undulating Wave Pathway UI)     */}

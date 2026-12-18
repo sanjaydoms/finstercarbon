@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
+const SEEN_KEY = "finster-intro-seen";
+
+/** The intro plays once per browser session. Storage can be blocked, in which case it just plays again. */
+export function introSeen() {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 interface PreloaderProps {
   onComplete: () => void;
 }
@@ -14,6 +25,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
   const triggerExit = () => {
     if (completedRef.current) return;
     completedRef.current = true;
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // Storage blocked: nothing to remember
+    }
     setIsExiting(true);
     window.setTimeout(() => {
       setIsDone(true);
@@ -58,8 +74,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
   return (
     <div
-      role="status"
-      aria-label="Loading Finster Carbon"
+      aria-label="Finster Carbon intro"
+      onClick={triggerExit}
       className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#06010d] overflow-hidden select-none transition-opacity duration-500 ease-out ${
         isExiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
@@ -76,6 +92,13 @@ export function Preloader({ onComplete }: PreloaderProps) {
         onError={triggerExit}
         className="w-full h-full object-contain md:object-cover pointer-events-none"
       />
+      <button
+        type="button"
+        onClick={triggerExit}
+        className="absolute bottom-8 right-6 sm:right-10 rounded-full border border-white/30 bg-black/40 px-6 py-3 text-sm font-medium text-white hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        Skip intro
+      </button>
     </div>
   );
 }

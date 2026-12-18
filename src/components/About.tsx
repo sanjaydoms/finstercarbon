@@ -1,5 +1,5 @@
 import { ArrowUpRightIcon } from "lucide-react";
-import { Reveal } from "./Reveal";
+import { CountUp, Reveal, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { images, companyStats } from "../data/siteContent";
 
@@ -84,7 +84,7 @@ export function About() {
                     <span
                       className={`text-2xl sm:text-3xl font-bold tracking-tight ${i % 2 ? "text-[#c084fc]" : "text-white"}`}
                     >
-                      {stat.value}
+                      <CountUp value={stat.value} />
                     </span>
                     <p className="mt-1 text-xs sm:text-sm text-white font-semibold">
                       {stat.label}
@@ -100,7 +100,7 @@ export function About() {
 
           {/* Right Column: Custom Card in Original Reference Emblem Shape (Clean, No Violet Shades) */}
           <div className="lg:col-span-6 flex items-center justify-center">
-            <Reveal delay={0.1} className="w-full flex justify-center">
+            <Wipe delay={0.1} className="w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[440px]">
               <div className="relative aspect-[777/1143] w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[440px] group select-none">
                 {/* 1. Pure, Clean Photo Masked into the Original Emblem Shape */}
                 <div
@@ -136,7 +136,7 @@ export function About() {
                 />
 
               </div>
-            </Reveal>
+            </Wipe>
           </div>
         </div>
       </div>

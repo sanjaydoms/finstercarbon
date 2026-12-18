@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, Mail, Phone, MapPin, CheckCircle2, Send, Building } from "lucide-react";
-import { Reveal } from "../components/Reveal";
+import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
 import { useLeadForm } from "../lib/leads";
@@ -82,7 +82,7 @@ export function ContactPage() {
       {/* ============================================================== */}
       {/* 02. CONTACT INFO & 03. ENQUIRY FORM                            */}
       {/* ============================================================== */}
-      <section id="form" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise id="form" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Column: Direct Contact Info */}
@@ -312,7 +312,7 @@ export function ContactPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionRise>
 
       {/* ============================================================== */}
       {/* 04. LOCATION & FACILITY                                        */}
