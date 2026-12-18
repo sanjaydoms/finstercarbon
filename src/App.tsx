@@ -14,11 +14,16 @@ import { EventsPage } from "./pages/EventsPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductDetailPage } from "./pages/ProductDetailPage";
+import { BlogArticlePage } from "./pages/BlogArticlePage";
+import { findArticle } from "./data/articles";
 import { productDetails, type ProductSlug } from "./data/productDetails";
 
 const productSlugs = Object.keys(productDetails) as ProductSlug[];
 const detailSlug = (raw: string) =>
   productSlugs.find((slug) => raw === `products/${slug}` || raw.startsWith(`products/${slug}#`));
+
+// "blog/<slug>" opens that article; anything else under "blog" opens the list
+const blogRoute = (raw: string) => (findArticle(raw.slice(5)) ? `blog:${raw.slice(5)}` : "blog");
 
 const pageLabels: Record<string, string> = {
   home: "Finster Carbon",
@@ -33,7 +38,7 @@ const pageLabels: Record<string, string> = {
 const labelFor = (route: string) =>
   route.startsWith("product:")
     ? `${productDetails[route.slice(8) as ProductSlug].title} ${productDetails[route.slice(8) as ProductSlug].accent}`
-    : pageLabels[route] ?? pageLabels.home;
+    : pageLabels[route.split(":")[0]] ?? pageLabels.home;
 
 // Contact links land on the enquiry form itself; every other page opens at the top
 const scrollToStart = (route: string, behavior: ScrollBehavior) => {
@@ -52,6 +57,7 @@ export function App() {
     if (raw.startsWith("products/rcb") || raw.startsWith("rcb")) return "rcb";
     const slug = detailSlug(raw);
     if (slug) return `product:${slug}`;
+    if (raw.startsWith("blog")) return blogRoute(raw);
     return raw;
   });
   // Route being navigated to; it is shown once the curtain covers the old page
@@ -100,7 +106,7 @@ export function App() {
       } else if (raw.startsWith("events")) {
         goTo("events");
       } else if (raw.startsWith("blog")) {
-        goTo("blog");
+        goTo(blogRoute(raw));
       } else if (raw.startsWith("contact")) {
         goTo("contact");
       } else if (!raw || raw === "home" || raw === "top") {
@@ -126,6 +132,8 @@ export function App() {
     if (currentRoute.startsWith("product:")) {
       return <ProductDetailPage slug={currentRoute.slice(8) as ProductSlug} />;
     }
+    const article = currentRoute.startsWith("blog:") && findArticle(currentRoute.slice(5));
+    if (article) return <BlogArticlePage article={article} />;
     switch (currentRoute) {
       case "about":
         return <AboutPage />;
@@ -148,7 +156,7 @@ export function App() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#120224] font-sans antialiased text-white selection:bg-[#7c3aed] selection:text-white overflow-x-hidden flex flex-col justify-between">
+    <div className="w-full min-h-screen bg-[#120224] font-sans antialiased text-white selection:bg-[#7c3aed] selection:text-white overflow-x-clip flex flex-col justify-between">
       {/* Molecular Intro Preloader (unmounts completely after reveal) */}
       {showPreloader && <Preloader onComplete={() => setShowPreloader(false)} />}
 

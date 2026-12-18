@@ -5,53 +5,13 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
+import { articles, readMinutes } from "../data/articles";
+
+const [featured, ...latest] = articles;
 
 export function BlogPage() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [email, setEmail] = useState("");
-
-  const articles = [
-    {
-      id: "1",
-      category: "Material Innovation",
-      tag: "rCB Formulation",
-      title: "Understanding Recovered Carbon Black and Its Industrial Applications",
-      snippet: "How micronized colloidal carbon particles derived from tyre pyrolysis match virgin furnace black performance in dynamic rubber compounds.",
-      readTime: "5 min read",
-      date: "October 2026",
-      image: "/images/products/carbon-black.jpg",
-    },
-    {
-      id: "2",
-      category: "Circular Economy",
-      tag: "Decarbonization",
-      title: "Why Tyre Recovery Matters for the Future of Manufacturing",
-      snippet: "Transforming 15 million annual waste tyres into secondary commodities slashes scope-3 footprint across global industrial supply chains.",
-      readTime: "4 min read",
-      date: "September 2026",
-      image: images.brand,
-    },
-    {
-      id: "3",
-      category: "Technology",
-      tag: "Process Engineering",
-      title: "The Role of Process Control in Consistent Recovered Materials",
-      snippet: "Continuous PLC automation and de-ashing technology: overcoming historical secondary batch variability in heavy industrial operations.",
-      readTime: "6 min read",
-      date: "August 2026",
-      image: images.engineering,
-    },
-    {
-      id: "4",
-      category: "Industry Insights",
-      tag: "Polymer Compounding",
-      title: "Exploring the Applications of Recovered Materials in Plastics & Masterbatch",
-      snippet: "Formulating high-jetness polyolefin masterbatches with secondary carbon black for blown film, agricultural mulch, and pipe extrusions.",
-      readTime: "5 min read",
-      date: "July 2026",
-      image: "/images/products/black-masterbatch.jpg",
-    },
-  ];
 
   const categories = [
     { id: "all", label: "All Articles" },
@@ -63,8 +23,8 @@ export function BlogPage() {
 
   const filteredArticles =
     activeCategory === "all"
-      ? articles
-      : articles.filter((a) => a.category === activeCategory);
+      ? latest
+      : latest.filter((a) => a.category === activeCategory);
 
   const newsletter = useLeadForm("Newsletter");
   const subscribed = newsletter.status === "sent";
@@ -120,8 +80,8 @@ export function BlogPage() {
           <div className="rounded-[32px] overflow-hidden bg-white/[0.04] border border-white/15 grid grid-cols-1 lg:grid-cols-12 shadow-2xl group">
             <div className="lg:col-span-7 relative min-h-[340px] lg:min-h-[460px] overflow-hidden">
               <img
-                src="/images/products/carbon-black.jpg"
-                alt="Recovered Carbon Black"
+                src={featured.image}
+                alt=""
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -133,20 +93,20 @@ export function BlogPage() {
             <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-mono uppercase tracking-widest text-[#c084fc] font-semibold">
-                  MATERIAL INNOVATION &bull; 6 MIN READ
+                  {featured.category} &bull; {readMinutes(featured)} min read
                 </span>
                 <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                  The Future of Recovered Carbon Black in Industrial Manufacturing.
+                  {featured.title}.
                 </h2>
                 <p className="mt-4 text-sm sm:text-base text-purple-200/80 leading-relaxed font-light">
-                  How precision thermal processing and colloidal reinforcement are creating unprecedented substitution opportunities across rubber, plastics, and performance coatings industries.
+                  {featured.snippet}
                 </p>
               </div>
 
               <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs font-mono text-purple-300/70">By Dr. Marcus Vance &bull; Oct 2026</span>
+                <span className="text-xs font-mono text-purple-300/70">Finster Carbon &bull; {featured.date}</span>
                 <a
-                  href="#contact"
+                  href={`#/blog/${featured.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#c084fc] transition-colors"
                 >
                   <span>Read Story</span>
@@ -197,14 +157,14 @@ export function BlogPage() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             {filteredArticles.map((art) => (
               <div
-                key={art.id}
+                key={art.slug}
                 className="group rounded-3xl overflow-hidden bg-[#faf9fc] border border-[#240643]/8 shadow-sm hover:shadow-xl hover:border-[#7c3aed]/40 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[16/9] overflow-hidden bg-zinc-200">
                     <img
                       src={art.image}
-                      alt={art.title}
+                      alt=""
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[11px] font-mono text-white font-semibold">
@@ -218,12 +178,12 @@ export function BlogPage() {
                       <span>&bull;</span>
                       <span className="flex items-center gap-1 text-[#4b3e5e]">
                         <Clock className="w-3.5 h-3.5" />
-                        {art.readTime}
+                        {readMinutes(art)} min read
                       </span>
                     </div>
 
                     <h3 className="mt-3 text-xl sm:text-2xl font-bold text-[#240643] group-hover:text-[#7c3aed] transition-colors leading-snug">
-                      {art.title}
+                      <a href={`#/blog/${art.slug}`}>{art.title}</a>
                     </h3>
 
                     <p className="mt-3 text-sm text-[#4b3e5e] leading-relaxed">
@@ -235,7 +195,8 @@ export function BlogPage() {
                 <div className="px-7 sm:px-9 pb-7 pt-2 flex items-center justify-between border-t border-[#240643]/8 text-xs font-mono text-[#4b3e5e]">
                   <span>Published {art.date}</span>
                   <a
-                    href="#contact"
+                    href={`#/blog/${art.slug}`}
+                    aria-label={`Read article: ${art.title}`}
                     className="inline-flex items-center gap-1 font-semibold text-[#7c3aed] hover:text-[#6d28d9]"
                   >
                     <span>Read Article</span>
