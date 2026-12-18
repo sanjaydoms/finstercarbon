@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { ValueChain } from "../components/ValueChain";
 import { products } from "../data/siteContent";
 
 export function ProductsPage() {
@@ -35,7 +36,20 @@ export function ProductsPage() {
     return () => clearInterval(timer);
   }, [heroProducts.length]);
 
-  const technicalSpecs = [
+  // TPO and Black Masterbatch carry only the values the client confirmed (December 2026).
+  const technicalSpecs: {
+    name: string;
+    grade: string;
+    appearance: string;
+    packaging: string;
+    particleSize?: string;
+    ashContent?: string;
+    polymer?: string;
+    carbonContent?: string;
+    moistureContent?: string;
+    specificGravity?: string;
+    testMethod?: string;
+  }[] = [
     {
       name: "Recovered Carbon Black (rCB)",
       grade: "Finster rCB-P200",
@@ -49,14 +63,9 @@ export function ProductsPage() {
     },
     {
       name: "Tyre Pyrolysis Oil (TPO)",
-      grade: "Finster Distilled TPO-45",
-      appearance: "Dark amber viscous liquid fuel",
-      particleSize: "Pre-filtered ≤ 10 micron",
-      ashContent: "≤ 0.02%",
-      moistureContent: "≤ 0.5%",
-      specificGravity: "0.91–0.94 g/cm³ at 15°C",
-      packaging: "200L Steel Drums / 24,000L Road Tankers",
-      testMethod: "ASTM D4052 / ASTM D95",
+      grade: "Tyre Pyrolysis Oil (TPO)",
+      appearance: "Liquid",
+      packaging: "Tanker load",
     },
     {
       name: "Crumb Rubber",
@@ -71,14 +80,12 @@ export function ProductsPage() {
     },
     {
       name: "Black Masterbatch",
-      grade: "Finster MB-Carbon 40%",
-      appearance: "Uniform cylindrical black pellets",
-      particleSize: "2.5–3.0 mm granular pellets",
-      ashContent: "Carrier-dependent (PE/PP)",
-      moistureContent: "≤ 0.15%",
-      specificGravity: "1.12–1.18 g/cm³",
-      packaging: "25kg moisture-barrier bags",
-      testMethod: "ISO 1183 / ASTM D1238",
+      grade: "Black Masterbatch",
+      appearance: "Granules",
+      polymer: "LLDPE (virgin)",
+      carbonContent: "30% to 45%",
+      moistureContent: "< 0.3%",
+      packaging: "25 kg laminated PP bags with HM liner",
     },
   ];
 
@@ -91,7 +98,7 @@ export function ProductsPage() {
     },
     {
       title: "Plastics & Polymers",
-      description: "High-tint circular black masterbatch carrier integration for blown film, agriculture film, injection molding, and HDPE piping.",
+      description: "Black masterbatch made with virgin polymer, for injection moulding, blow moulding, roto moulding and extrusion.",
       image: "/images/products/black-masterbatch.jpg",
       benefits: ["Superior dispersion index", "UV stabilization", "Food-contact compliant grade available"],
     },
@@ -110,6 +117,16 @@ export function ProductsPage() {
   ];
 
   const selectedSpec = technicalSpecs[selectedProductIndex];
+  const specRows = [
+    ["Physical Appearance", selectedSpec.appearance],
+    ["Particle Size / Form", selectedSpec.particleSize],
+    ["Polymer", selectedSpec.polymer],
+    ["Carbon Content", selectedSpec.carbonContent],
+    ["Ash Content Tolerance", selectedSpec.ashContent],
+    ["Moisture Content", selectedSpec.moistureContent],
+    ["Specific Gravity", selectedSpec.specificGravity],
+    ["Packaging & Dispatch", selectedSpec.packaging],
+  ].filter(([, value]) => value);
 
   return (
     <div className="w-full bg-[#120224] text-white">
@@ -309,39 +326,26 @@ export function ProductsPage() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Physical Appearance</span>
-                <p className="mt-1.5 text-base font-bold text-[#240643]">{selectedSpec.appearance}</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Particle Size / Form</span>
-                <p className="mt-1.5 text-base font-bold text-[#240643]">{selectedSpec.particleSize}</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Ash Content Tolerance</span>
-                <p className="mt-1.5 text-base font-bold text-[#240643]">{selectedSpec.ashContent}</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Moisture Content</span>
-                <p className="mt-1.5 text-base font-bold text-[#240643]">{selectedSpec.moistureContent}</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Specific Gravity</span>
-                <p className="mt-1.5 text-base font-bold text-[#240643]">{selectedSpec.specificGravity}</p>
-              </div>
-              <div className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Packaging & Dispatch</span>
-                <p className="mt-1.5 text-base font-bold text-[#240643]">{selectedSpec.packaging}</p>
-              </div>
+              {specRows.map(([label, value]) => (
+                <div key={label} className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
+                  <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">{label}</span>
+                  <p className="mt-1.5 text-base font-bold text-[#240643]">{value}</p>
+                </div>
+              ))}
             </div>
 
             <div className="mt-8 pt-6 border-t border-[#240643]/10 flex items-center justify-between text-xs text-[#4b3e5e] font-mono">
-              <span>Standard Test Method: {selectedSpec.testMethod}</span>
+              <span>{selectedSpec.testMethod ? `Standard Test Method: ${selectedSpec.testMethod}` : "Contact us for test reports and full details"}</span>
               <span className="text-[#7c3aed] font-semibold">✓ ISO 9001:2015 Process Certified</span>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ============================================================== */}
+      {/* VALUE CHAIN & END-USE INDUSTRIES (client diagram)             */}
+      {/* ============================================================== */}
+      <ValueChain />
 
       {/* ============================================================== */}
       {/* 04. INDUSTRY APPLICATIONS                                      */}
@@ -350,7 +354,7 @@ export function ProductsPage() {
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="max-w-2xl">
             <Reveal>
-              <SectionLabel tone="light">END USE SECTORS</SectionLabel>
+              <SectionLabel tone="light">INDUSTRY APPLICATIONS</SectionLabel>
             </Reveal>
             <Reveal delay={0.06}>
               <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-white leading-[1.12]">

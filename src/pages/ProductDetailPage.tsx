@@ -2,8 +2,24 @@ import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 
-// Content follows the live finstercarbon.com product pages.
-export const productDetails = {
+type ProductDetail = {
+  breadcrumb: string;
+  title: string;
+  accent: string;
+  image: string;
+  intro: string;
+  features: string[];
+  certifications: string[];
+  applications: (string | { title: string; detail: string })[];
+  /** Commercial grade, as supplied by the client. Pages without it skip the section. */
+  grade?: { label: string; value: string }[];
+  gradeNote?: string;
+};
+
+const defineProducts = <K extends string>(details: Record<K, ProductDetail>) => details;
+
+// Content follows the live finstercarbon.com product pages, plus client feedback from December 2026.
+export const productDetails = defineProducts({
   tpo: {
     breadcrumb: "TYRE PYROLYSIS OIL",
     title: "Tyre Pyrolysis Oil",
@@ -15,14 +31,20 @@ export const productDetails = {
       "A high-energy, eco-friendly industrial fuel recovered from recycled rubber waste.",
       "Transforming waste into power through energy-dense, high-grade tyre pyrolysis oil."
     ],
-    certifications: [] as string[],
+    certifications: [],
     applications: [
-      "Industrial furnace fuel",
-      "Feedstock for carbon black",
-      "Marine fuel",
+      "Petrochemical complexes",
+      "Industrial furnaces",
+      "Foundries",
       "Refinery feedstock",
-      "Petrochemical complexes"
-    ]
+      "Feedstock for carbon black",
+      "Marine fuel"
+    ],
+    grade: [
+      { label: "Physical appearance", value: "Liquid" },
+      { label: "Packaging", value: "Tanker load" }
+    ],
+    gradeNote: "Need test reports or a full specification? Contact us and our team will share the details."
   },
   "crumb-rubber": {
     breadcrumb: "CRUMB RUBBER",
@@ -35,7 +57,7 @@ export const productDetails = {
       "Multi-stage magnetic and air-suction separation ensures a 99.9% wire-free and fibre-free product.",
       "Uniform particle size distribution through precision sifting, for a consistent texture."
     ],
-    certifications: [] as string[],
+    certifications: [],
     applications: [
       "Rubberised asphalt for highways and noise-reducing pavements",
       "Sports turf infill and safety flooring for playgrounds",
@@ -50,8 +72,10 @@ export const productDetails = {
     accent: "Masterbatch",
     image: "/images/products/black-masterbatch.jpg",
     intro:
-      "Black masterbatch is a highly concentrated granular additive used in the plastics industry to give thermoplastic products deep black colour, UV resistance and opacity. It consists of carbon black pigments dispersed in a carrier resin (PE, LLDPE, ABS).",
+      "Black masterbatch is a highly concentrated granular additive used in the plastics industry to give thermoplastic products deep black colour, UV resistance and opacity. Ours is made with virgin polymer and offered with a carbon content of 30% to 45%, for injection moulding, blow moulding, roto moulding and extrusion.",
     features: [
+      "Made from virgin polymer, for clean processing and consistent quality.",
+      "Carbon content from 30% to 45%, so you can choose the loading that suits your product.",
       "High jetness: deep black colour with high gloss.",
       "Uniform colour dispersion: consistent colour and performance across the final product, preventing patches and surface defects.",
       "Compatible with a wide range of polymers, including PE, PC and ABS.",
@@ -59,13 +83,21 @@ export const productDetails = {
     ],
     certifications: ["RoHS", "Food grade"],
     applications: [
-      "Blown film industry",
-      "Pipe industry",
-      "Automotive industry",
-      "Agricultural applications"
-    ]
+      { title: "Injection moulding", detail: "Buckets, chairs, crates, pallets and other solid articles" },
+      { title: "Blow moulding", detail: "Barrels, carboys, jars and jerry cans" },
+      { title: "Roto moulding", detail: "Water tanks" },
+      { title: "Extrusion", detail: "Mulch film, garbage bags, pipes and pond liner geomembranes" }
+    ],
+    grade: [
+      { label: "Physical appearance", value: "Granules" },
+      { label: "Polymer", value: "LLDPE (virgin)" },
+      { label: "Carbon content", value: "30% to 45%" },
+      { label: "Moisture content", value: "< 0.3%" },
+      { label: "Packaging", value: "25 kg laminated PP bags with HM liner" }
+    ],
+    gradeNote: "Need a specific carbon loading or a full specification? Contact us and our team will help."
   }
-};
+});
 
 export type ProductSlug = keyof typeof productDetails;
 
@@ -172,8 +204,42 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
         </div>
       </section>
 
+      {/* Commercial grade */}
+      {p.grade && (
+        <section className="py-20 sm:py-28 bg-white border-b border-[#240643]/10">
+          <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <SectionLabel tone="dark">COMMERCIAL GRADE</SectionLabel>
+                <h2 className="mt-4 text-[clamp(2.1rem,4vw,3.25rem)] font-extrabold tracking-tight leading-[1.1]">
+                  Product <span className="text-[#7c3aed]">specification.</span>
+                </h2>
+                <p className="mt-5 text-base text-[#4b3e5e] leading-relaxed max-w-md">{p.gradeNote}</p>
+                <a
+                  href="#/contact"
+                  className="mt-7 inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#240643] text-white text-sm font-semibold tracking-wide hover:bg-[#7c3aed] transition-all duration-300"
+                >
+                  Contact us for details
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </Reveal>
+            </div>
+            <Reveal className="lg:col-span-7" delay={0.08}>
+              <dl className="rounded-2xl border border-[#240643]/10 bg-[#faf9fc] divide-y divide-[#240643]/10">
+                {p.grade.map((row) => (
+                  <div key={row.label} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 px-6 sm:px-8 py-5">
+                    <dt className="sm:w-52 flex-shrink-0 text-sm text-[#5a4872]">{row.label}</dt>
+                    <dd className="text-lg font-bold">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* Applications */}
-      <section id="applications" className="scroll-mt-24 py-20 sm:py-28 bg-white">
+      <section id="applications" className={`scroll-mt-24 py-20 sm:py-28 ${p.grade ? "bg-[#faf9fc]" : "bg-white"}`}>
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <Reveal>
             <SectionLabel tone="dark">APPLICATIONS</SectionLabel>
@@ -183,14 +249,18 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
               Where {p.title} {p.accent} <span className="text-[#7c3aed]">is used.</span>
             </h2>
           </Reveal>
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {p.applications.map((a, i) => (
-              <Reveal key={a} delay={0.05 * i}>
-                <div className="h-full p-6 rounded-2xl border border-[#240643]/10 bg-[#faf9fc]">
-                  <p className="text-base font-semibold leading-snug">{a}</p>
+          <div className={`mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 ${p.applications.length === 4 ? "" : "lg:grid-cols-3"}`}>
+            {p.applications.map((item, i) => {
+              const a = typeof item === "string" ? { title: item, detail: "" } : item;
+              return (
+              <Reveal key={a.title} delay={0.05 * i}>
+                <div className="h-full p-6 rounded-2xl border border-[#240643]/10 bg-white">
+                  <p className="text-base font-semibold leading-snug">{a.title}</p>
+                  {a.detail && <p className="mt-2 text-base text-[#4b3e5e] leading-relaxed">{a.detail}</p>}
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
