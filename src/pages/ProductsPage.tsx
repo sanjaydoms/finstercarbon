@@ -26,9 +26,13 @@ export function ProductsPage() {
       name: "Black Masterbatch",
       image: "/images/products/black-masterbatch.jpg",
     },
+    {
+      name: "Steel Shots",
+      image: "/images/products/steel-shot-illustration.jpg",
+    },
   ];
 
-  // Auto-cycle through the 4 products every 5 seconds
+  // Auto-cycle through the products every 5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveHeroProduct((prev) => (prev + 1) % heroProducts.length);
@@ -36,7 +40,7 @@ export function ProductsPage() {
     return () => clearInterval(timer);
   }, [heroProducts.length]);
 
-  // TPO and Black Masterbatch carry only the values the client confirmed (December 2026).
+  // TPO, Black Masterbatch and Steel Shots carry only the values the client confirmed (December 2026).
   const technicalSpecs: {
     name: string;
     grade: string;
@@ -48,6 +52,7 @@ export function ProductsPage() {
     carbonContent?: string;
     moistureContent?: string;
     specificGravity?: string;
+    bulkDensity?: string;
     testMethod?: string;
   }[] = [
     {
@@ -69,14 +74,13 @@ export function ProductsPage() {
     },
     {
       name: "Crumb Rubber",
-      grade: "Finster CR-30 / CR-40 Mesh",
-      appearance: "Uniform vulcanized black rubber granules",
-      particleSize: "0.4–0.8 mm (30–40 mesh)",
-      ashContent: "≤ 6.0%",
-      moistureContent: "≤ 0.75%",
-      specificGravity: "1.15–1.20 g/cm³",
+      grade: "Crumb Rubber Granules",
+      appearance: "Black rubber granules, irregular shape",
+      particleSize: "1–4 mm to 80 mesh, eight sizes",
+      carbonContent: "25 ± 1%",
+      ashContent: "7 ± 2%",
+      bulkDensity: "0.46 g/cm³",
       packaging: "25kg multi-wall bags / 1-ton jumbo bags",
-      testMethod: "ASTM D5603 / ASTM D5644",
     },
     {
       name: "Black Masterbatch",
@@ -86,6 +90,12 @@ export function ProductsPage() {
       carbonContent: "30% to 45%",
       moistureContent: "< 0.3%",
       packaging: "25 kg laminated PP bags with HM liner",
+    },
+    {
+      name: "Steel Shots",
+      grade: "Steel Shots",
+      appearance: "Round steel beads",
+      packaging: "Shared on request",
     },
   ];
 
@@ -114,6 +124,11 @@ export function ProductsPage() {
       image: "/images/products/tyre-pyrolysis-oil.jpg",
       benefits: ["High gross calorific value (>10,200 kcal/kg)", "Low sulfur content", "Consistent flash point"],
     },
+    {
+      title: "Concrete & Building Materials",
+      description: "Steel shots used as a heavy aggregate, for concrete that needs more weight and density in less space.",
+      benefits: ["Counterweights and ballast", "High-density shielding concrete", "Precast products and blocks"],
+    },
   ];
 
   const selectedSpec = technicalSpecs[selectedProductIndex];
@@ -125,16 +140,17 @@ export function ProductsPage() {
     ["Ash Content Tolerance", selectedSpec.ashContent],
     ["Moisture Content", selectedSpec.moistureContent],
     ["Specific Gravity", selectedSpec.specificGravity],
+    ["Bulk Density", selectedSpec.bulkDensity],
     ["Packaging & Dispatch", selectedSpec.packaging],
   ].filter(([, value]) => value);
 
   return (
     <div className="w-full bg-[#120224] text-white">
       {/* ============================================================== */}
-      {/* 01. HERO SECTION (Dynamic 4-Product Image Switcher)             */}
+      {/* 01. HERO SECTION (Dynamic Product Image Switcher)             */}
       {/* ============================================================== */}
       <section className="relative min-h-[78vh] lg:min-h-[88vh] flex flex-col justify-center overflow-hidden pt-28 pb-16">
-        {/* Dynamic 4-product background images with smooth crossfade */}
+        {/* Dynamic product background images with smooth crossfade */}
         {heroProducts.map((p, idx) => (
           <img
             key={p.name}
@@ -201,7 +217,7 @@ export function ProductsPage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 02. PRODUCT PORTFOLIO: 4 ASYMMETRIC / FULL-WIDTH CARDS        */}
+      {/* 02. PRODUCT PORTFOLIO: ASYMMETRIC / FULL-WIDTH CARDS        */}
       {/* ============================================================== */}
       <section id="portfolio" className="relative pt-16 sm:pt-24 pb-24 sm:pb-32 bg-[#120224] text-white scroll-mt-24 overflow-hidden">
         {/* Atmospheric ambient violet glow bridging Hero and Portfolio */}
@@ -213,18 +229,18 @@ export function ProductsPage() {
             </Reveal>
             <Reveal delay={0.06}>
               <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-white leading-[1.12]">
-                Four Materials. <br />
+                Five Materials. <br />
                 <span className="text-[#c084fc]">Multiple Industrial Possibilities.</span>
               </h2>
             </Reveal>
           </div>
         </div>
 
-        {/* 4 Cards Grid */}
+        {/* Cards Grid */}
         <div className="mt-14 w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 w-full">
             {products.map((product, i) => (
-              <Reveal key={product.number} delay={0.08 * i} className="h-full">
+              <Reveal key={product.number} delay={0.08 * i} className={`h-full ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} sm:max-lg:last:col-span-2 xl:col-span-1`}>
                 <div className="group relative min-h-[500px] lg:min-h-[640px] w-full overflow-hidden bg-[#1e2530] border-b lg:border-b-0 sm:border-r sm:even:border-r-0 lg:even:border-r border-white/10 lg:last:border-r-0 flex flex-col justify-end">
                   <img
                     src={product.image}
@@ -235,7 +251,7 @@ export function ProductsPage() {
                   <div className="absolute inset-0 bg-[#1c2430]/65 group-hover:bg-[#1c2430]/45 transition-colors duration-500 pointer-events-none" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#141a24]/95 via-[#141a24]/50 to-transparent pointer-events-none" />
 
-                  <div className="relative z-10 w-full px-6 sm:px-8 xl:px-10 pb-10 pt-24 mt-auto flex flex-col justify-end">
+                  <div className="relative z-10 w-full px-6 sm:px-8 xl:px-6 2xl:px-10 pb-10 pt-24 mt-auto flex flex-col justify-end">
                     <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
                       {product.title}
                     </h3>
@@ -366,7 +382,7 @@ export function ProductsPage() {
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             {applications.map((app, i) => (
-              <Reveal key={app.title} delay={0.08 * i}>
+              <Reveal key={app.title} delay={0.08 * i} className="md:last:odd:col-span-2">
                 <div className="group rounded-3xl overflow-hidden bg-white/[0.04] border border-white/10 p-8 sm:p-10 hover:border-[#a855f7]/50 hover:bg-white/[0.07] transition-all duration-300 h-full flex flex-col justify-between">
                   <div>
                     <h3 className="text-2xl font-bold text-white tracking-tight">

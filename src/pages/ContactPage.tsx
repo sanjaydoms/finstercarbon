@@ -254,6 +254,7 @@ export function ContactPage() {
                           <option>Tyre Pyrolysis Oil (TPO)</option>
                           <option>Crumb Rubber</option>
                           <option>Black Masterbatch</option>
+                          <option>Steel Shots</option>
                           <option>Multiple / Other Secondary Feeds</option>
                         </select>
                       </div>

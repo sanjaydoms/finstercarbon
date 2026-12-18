@@ -11,7 +11,7 @@ const feedstock = [
 
 const outputs = [
   { name: "Crumb Rubber", image: "/images/products/crumb-rubber.jpg" },
-  { name: "Steel Shots", image: "/images/products/steel-shots.png" },
+  { name: "Steel Shots", image: "/images/products/steel-shot-illustration.jpg" },
   { name: "Carbon Black", image: "/images/products/carbon-black.jpg", position: "28% 50%" },
   { name: "Retort Carbon", image: "/images/products/retort-carbon.png" },
   { name: "Steel Scrap", image: "/images/products/recovered-steel.jpg", position: "100% 90%" },

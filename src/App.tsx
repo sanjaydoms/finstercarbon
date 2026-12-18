@@ -13,7 +13,8 @@ import { SustainabilityPage } from "./pages/SustainabilityPage";
 import { EventsPage } from "./pages/EventsPage";
 import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
-import { ProductDetailPage, productDetails, type ProductSlug } from "./pages/ProductDetailPage";
+import { ProductDetailPage } from "./pages/ProductDetailPage";
+import { productDetails, type ProductSlug } from "./data/productDetails";
 
 const productSlugs = Object.keys(productDetails) as ProductSlug[];
 const detailSlug = (raw: string) =>

@@ -73,6 +73,17 @@ export const products: Product[] = [
     image: "/images/products/black-masterbatch.jpg",
     ctaLabel: "Explore Masterbatch",
     href: "#/products/black-masterbatch"
+  },
+  {
+    number: "05",
+    title: "Steel Shots",
+    tag: "Recovered Steel",
+    applications: "CONCRETE / BUILDING MATERIALS / COUNTERWEIGHTS",
+    description: "Small, round steel beads used as a heavy aggregate in concrete and building materials that need extra weight and density.",
+    specs: ["Concrete", "Building Materials"],
+    image: "/images/products/steel-shot-illustration.jpg",
+    ctaLabel: "Explore Steel Shots",
+    href: "#/products/steel-shots"
   }
 ];
 
