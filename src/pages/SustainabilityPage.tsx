@@ -65,7 +65,7 @@ export function SustainabilityPage() {
   ];
 
   return (
-    <div className="w-full bg-[#120224] text-white">
+    <div className="w-full bg-[#04170f] text-white">
       {/* ============================================================== */}
       {/* 01. HERO SECTION — SUSTAINABILITY / OUR ENVIRONMENTAL PROMISE  */}
       {/* ============================================================== */}
@@ -75,25 +75,25 @@ export function SustainabilityPage() {
           alt="Finster Carbon Sustainability"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/85 to-[#120224]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04170f] via-[#04170f]/85 to-[#04170f]/50" />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
           <div className="max-w-3xl">
             <Reveal>
-              <SectionLabel tone="light">SUSTAINABILITY</SectionLabel>
+              <SectionLabel tone="greenLight">SUSTAINABILITY</SectionLabel>
             </Reveal>
 
             <Reveal delay={0.06}>
               <h1 className="mt-5 text-[clamp(2.5rem,5.5vw,5rem)] font-extrabold tracking-tight text-white leading-[1.06]">
                 Our Environmental{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-[#c084fc]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-white to-emerald-300">
                   Promise.
                 </span>
               </h1>
             </Reveal>
 
             <Reveal delay={0.12}>
-              <p className="mt-6 text-lg sm:text-xl leading-relaxed text-purple-200/80 max-w-2xl font-light">
+              <p className="mt-6 text-lg sm:text-xl leading-relaxed text-emerald-100/80 max-w-2xl font-light">
                 At Finster Carbon, sustainability isn’t just a buzzword—it’s the foundation of everything we do. We’re committed to reducing our environmental impact while delivering exceptional products.
               </p>
             </Reveal>
@@ -102,7 +102,7 @@ export function SustainabilityPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#mission"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#7c3aed] px-8 py-4 text-sm font-semibold tracking-wide text-white hover:bg-[#6d28d9] transition-all duration-300 shadow-lg shadow-purple-600/30"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#047857] px-8 py-4 text-sm font-semibold tracking-wide text-white hover:bg-[#065f46] transition-all duration-300 shadow-lg shadow-emerald-950/40"
                 >
                   <span>Our Mission</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -122,7 +122,7 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 02. OUR MISSION                                                */}
       {/* ============================================================== */}
-      <SectionRise id="mission" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise id="mission" className="relative py-24 sm:py-32 bg-white text-[#0a2f1f] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6">
@@ -139,16 +139,16 @@ export function SustainabilityPage() {
 
             <div className="lg:col-span-6 flex flex-col justify-center">
               <Reveal>
-                <SectionLabel tone="dark">OUR MISSION</SectionLabel>
+                <SectionLabel tone="green">OUR MISSION</SectionLabel>
               </Reveal>
               <Reveal delay={0.06}>
-                <h2 className="mt-4 text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight text-[#240643] leading-[1.14]">
+                <h2 className="mt-4 text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight text-[#0a2f1f] leading-[1.14]">
                   Pioneering the future of{" "}
-                  <span className="text-[#7c3aed]">sustainable materials</span>{" "}
+                  <span className="text-[#047857]">sustainable materials</span>{" "}
                   through advanced engineering.
                 </h2>
               </Reveal>
-              <div className="mt-6 space-y-4 text-base sm:text-[17px] leading-relaxed text-[#4b3e5e]">
+              <div className="mt-6 space-y-4 text-base sm:text-[17px] leading-relaxed text-[#3d5248]">
                 <p>
                   At Finster Black, we are committed to pioneering sustainable solutions that address environmental challenges while delivering exceptional value.
                 </p>
@@ -161,16 +161,16 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 03. CIRCULAR ECONOMY & CARBON REDUCTION                        */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-32 bg-[#0d011a] text-white border-y border-white/10">
+      <section className="relative py-24 sm:py-32 bg-[#062016] text-white border-y border-white/10">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
             {missionPillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <Reveal key={pillar.num} delay={idx * 0.08}>
-                  <div className="h-full rounded-3xl bg-white/[0.03] border border-white/10 hover:border-[#a855f7]/50 hover:bg-[#250742]/50 p-8 sm:p-10 transition-all duration-300 flex flex-col justify-between">
+                  <div className="h-full rounded-3xl bg-white/[0.03] border border-white/10 hover:border-[#34d399]/50 hover:bg-[#0c4a31]/50 p-8 sm:p-10 transition-all duration-300 flex flex-col justify-between">
                     <div>
-                      <div className="w-12 h-12 rounded-2xl bg-[#7c3aed]/20 border border-[#a855f7]/30 flex items-center justify-center text-[#c084fc]">
+                      <div className="w-12 h-12 rounded-2xl bg-[#047857]/20 border border-[#34d399]/30 flex items-center justify-center text-[#6ee7b7]">
                         <Icon className="w-6 h-6" />
                       </div>
 
@@ -178,7 +178,7 @@ export function SustainabilityPage() {
                         {pillar.title}
                       </h3>
 
-                      <div className="mt-4 space-y-4 text-sm sm:text-base text-purple-200/80 leading-relaxed">
+                      <div className="mt-4 space-y-4 text-sm sm:text-base text-emerald-100/80 leading-relaxed">
                         {pillar.paragraphs.map((p, pIdx) => (
                           <p key={pIdx}>{p}</p>
                         ))}
@@ -195,15 +195,15 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 04. TECHNICAL ADVANTAGES                                       */}
       {/* ============================================================== */}
-      <section id="technical-advantages" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <section id="technical-advantages" className="relative py-24 sm:py-32 bg-white text-[#0a2f1f] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="max-w-2xl">
             <Reveal>
-              <SectionLabel tone="dark">ENGINEERING EXCELLENCE</SectionLabel>
+              <SectionLabel tone="green">ENGINEERING EXCELLENCE</SectionLabel>
             </Reveal>
             <Reveal delay={0.06}>
-              <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-[#240643] leading-[1.12]">
-                Technical <span className="text-[#7c3aed]">Advantages</span>
+              <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-[#0a2f1f] leading-[1.12]">
+                Technical <span className="text-[#047857]">Advantages</span>
               </h2>
             </Reveal>
           </div>
@@ -213,16 +213,16 @@ export function SustainabilityPage() {
               const Icon = item.icon;
               return (
                 <Reveal key={item.num} delay={idx * 0.08}>
-                  <div className="h-full rounded-3xl bg-[#faf9fc] p-8 sm:p-9 border border-[#240643]/10 shadow-sm hover:border-[#7c3aed]/35 transition-colors flex flex-col">
-                    <div className="w-13 h-13 p-3 rounded-2xl bg-[#7c3aed]/10 border border-[#7c3aed]/30 flex items-center justify-center text-[#7c3aed] self-start">
+                  <div className="h-full rounded-3xl bg-[#f1f9f5] p-8 sm:p-9 border border-[#0a2f1f]/10 shadow-sm hover:border-[#047857]/35 transition-colors flex flex-col">
+                    <div className="w-13 h-13 p-3 rounded-2xl bg-[#047857]/10 border border-[#047857]/30 flex items-center justify-center text-[#047857] self-start">
                       <Icon className="w-6 h-6" />
                     </div>
 
-                    <h3 className="mt-6 text-2xl font-bold text-[#240643]">
+                    <h3 className="mt-6 text-2xl font-bold text-[#0a2f1f]">
                       {item.title}
                     </h3>
 
-                    <div className="mt-4 space-y-3 text-sm sm:text-[15px] text-[#4b3e5e] leading-relaxed">
+                    <div className="mt-4 space-y-3 text-sm sm:text-[15px] text-[#3d5248] leading-relaxed">
                       {item.paragraphs.map((p, pIdx) => (
                         <p key={pIdx}>{p}</p>
                       ))}
@@ -238,11 +238,11 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 05. CERTIFICATIONS & COMPLIANCE                                */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-32 bg-[#0e011a] text-white">
+      <section className="relative py-24 sm:py-32 bg-[#062016] text-white">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="text-center max-w-2xl mx-auto">
             <Reveal>
-              <SectionLabel tone="light">VERIFICATION</SectionLabel>
+              <SectionLabel tone="greenLight">VERIFICATION</SectionLabel>
             </Reveal>
             <Reveal delay={0.06}>
               <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-white leading-[1.12]">
@@ -257,12 +257,12 @@ export function SustainabilityPage() {
                 key={cert.code}
                 className="rounded-2xl bg-white/[0.04] p-6 border border-white/10 flex items-start gap-4"
               >
-                <div className="p-2 rounded-xl bg-[#7c3aed]/20 text-[#c084fc] shrink-0">
+                <div className="p-2 rounded-xl bg-[#047857]/20 text-[#6ee7b7] shrink-0">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div>
                   <h4 className="text-lg font-bold text-white">{cert.code}</h4>
-                  <p className="text-xs text-purple-200/70 mt-1">{cert.label}</p>
+                  <p className="text-xs text-emerald-100/70 mt-1">{cert.label}</p>
                 </div>
               </div>
             ))}
@@ -273,18 +273,18 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 06. FINAL CTA                                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#7c3aed] text-white text-center">
+      <section className="relative py-24 sm:py-28 bg-[#047857] text-white text-center">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
             Let&apos;s Move Towards a More Circular Industrial Future.
           </h2>
-          <p className="mt-5 text-base sm:text-lg text-purple-100 max-w-xl mx-auto">
+          <p className="mt-5 text-base sm:text-lg text-emerald-50 max-w-xl mx-auto">
             Partner with Finster Carbon to decarbonize your supply chain and achieve verifiable Scope 3 reductions.
           </p>
           <div className="mt-8 flex justify-center">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#160226] hover:bg-purple-50 transition-all duration-300 shadow-xl"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#04170f] hover:bg-emerald-50 transition-all duration-300 shadow-xl"
             >
               <span>Partner With Finster Carbon</span>
               <ArrowUpRight className="w-4 h-4" />

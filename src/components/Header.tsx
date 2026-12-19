@@ -10,7 +10,8 @@ const productDropdownItems = products.map((p) => ({
   href: p.href || "#/products",
 }));
 
-export function Header() {
+/** `green` matches the Sustainability page. */
+export function Header({ green = false }: { green?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -42,7 +43,7 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transform-gpu transition-all duration-300 ease-out ${
         scrolled
-          ? "bg-[#250742]/90 py-3 shadow-lg shadow-purple-950/20 backdrop-blur-sm border-b border-white/10"
+          ? `${green ? "bg-[#063d29]/90" : "bg-[#250742]/90"} py-3 shadow-lg shadow-purple-950/20 backdrop-blur-sm border-b border-white/10`
           : "bg-transparent py-5 lg:py-7"
       }`}
     >

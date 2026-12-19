@@ -173,7 +173,7 @@ export function App() {
       />
 
       {/* Global Persistent Sticky Header */}
-      <Header />
+      <Header green={currentRoute.startsWith("sustainability")} />
 
       {/* Dynamic Page Content */}
       <main ref={mainRef} tabIndex={-1} className="flex-1 w-full outline-none">
