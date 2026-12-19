@@ -2,28 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Boxes, Factory, Flame, Droplets, type LucideIcon } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
-
-// Simple tyre glyph (lucide has no tyre icon)
-function TyreIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" />
-    </svg>
-  );
-}
 
 interface Stage {
   tag: string;
   headline: string;
   narrative: string;
   outcome: string;
-  Icon: LucideIcon | typeof TyreIcon;
+  image: string;
 }
 
 const STAGES: Stage[] = [
@@ -33,7 +21,7 @@ const STAGES: Stage[] = [
     narrative:
       "Long after a commercial tyre has crossed its final mile on the highway, its story is far from over. Our recovery network gathers end-of-life tyres from fleets and regional depots—diverting durable elastomer waste from landfills and bringing it back into purpose.",
     outcome: "Traceable feedstock intake",
-    Icon: TyreIcon,
+    image: "/images/process/tyre.webp",
   },
   {
     tag: "Sorting & Processing",
@@ -41,7 +29,7 @@ const STAGES: Stage[] = [
     narrative:
       "Inside our facility, each tyre is inspected, debeaded, and guided through precision mechanical shredding. Bulky scrap becomes clean, uniform rubber chips while embedded steel wire and textile fibers are separated early in the line.",
     outcome: "Uniform shredded chip feedstock",
-    Icon: Factory,
+    image: "/images/process/shredder.webp",
   },
   {
     tag: "Pyrolysis",
@@ -49,7 +37,7 @@ const STAGES: Stage[] = [
     narrative:
       "Inside continuous, oxygen-free reactors, shredded rubber undergoes controlled thermal depolymerization without combustion. Intense heat gently breaks long polymer chains into hydrocarbon vapour, non-condensable syngas, and solid carbon char.",
     outcome: "Zero-combustion closed reactor",
-    Icon: Flame,
+    image: "/images/process/reactor.webp",
   },
   {
     tag: "Oil & Steel",
@@ -57,7 +45,7 @@ const STAGES: Stage[] = [
     narrative:
       "Hydrocarbon vapours condense into refined Tyre Pyrolysis Oil (TPO) for industrial thermal systems, self-generated syngas loops back to heat the plant, and high-tensile bead and belt steel is recovered clean for secondary steelmaking.",
     outcome: "Refined TPO & high-tensile steel",
-    Icon: Droplets,
+    image: "/images/process/oil.webp",
   },
   {
     tag: "Product Re-entry",
@@ -65,7 +53,7 @@ const STAGES: Stage[] = [
     narrative:
       "The remaining carbon char is milled, purified, and pelletized into ASTM-grade Recovered Carbon Black (rCB)—re-entering tyres, technical rubber, polymers, and coatings to displace virgin fossil carbon and close the industrial loop.",
     outcome: "ASTM-grade circular carbon black",
-    Icon: Boxes,
+    image: "/images/process/pellets.webp",
   },
 ];
 
@@ -89,7 +77,6 @@ function Ring({
   markerRef?: React.Ref<SVGGElement>;
   onSelect?: (i: number) => void;
 }) {
-  const ActiveIcon = STAGES[active].Icon;
   return (
     <div className="relative aspect-square w-full">
       <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
@@ -98,10 +85,6 @@ function Ring({
             <stop offset="0%" stopColor="#7c3aed" />
             <stop offset="100%" stopColor="#c084fc" />
           </linearGradient>
-          <radialGradient id="fc-core" cx="50%" cy="45%" r="60%">
-            <stop offset="0%" stopColor="#3b0d6b" />
-            <stop offset="100%" stopColor="#1a0533" />
-          </radialGradient>
         </defs>
         {/* Base track with tick marks */}
         <circle cx={C} cy={C} r={R} fill="none" stroke="#240643" strokeOpacity={0.09} strokeWidth={10} />
@@ -142,9 +125,6 @@ function Ring({
             <circle r={7} fill="#fff" stroke="#7c3aed" strokeWidth={3} />
           </g>
         )}
-        {/* Core */}
-        <circle cx={C} cy={C} r={98} fill="url(#fc-core)" />
-        <circle cx={C} cy={C} r={98} fill="none" stroke="#c084fc" strokeOpacity={0.35} strokeWidth={1} />
       </svg>
 
       {/* Core content: the active stage */}
@@ -156,10 +136,10 @@ function Ring({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-            className="flex w-[40%] flex-col items-center text-center text-white"
+            className="flex w-[40%] flex-col items-center text-center"
           >
-            <ActiveIcon className="h-10 w-10 sm:h-12 sm:w-12 text-[#d8b4fe]" />
-            <span className="mt-3 text-sm sm:text-base font-bold leading-tight">{STAGES[active].tag}</span>
+            <img src={STAGES[active].image} alt="" className="aspect-square w-full object-contain" />
+            <span className="mt-1 text-sm sm:text-base font-bold leading-tight">{STAGES[active].tag}</span>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -168,8 +148,6 @@ function Ring({
       {STAGES.map((s, i) => {
         const p = pointOn(i / N);
         const isActive = i === active;
-        const isDone = i < active;
-        const Icon = s.Icon;
         return (
           <button
             key={s.tag}
@@ -180,17 +158,13 @@ function Ring({
             className="absolute -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none group"
             style={{ left: `${(p.x / 400) * 100}%`, top: `${(p.y / 400) * 100}%` }}
           >
-            <span
-              className={`grid h-12 w-12 sm:h-16 sm:w-16 place-items-center rounded-full border-2 transition-all duration-300 group-focus-visible:ring-4 group-focus-visible:ring-[#7c3aed]/40 ${
-                isActive
-                  ? "scale-110 border-[#7c3aed] bg-[#7c3aed] text-white shadow-[0_10px_30px_rgba(124,58,237,0.45)]"
-                  : isDone
-                  ? "border-[#7c3aed] bg-white text-[#7c3aed]"
-                  : "border-[#240643]/15 bg-white text-[#240643]/45"
+            <img
+              src={s.image}
+              alt=""
+              className={`h-16 w-16 sm:h-24 sm:w-24 max-w-none rounded-2xl object-contain transition-transform duration-300 group-focus-visible:ring-4 group-focus-visible:ring-[#7c3aed]/40 ${
+                isActive ? "scale-[1.2]" : "group-hover:scale-105"
               }`}
-            >
-              <Icon className="h-5 w-5 sm:h-7 sm:w-7" />
-            </span>
+            />
           </button>
         );
       })}
@@ -328,28 +302,25 @@ export function CircularProcess() {
                 <Ring active={active} onSelect={setActive} />
               </div>
               <ol className="mt-12 space-y-4">
-                {STAGES.map((s, i) => {
-                  const Icon = s.Icon;
-                  return (
-                    <li key={s.tag}>
-                      <button
-                        type="button"
-                        onClick={() => setActive(i)}
-                        className={`w-full text-left rounded-2xl border p-5 transition-colors ${
-                          i === active ? "border-[#7c3aed]/40 bg-white" : "border-[#240643]/10 bg-white/60"
-                        }`}
-                      >
-                        <span className="flex items-center gap-3 text-sm font-semibold text-[#7c3aed]">
-                          <Icon className="h-5 w-5" />
-                          {s.tag}
-                        </span>
-                        <h3 className="mt-2 text-xl font-extrabold tracking-tight leading-snug">{s.headline}</h3>
-                        <p className="mt-2 text-[15px] leading-relaxed text-[#4b3e5e]">{s.narrative}</p>
-                        <p className="mt-3 text-sm font-semibold text-[#240643]">{s.outcome}</p>
-                      </button>
-                    </li>
-                  );
-                })}
+                {STAGES.map((s, i) => (
+                  <li key={s.tag}>
+                    <button
+                      type="button"
+                      onClick={() => setActive(i)}
+                      className={`w-full text-left rounded-2xl border p-5 transition-colors ${
+                        i === active ? "border-[#7c3aed]/40 bg-white" : "border-[#240643]/10 bg-white/60"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3 text-sm font-semibold text-[#7c3aed]">
+                        <img src={s.image} alt="" className="h-14 w-14 object-contain" />
+                        {s.tag}
+                      </span>
+                      <h3 className="mt-2 text-xl font-extrabold tracking-tight leading-snug">{s.headline}</h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-[#4b3e5e]">{s.narrative}</p>
+                      <p className="mt-3 text-sm font-semibold text-[#240643]">{s.outcome}</p>
+                    </button>
+                  </li>
+                ))}
               </ol>
             </div>
           )}
