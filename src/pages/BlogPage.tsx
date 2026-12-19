@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
 import { ArrowUpRight, Clock } from "lucide-react";
+import { FinalCta } from "../components/FinalCta";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { images } from "../data/siteContent";
@@ -212,24 +213,16 @@ export function BlogPage() {
       {/* ============================================================== */}
       {/* 04. NEWSLETTER / UPDATES                                       */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#120224] text-white border-t border-white/10 text-center">
-        <div className="mx-auto max-w-2xl px-6 sm:px-10">
-          <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#c084fc]">
-            NEWSLETTER
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Stay Connected With Material Innovation.
-          </h2>
-          <p className="mt-4 text-base text-purple-200/80 leading-relaxed font-light">
-            Receive technical datasheets, circular economy case studies, and corporate quarterly developments directly from Finster Carbon.
-          </p>
-
+      <FinalCta
+        heading="Stay Connected With Material Innovation."
+        text="Receive technical datasheets, circular economy case studies, and corporate quarterly developments directly from Finster Carbon."
+      >
           {subscribed ? (
-            <div className="mt-8 p-4 rounded-2xl bg-[#7c3aed]/20 border border-[#7c3aed]/40 text-[#c084fc] font-semibold text-sm">
+            <div className="mt-8 max-w-md mx-auto p-4 rounded-2xl bg-white text-[#5b21b6] font-semibold text-sm">
               ✓ Thank you for subscribing to Finster Carbon insights!
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} className="relative mt-8 max-w-md mx-auto space-y-4">
+            <form onSubmit={handleSubscribe} className="relative mt-8 max-w-md mx-auto space-y-4 [&_label]:text-white [&_[role=alert]]:text-white">
               <div className="flex flex-col sm:flex-row gap-3">
               <input
                 type="email"
@@ -237,12 +230,12 @@ export function BlogPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your business email"
-                className="flex-1 rounded-full bg-white/10 border border-white/20 px-6 py-3.5 text-sm text-white placeholder-purple-200/40 focus:outline-none focus:ring-2 focus:ring-[#7c3aed]"
+                className="flex-1 rounded-full bg-white px-6 py-3.5 text-sm text-[#240643] placeholder-[#4b3e5e] focus:outline-none focus:ring-2 focus:ring-[#120224]"
               />
               <button
                 type="submit"
                 disabled={newsletter.status === "sending"}
-                className="rounded-full bg-[#7c3aed] hover:bg-[#6d28d9] disabled:opacity-60 disabled:cursor-wait px-7 py-3.5 text-sm font-bold text-white transition-colors"
+                className="rounded-full bg-[#120224] hover:bg-[#2e0854] disabled:opacity-60 disabled:cursor-wait px-7 py-3.5 text-sm font-bold text-white transition-colors"
               >
                 {newsletter.status === "sending" ? "Subscribing…" : "Subscribe"}
               </button>
@@ -257,8 +250,7 @@ export function BlogPage() {
               />
             </form>
           )}
-        </div>
-      </section>
+      </FinalCta>
     </div>
   );
 }

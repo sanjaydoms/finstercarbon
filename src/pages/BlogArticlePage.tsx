@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Clock } from "lucide-react";
+import { FinalCta } from "../components/FinalCta";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { articles, readMinutes, type Article, type Block } from "../data/articles";
 
@@ -89,17 +90,6 @@ export function BlogArticlePage({ article }: { article: Article }) {
               </section>
             ))}
 
-            <div className="mt-14 rounded-3xl bg-[#120224] text-white p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <p className="text-lg font-bold leading-snug max-w-sm">{article.cta.text}</p>
-              <a
-                href={article.cta.href}
-                className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-full bg-[#7c3aed] px-7 py-3.5 text-sm font-semibold hover:bg-[#6d28d9] transition-colors"
-              >
-                {article.cta.label}
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-
             <div className="mt-12 pt-8 border-t border-[#240643]/10">
               <h2 className="text-lg font-bold">Sources</h2>
               <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed">
@@ -144,6 +134,8 @@ export function BlogArticlePage({ article }: { article: Article }) {
           </div>
         </div>
       </section>
+
+      <FinalCta heading={article.cta.text} href={article.cta.href} label={article.cta.label} />
     </article>
   );
 }

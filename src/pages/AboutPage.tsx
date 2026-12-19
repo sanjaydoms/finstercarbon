@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Factory, TrendingUp, Cpu, Sparkles } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { FinalCta } from "../components/FinalCta";
 import { images } from "../data/siteContent";
 
 export function AboutPage() {
@@ -772,41 +773,12 @@ export function AboutPage() {
       {/* ============================================================== */}
       {/* 07. FINAL CTA                                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#7c3aed] text-white text-center overflow-hidden">
-        {/* Subtle Brand Pattern Overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none z-0 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div
-            className="absolute inset-0 w-full h-full opacity-[0.09]"
-            style={{
-              backgroundImage: "url('/brand-pattern-new.png')",
-              backgroundRepeat: "repeat",
-              backgroundSize: "320px",
-              mixBlendMode: "overlay",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-4xl px-6 sm:px-10">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Let&apos;s Build the Next Generation of Materials.
-          </h2>
-          <p className="mt-5 text-base sm:text-lg text-purple-100 max-w-xl mx-auto">
-            Partner with Finster Carbon to secure dependable secondary industrial commodities for your production pipelines.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#160226] hover:bg-purple-50 transition-all duration-300 shadow-xl"
-            >
-              <span>Connect With Our Team</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <FinalCta
+        heading="Let's Build the Next Generation of Materials."
+        text="Partner with Finster Carbon to secure dependable secondary industrial commodities for your production pipelines."
+        href="#contact"
+        label="Connect With Our Team"
+      />
     </div>
   );
 }

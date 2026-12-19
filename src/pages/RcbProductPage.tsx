@@ -16,6 +16,7 @@ import {
   Award
 } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
+import { CtaTexture } from "../components/FinalCta";
 import { SectionLabel } from "../components/SectionLabel";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
@@ -1218,41 +1219,40 @@ export function RcbProductPage() {
       {/* ============================================================== */}
       {/* 12. PRODUCT ENQUIRY CTA & LEAD FORM (Dark Carbon B2B Closing)  */}
       {/* ============================================================== */}
-      <section id="enquiry" className="relative py-24 sm:py-32 bg-[#120224] text-white">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
+      <section id="enquiry" className="relative py-24 sm:py-32 bg-[#7c3aed] text-white overflow-hidden">
+        <CtaTexture />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Header & Context */}
             <div className="lg:col-span-5">
               <Reveal>
-                <SectionLabel tone="light">LET'S TALK MATERIALS</SectionLabel>
+                <SectionLabel tone="white">LET'S TALK MATERIALS</SectionLabel>
               </Reveal>
 
               <Reveal delay={0.06}>
                 <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold tracking-tight text-white leading-[1.08]">
                   Looking for the <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-purple-400">
-                    Right Carbon Solution?
-                  </span>
+                  Right Carbon Solution?
                 </h2>
               </Reveal>
 
               <Reveal delay={0.12}>
-                <p className="mt-6 text-base sm:text-lg text-purple-200/80 leading-relaxed font-light">
+                <p className="mt-6 text-base sm:text-lg text-purple-100 leading-relaxed font-light">
                   Tell us about your application, technical requirements and supply needs. Let's explore the right recovered carbon black solution for your business.
                 </p>
               </Reveal>
 
-              <div className="mt-8 space-y-4 text-xs font-mono text-purple-300/80">
+              <div className="mt-8 space-y-4 text-xs font-mono text-purple-100">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-purple-300" />
+                  <CheckCircle2 className="w-4 h-4 text-white" />
                   <span>Technical samples available in 1 kg, 5 kg, and 25 kg bags</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-purple-300" />
+                  <CheckCircle2 className="w-4 h-4 text-white" />
                   <span>Direct technical compounding consultation from materials engineers</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-purple-300" />
+                  <CheckCircle2 className="w-4 h-4 text-white" />
                   <span>Global pallet and container shipping capabilities</span>
                 </div>
               </div>

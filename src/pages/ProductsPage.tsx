@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { FinalCta } from "../components/FinalCta";
 import { ValueChain } from "../components/ValueChain";
 import { products } from "../data/siteContent";
 
@@ -422,25 +423,12 @@ export function ProductsPage() {
       {/* ============================================================== */}
       {/* 05. FINAL CTA                                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#7c3aed] text-white text-center">
-        <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Need a material solution for your manufacturing process?
-          </h2>
-          <p className="mt-5 text-base sm:text-lg text-purple-100 max-w-xl mx-auto">
-            Speak with our materials engineers to test lab-batch samples and integrate circular commodities into your production.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#160226] hover:bg-purple-50 transition-all duration-300 shadow-xl"
-            >
-              <span>Request a Technical Discussion</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <FinalCta
+        heading="Need a material solution for your manufacturing process?"
+        text="Speak with our materials engineers to test lab-batch samples and integrate circular commodities into your production."
+        href="#contact"
+        label="Request a Technical Discussion"
+      />
     </div>
   );
 }

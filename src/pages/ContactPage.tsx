@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Mail, Phone, MapPin, CheckCircle2, Send, Building } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { FinalCta } from "../components/FinalCta";
 import { images } from "../data/siteContent";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
@@ -368,25 +369,12 @@ export function ContactPage() {
       {/* ============================================================== */}
       {/* 05. FINAL CTA                                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#7c3aed] text-white text-center">
-        <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Every Great Material Partnership Starts With a Conversation.
-          </h2>
-          <p className="mt-5 text-base sm:text-lg text-purple-100 max-w-xl mx-auto">
-            Talk to Finster Carbon today to accelerate your circular transition.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="mailto:bp@finstercarbon.com"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#160226] hover:bg-purple-50 transition-all duration-300 shadow-xl"
-            >
-              <span>Email Technical Team Directly</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <FinalCta
+        heading="Every Great Material Partnership Starts With a Conversation."
+        text="Talk to Finster Carbon today to accelerate your circular transition."
+        href="mailto:bp@finstercarbon.com"
+        label="Email Technical Team Directly"
+      />
     </div>
   );
 }

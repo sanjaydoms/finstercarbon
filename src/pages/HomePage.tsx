@@ -32,7 +32,12 @@ export function HomePage() {
       <Partnerships />
       {/* 8. Customer Testimonials: removed until the client supplies real, approved testimonials */}
       {/* 9. Contact (Final CTA) */}
-      <FinalCta />
+      <FinalCta
+        heading="Let's Shape What's Next."
+        text="The future of industry depends on how we approach the resources, processes, and possibilities in front of us. Start a conversation with Finster Carbon to explore how we can move forward together."
+        href="#/contact"
+        label="Contact Our Team"
+      />
     </>
   );
 }

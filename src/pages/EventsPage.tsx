@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Calendar, MapPin, Award } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { FinalCta } from "../components/FinalCta";
 import { images } from "../data/siteContent";
 
 export function EventsPage() {
@@ -331,25 +332,12 @@ export function EventsPage() {
       {/* ============================================================== */}
       {/* 05. FINAL CTA                                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#7c3aed] text-white text-center">
-        <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Meet Us. Exchange Ideas. Create Possibilities.
-          </h2>
-          <p className="mt-5 text-base sm:text-lg text-purple-100 max-w-xl mx-auto">
-            Book an in-person meeting with our technical leadership during upcoming international exhibitions.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#160226] hover:bg-purple-50 transition-all duration-300 shadow-xl"
-            >
-              <span>Connect With Our Team</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <FinalCta
+        heading="Meet Us. Exchange Ideas. Create Possibilities."
+        text="Book an in-person meeting with our technical leadership during upcoming international exhibitions."
+        href="#contact"
+        label="Connect With Our Team"
+      />
     </div>
   );
 }

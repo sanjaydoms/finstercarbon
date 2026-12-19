@@ -3,6 +3,7 @@ import React from "react";
 const TONES = {
   dark: "text-[#581c87]",
   light: "text-[#c084fc]",
+  white: "text-white",
   green: "text-[#047857]",
   greenLight: "text-[#6ee7b7]",
 };

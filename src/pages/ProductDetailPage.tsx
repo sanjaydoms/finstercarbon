@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, Award, Check, CheckCircle2, ChevronDown, Leaf, Package, Send, ShieldCheck } from "lucide-react";
 import { LeadFormExtras } from "../components/LeadFormExtras";
+import { CtaTexture } from "../components/FinalCta";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { productDetails, type ProductDetail, type ProductSlug } from "../data/productDetails";
@@ -523,14 +524,15 @@ function Enquiry({ enquiry, name }: { enquiry: ProductDetail["enquiry"]; name: s
   });
 
   return (
-    <section id="enquiry" className="scroll-mt-16 py-24 sm:py-32 bg-[#120224] text-white">
-      <div className={`${WRAP} grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start`}>
+    <section id="enquiry" className="relative scroll-mt-16 py-24 sm:py-32 bg-[#7c3aed] text-white overflow-hidden">
+      <CtaTexture />
+      <div className={`${WRAP} z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start`}>
         <Reveal className="lg:col-span-5">
-          <SectionLabel tone="light">WRITE TO US</SectionLabel>
+          <SectionLabel tone="white">WRITE TO US</SectionLabel>
           <h2 className={H2}>
-            {enquiry.heading} <span className={`block ${LIGHT_ON_DARK}`}>{enquiry.accent}</span>
+            {enquiry.heading} <span className="block">{enquiry.accent}</span>
           </h2>
-          <p className="mt-6 text-base sm:text-lg text-purple-200/80 leading-relaxed">{enquiry.text}</p>
+          <p className="mt-6 text-base sm:text-lg text-purple-100 leading-relaxed">{enquiry.text}</p>
         </Reveal>
 
         <div className="lg:col-span-7 rounded-3xl bg-[#1b0533] border border-white/15 p-6 sm:p-10 shadow-2xl">

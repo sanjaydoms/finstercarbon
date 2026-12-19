@@ -1,6 +1,7 @@
 import { ArrowUpRight, ShieldCheck, Leaf, Flame, Zap, RefreshCw, TrendingDown } from "lucide-react";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
+import { FinalCta } from "../components/FinalCta";
 import { images } from "../data/siteContent";
 
 export function SustainabilityPage() {
@@ -273,25 +274,13 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       {/* 06. FINAL CTA                                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-28 bg-[#047857] text-white text-center">
-        <div className="mx-auto max-w-4xl px-6 sm:px-10">
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Let&apos;s Move Towards a More Circular Industrial Future.
-          </h2>
-          <p className="mt-5 text-base sm:text-lg text-emerald-50 max-w-xl mx-auto">
-            Partner with Finster Carbon to decarbonize your supply chain and achieve verifiable Scope 3 reductions.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-9 py-4 text-sm font-bold text-[#04170f] hover:bg-emerald-50 transition-all duration-300 shadow-xl"
-            >
-              <span>Partner With Finster Carbon</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <FinalCta
+        green
+        heading="Let's Move Towards a More Circular Industrial Future."
+        text="Partner with Finster Carbon to decarbonize your supply chain and achieve verifiable Scope 3 reductions."
+        href="#contact"
+        label="Partner With Finster Carbon"
+      />
     </div>
   );
 }
