@@ -84,6 +84,17 @@ export const products: Product[] = [
     image: "/images/products/steel-shot-illustration.jpg",
     ctaLabel: "Explore Steel Shots",
     href: "#/products/steel-shots"
+  },
+  {
+    number: "06",
+    title: "Tyre Pyrolysis Steel",
+    tag: "Recovered Steel",
+    applications: "STEELMAKING / FOUNDRIES / METAL RECYCLING",
+    description: "Steel wire recovered from end-of-life tyres after pyrolysis: a scrap feedstock for steelmakers, foundries and metal recyclers.",
+    specs: ["Steelmaking", "Foundries"],
+    image: "/images/products/pyrolysis-steel.jpg",
+    ctaLabel: "Explore Pyrolysis Steel",
+    href: "#/products/pyrolysis-steel"
   }
 ];
 

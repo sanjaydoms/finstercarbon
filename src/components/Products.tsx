@@ -74,10 +74,10 @@ export function Products() {
       {/* 02. PRODUCT PORTFOLIO: FULL-WIDTH SEAMLESS VERTICAL PANELS     */}
       {/* ============================================================== */}
       <div className="mt-12 sm:mt-16 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full">
           {products.map((product, i) => (
-            <Wipe key={product.number} delay={0.1 * i} className={`h-full ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} sm:max-lg:last:col-span-2 xl:col-span-1`}>
-              <div className="group relative min-h-[440px] sm:min-h-[500px] lg:min-h-[600px] xl:min-h-[640px] w-full overflow-hidden bg-[#1e2530] border-b lg:border-b-0 sm:border-r sm:even:border-r-0 lg:even:border-r border-white/10 lg:last:border-r-0 flex flex-col justify-end">
+            <Wipe key={product.number} delay={0.1 * (i % 3)} className="h-full">
+              <div className="group relative min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] w-full overflow-hidden bg-[#1e2530] border-b sm:border-r border-white/10 flex flex-col justify-end">
                 {/* Full-Bleed Background Image */}
                 <img
                   src={product.image}

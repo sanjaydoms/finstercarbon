@@ -183,7 +183,7 @@ export function App() {
       </main>
 
       {/* Global Architectural Footer */}
-      <Footer />
+      <Footer green={currentRoute.startsWith("sustainability")} />
     </div>
   );
 }

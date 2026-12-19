@@ -256,6 +256,7 @@ export function ContactPage() {
                           <option>Crumb Rubber</option>
                           <option>Black Masterbatch</option>
                           <option>Steel Shots</option>
+                          <option>Tyre Pyrolysis Steel</option>
                           <option>Multiple / Other Secondary Feeds</option>
                         </select>
                       </div>

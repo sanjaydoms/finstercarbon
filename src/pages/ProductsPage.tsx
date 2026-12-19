@@ -31,6 +31,10 @@ export function ProductsPage() {
       name: "Steel Shots",
       image: "/images/products/steel-shot-illustration.jpg",
     },
+    {
+      name: "Tyre Pyrolysis Steel",
+      image: "/images/products/recovered-steel.jpg",
+    },
   ];
 
   // Auto-cycle through the products every 5 seconds
@@ -41,7 +45,7 @@ export function ProductsPage() {
     return () => clearInterval(timer);
   }, [heroProducts.length]);
 
-  // TPO, Black Masterbatch and Steel Shots carry only the values the client confirmed (December 2026).
+  // TPO, Black Masterbatch and the steel products carry only the values the client confirmed (December 2026).
   const technicalSpecs: {
     name: string;
     grade: string;
@@ -98,6 +102,12 @@ export function ProductsPage() {
       appearance: "Round steel beads",
       packaging: "Shared on request",
     },
+    {
+      name: "Tyre Pyrolysis Steel",
+      grade: "Tyre Pyrolysis Steel",
+      appearance: "Recovered steel wire",
+      packaging: "Shared on request",
+    },
   ];
 
   const applications = [
@@ -129,6 +139,11 @@ export function ProductsPage() {
       title: "Concrete & Building Materials",
       description: "Steel shots used as a heavy aggregate, for concrete that needs more weight and density in less space.",
       benefits: ["Counterweights and ballast", "High-density shielding concrete", "Precast products and blocks"],
+    },
+    {
+      title: "Steelmaking & Foundries",
+      description: "Steel wire recovered from tyre pyrolysis, used as scrap feedstock to make new steel and castings.",
+      benefits: ["Furnace charge for steelmaking", "Melting stock for foundries", "Feedstock for scrap processors"],
     },
   ];
 
@@ -230,7 +245,7 @@ export function ProductsPage() {
             </Reveal>
             <Reveal delay={0.06}>
               <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-white leading-[1.12]">
-                Five Materials. <br />
+                Six Materials. <br />
                 <span className="text-[#c084fc]">Multiple Industrial Possibilities.</span>
               </h2>
             </Reveal>
@@ -239,10 +254,10 @@ export function ProductsPage() {
 
         {/* Cards Grid */}
         <div className="mt-14 w-full">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 xl:grid-cols-5 w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full">
             {products.map((product, i) => (
-              <Reveal key={product.number} delay={0.08 * i} className={`h-full ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} sm:max-lg:last:col-span-2 xl:col-span-1`}>
-                <div className="group relative min-h-[500px] lg:min-h-[640px] w-full overflow-hidden bg-[#1e2530] border-b lg:border-b-0 sm:border-r sm:even:border-r-0 lg:even:border-r border-white/10 lg:last:border-r-0 flex flex-col justify-end">
+              <Reveal key={product.number} delay={0.08 * i} className="h-full">
+                <div className="group relative min-h-[500px] lg:min-h-[540px] w-full overflow-hidden bg-[#1e2530] border-b sm:border-r border-white/10 flex flex-col justify-end">
                   <img
                     src={product.image}
                     alt={product.title}

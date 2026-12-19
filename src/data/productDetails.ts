@@ -814,6 +814,193 @@ export const productDetails = defineProducts({
       applications: ["Counterweights", "Ballast blocks", "Shielding concrete", "Precast concrete", "Machine foundations", "Other"],
       volumes: tonnes
     }
+  },
+  "pyrolysis-steel": {
+    breadcrumb: "TYRE PYROLYSIS STEEL",
+    title: "Tyre Pyrolysis",
+    accent: "Steel",
+    tagline: "Tyre Wire, Ready for a Second Melt.",
+    image: "/images/products/recovered-steel.jpg",
+    intro:
+      "Tyre pyrolysis steel is the steel wire left behind when end-of-life tyres go through pyrolysis. Once the rubber has broken down, the wire is separated and supplied as scrap feedstock for making new steel.",
+    metrics: [
+      { value: "Wire", label: "Physical form" },
+      { value: "Steel", label: "From tyre bead and belts" },
+      { value: "Scrap", label: "Feedstock for melting" },
+      { value: "ISO 9001", label: "Certified operations" }
+    ],
+    overview: {
+      heading: "The Steel Inside Tyres,",
+      accent: "Ready to Melt Again.",
+      paragraphs: [
+        "Steel wire holds a tyre to the wheel and reinforces its tread. It is bonded tightly to the rubber, which makes it hard to recover cleanly by cutting alone.",
+        "Pyrolysis solves that. Heating the tyre without oxygen breaks the rubber down into oil, gas and solid carbon. The steel doesn't melt at these temperatures, so it stays behind as wire that can be separated and recycled."
+      ],
+      highlights: [
+        "Recovered from end-of-life tyres.",
+        "Rubber broken down by heat, not just cut away.",
+        "Can be melted and recycled again.",
+        "Part of our tyre recovery value chain."
+      ],
+      caption: "Representative image. Ask us for photos and samples of current material."
+    },
+    comparison: {
+      heading: "Two Ways to Get Steel from a Tyre.",
+      text: "Tyre steel can be pulled out mechanically or recovered after pyrolysis. The main difference is how much rubber is still attached.",
+      usual: {
+        tag: "MECHANICAL RECOVERY",
+        title: "Shredded Tyre Wire",
+        desc: "Wire pulled from tyres by shredding, grinding and magnets.",
+        points: [
+          "Rubber and fibre can stay stuck to the wire",
+          "Leftover rubber burns off in the furnace",
+          "Often needs extra cleaning before melting",
+          "Recovered while the rubber is ground into crumb"
+        ]
+      },
+      ours: {
+        tag: "AFTER PYROLYSIS",
+        title: "Tyre Pyrolysis Steel",
+        desc: "Wire left in the reactor once the rubber has broken down.",
+        points: [
+          "Rubber is broken down by heat",
+          "Wire separates from the loose carbon",
+          "May carry some carbon dust on the surface",
+          "Recovered alongside oil, gas and carbon"
+        ]
+      }
+    },
+    process: {
+      heading: "From Worn Tyre",
+      accent: "to Steel Feedstock.",
+      text: "Choose a stage to follow the steel from the tyre to the melt shop.",
+      steps: [
+        {
+          title: "Tyre Collection",
+          subtitle: "Feedstock",
+          desc: "End-of-life tyres arrive at our plant with steel wire in their beads and belts.",
+          highlight: "Steel in every tyre",
+          image: "/images/infrastructure/infra-tyre-sorting.jpg"
+        },
+        {
+          title: "Shredding",
+          subtitle: "Preparation",
+          desc: "Tyres are shredded into smaller pieces so they heat evenly in the reactor.",
+          highlight: "Sized for the reactor",
+          image: "/images/infrastructure/infra-shredding-facility.jpg"
+        },
+        {
+          title: "Pyrolysis",
+          subtitle: "Heat without oxygen",
+          desc: "The rubber breaks down into oil vapour, gas and solid carbon. The steel stays solid.",
+          highlight: "Rubber removed by heat",
+          image: "/images/infrastructure/infra-pyrolysis-reactors.jpg"
+        },
+        {
+          title: "Steel Separation",
+          subtitle: "Recovery",
+          desc: "Magnets lift the steel wire out of the solid carbon, so each material can be used on its own.",
+          highlight: "Magnetic separation",
+          image: "/images/products/pyrolysis-steel.jpg"
+        },
+        {
+          title: "Dispatch",
+          subtitle: "Supply",
+          desc: "The recovered steel is sent to steelmakers, foundries and metal recyclers.",
+          highlight: "Domestic and export supply",
+          image: "/images/infrastructure/infra-product-dispatch.jpg"
+        }
+      ]
+    },
+    benefits: {
+      heading: "Scrap with",
+      accent: "a Clear Origin.",
+      items: [
+        { title: "Known source", desc: "It comes from one type of product: end-of-life tyres." },
+        { title: "Less attached rubber", desc: "Pyrolysis breaks down the rubber that clings to mechanically recovered wire." },
+        { title: "Recyclable again", desc: "Steel can be melted and reused many times." },
+        { title: "Less ore needed", desc: "Scrap steel takes the place of some newly mined iron ore." },
+        { title: "Kept out of landfill", desc: "The wire goes back into industry, not into waste." },
+        { title: "One supply partner", desc: "Available from the same plant as our recovered carbon, oil and crumb rubber." }
+      ]
+    },
+    applications: {
+      heading: "Back into",
+      accent: "New Steel.",
+      text: "Typical uses for steel recovered from tyres. Each buyer should confirm the grade against their own charge requirements.",
+      tabs: [
+        {
+          label: "Steelmaking",
+          tagline: "Scrap for the Furnace",
+          desc: "Recovered wire can form part of the scrap mix used to make new steel.",
+          items: [
+            { name: "Electric arc furnaces", detail: "Part of the scrap charge." },
+            { name: "Induction furnaces", detail: "Melting stock for smaller mills." },
+            { name: "Billets & long products", detail: "New steel made from recycled scrap." }
+          ]
+        },
+        {
+          label: "Foundries",
+          tagline: "Melting Stock for Castings",
+          desc: "Foundries blend steel scrap into the melt to reach the composition they need.",
+          items: [
+            { name: "Iron castings", detail: "Steel scrap blended into the charge." },
+            { name: "Steel castings", detail: "Feedstock subject to chemistry checks." },
+            { name: "Machine parts", detail: "Cast components for industry." }
+          ]
+        },
+        {
+          label: "Metal Recycling",
+          tagline: "For Scrap Processors and Traders",
+          desc: "A regular stream of tyre steel for businesses that sort, press and supply scrap.",
+          items: [
+            { name: "Scrap processors", detail: "Material for pressing or further cleaning." },
+            { name: "Scrap traders", detail: "Supply for domestic and export markets." },
+            { name: "Steel shot makers", detail: "Raw material for remelting." }
+          ]
+        }
+      ]
+    },
+    specs: {
+      text: "Wire size, cleanliness, chemistry and packing can vary by batch. Tell us what your furnace or process needs and we'll confirm the details.",
+      rows: [
+        { label: "Product", value: "Tyre Pyrolysis Steel" },
+        { label: "Physical appearance", value: "Recovered steel wire" },
+        { label: "Source", value: "End-of-life tyres, after pyrolysis" },
+        { label: "Main use", value: "Scrap feedstock for melting" },
+        { label: "Chemistry & cleanliness", value: "Shared on request" },
+        { label: "Packaging", value: "Shared on request" }
+      ]
+    },
+    certifications: [],
+    supply: {
+      text: "Tell us your quantity and delivery location, and we'll confirm condition, packing and lead time.",
+      cards: [
+        { title: "Matched to your process", desc: "Share your limits for rubber, carbon and wire size so we can discuss the right material." },
+        { title: "Trial quantity", desc: "Ask about a trial quantity to test in your own furnace before you order." },
+        { title: "Near Mumbai Port", desc: "Our Khalapur plant is 40 km from Mumbai Port, for domestic and export supply." }
+      ]
+    },
+    circular: {
+      heading: "One Tyre,",
+      accent: "Nothing Wasted.",
+      text: "The rubber becomes oil, gas and carbon. The steel goes back to the furnace. Recovering both means more of every tyre stays in use."
+    },
+    faqs: [
+      { q: "What is tyre pyrolysis steel?", a: "It is the steel wire from inside a tyre, recovered after the rubber has been broken down by heat in a pyrolysis reactor." },
+      { q: "How is it different from your steel shots?", a: "Pyrolysis steel is wire, sold as scrap to be melted. Steel shots are small round beads, used as a heavy aggregate in concrete." },
+      { q: "Does pyrolysis melt the steel?", a: "No. Pyrolysis runs far below the melting point of steel, so the wire stays solid while the rubber breaks down." },
+      { q: "Is there rubber or carbon left on the wire?", a: "Most of the rubber is broken down, but some carbon dust can remain on the surface. Tell us your limits and we'll confirm the condition of the current batch." },
+      { q: "Can I use it without melting it?", a: "It is supplied as scrap feedstock, not as finished wire. It shouldn't be used as reinforcement or structural steel." },
+      { q: "Can I get a chemical analysis?", a: "Send us an enquiry with the elements and limits you need, and our team will confirm what we can provide." }
+    ],
+    enquiry: {
+      heading: "Need Steel Scrap",
+      accent: "from a Known Source?",
+      text: "Tell us about your process, quality limits and quantity. We'll confirm the condition, packing and price.",
+      applications: ["Steelmaking", "Foundry", "Scrap processing", "Trading", "Other"],
+      volumes: tonnes
+    }
   }
 });
 
