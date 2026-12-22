@@ -15,7 +15,7 @@ export function AboutPage() {
       description:
         "Company heritage established in the USA, setting foundational principles of industrial material processing and recovery discipline.",
       badge: "Inception",
-      image: "/images/cta.jpg",
+      image: "/images/timeline/1957-wire-plant.webp",
     },
     {
       year: "2009",
@@ -23,7 +23,7 @@ export function AboutPage() {
       description:
         "Commissioning of advanced processing operations in India, establishing large-scale industrial infrastructure for tyre recycling.",
       badge: "Expansion",
-      image: "/images/plant/quality-lab.webp",
+      image: "/images/timeline/2009-tyre-retreading.webp",
     },
     {
       year: "Present",
@@ -31,7 +31,7 @@ export function AboutPage() {
       description:
         "Commercial-scale continuous pyrolysis and material refining producing ASTM-grade rCB, distilled TPO, and circular secondary commodities.",
       badge: "Operational Scale",
-      image: "/images/products/pyrolysis-oil.jpg",
+      image: "/images/timeline/present-integrated-plant.webp",
     },
     {
       year: "Future",
