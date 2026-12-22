@@ -23,7 +23,7 @@ export function AboutPage() {
       description:
         "Commissioning of advanced processing operations in India, establishing large-scale industrial infrastructure for tyre recycling.",
       badge: "Expansion",
-      image: "/images/timeline/2009-tyre-retreading.webp",
+      image: "/images/timeline/2009-tyre-workshop.webp",
     },
     {
       year: "Present",
