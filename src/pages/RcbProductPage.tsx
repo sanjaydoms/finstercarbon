@@ -69,7 +69,7 @@ export function RcbProductPage() {
       title: "Material Preparation",
       subtitle: "Mechanical Pre-Processing",
       desc: "Tyres undergo multi-stage mechanical shredding, primary magnetic separation to de-wire high-tensile bead steel, and precision granulating to produce uniform rubber chips calibrated for continuous feeding.",
-      image: "/images/products/crumb-rubber.jpg",
+      image: "/images/plant/rubber-chips.webp",
       highlight: "High-Purity Rubber Granulate",
       metrics: "98% Steel Separation Efficiency"
     },
@@ -87,7 +87,7 @@ export function RcbProductPage() {
       title: "Carbon Recovery & Refining",
       subtitle: "De-ashing, Micronisation & Pelletisation",
       desc: "The raw carbonaceous solid is recovered, separated from residual sub-millimeter brass wires, de-ashed, jet-milled to tight particle distributions, and wet-pelletised with organic binders to eliminate airborne dust.",
-      image: "/images/products/carbon-black.jpg",
+      image: "/images/products/carbon-powder.webp",
       highlight: "ASTM-Equivalent Particle Geometry",
       metrics: "Jet-Milled & Pelletised Finish"
     },
@@ -352,7 +352,7 @@ export function RcbProductPage() {
                 <div className="relative rounded-3xl overflow-hidden border border-[#240643]/10 bg-white p-3 shadow-xl">
                   <div className="aspect-[4/5] w-full rounded-2xl overflow-hidden relative">
                     <img
-                      src="/images/products/carbon-black.jpg"
+                      src="/images/products/rcb-beads.webp"
                       alt="Finster Recovered Carbon Black Pellets"
                       className="w-full h-full object-cover"
                     />

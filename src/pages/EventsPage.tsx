@@ -12,7 +12,7 @@ export function EventsPage() {
       type: "exhibitions",
       year: "June 2026",
       location: "Cologne, Germany",
-      image: "/images/plant/reactor-hall.webp",
+      image: "/images/products/rcb-beads.webp",
       summary: "Connected with global tyre OEMs and tier-1 compounders on certified closed-loop circular feedstock programs.",
     },
     {
@@ -20,7 +20,7 @@ export function EventsPage() {
       type: "exhibitions",
       year: "May 2026",
       location: "Munich, Germany",
-      image: "/images/products/crumb-rubber.jpg",
+      image: "/images/plant/laboratory.webp",
       summary: "Showcased high-purity secondary carbon black compounds and zero-flaring pyrolysis engineering for European compounders.",
     },
     {
@@ -28,7 +28,7 @@ export function EventsPage() {
       type: "awards",
       year: "February 2026",
       location: "Goa, India",
-      image: "/images/plant/plant-exterior.webp",
+      image: "/images/plant/finished-bags.webp",
       summary: "Received the Tyre Recycling Excellence Award 2026 for continuous closed-loop pyrolysis and rCB commercialisation.",
     },
     {
@@ -52,7 +52,7 @@ export function EventsPage() {
       type: "conferences",
       year: "2024",
       location: "Düsseldorf, Germany",
-      image: images.brand,
+      image: "/images/products/recovered-steel.jpg",
       summary: "Showcasing high-tensile recovered steel wire performance across European electric arc furnace operators.",
     },
   ];
@@ -64,8 +64,8 @@ export function EventsPage() {
       {/* ============================================================== */}
       <section className="relative min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
         <img
-          src={images.partners}
-          alt="Finster Carbon Industry Events"
+          src="/images/events/plastindia-2026-display.webp"
+          alt="Finster Carbon display wall at Plastindia 2026"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/85 to-[#120224]/50" />
@@ -138,8 +138,8 @@ export function EventsPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-purple-200">
                 <img
-                  src={images.partners}
-                  alt="MRAI Conference"
+                  src="/images/plant/plant-exterior.webp"
+                  alt="Finster Carbon plant exterior"
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -3,7 +3,7 @@ export const images = {
   brand: "/images/brand.jpg",
   about: "/images/plant/reactor-hall.webp",
   engineering: "/images/engineering.jpg",
-  sustainability: "/images/products/crumb-rubber.jpg",
+  sustainability: "/images/plant/solar-roof.webp",
   partners: "/images/partners.jpg",
   cta: "/images/plant/plant-exterior.webp"
 };
@@ -38,7 +38,7 @@ export const products: Product[] = [
     applications: "RUBBER / PLASTICS / COATINGS",
     description: "A sustainable output from the pyrolysis of end-of-life tyres: a greener alternative to petroleum-based carbon black for reinforcing rubber, plastics and coatings.",
     specs: ["Rubber", "Plastics", "Coatings"],
-    image: "/images/products/carbon-black.jpg",
+    image: "/images/products/rcb-beads.webp",
     ctaLabel: "Explore rCB →",
     href: "#/products/rcb"
   },
@@ -49,7 +49,7 @@ export const products: Product[] = [
     applications: "PETROCHEMICAL COMPLEXES / FURNACES / FOUNDRIES",
     description: "A high-energy liquid fuel from the thermal decomposition of waste tyres: a cost-effective alternative to conventional fossil fuels.",
     specs: ["Industrial Fuel", "Feedstock"],
-    image: "/images/products/tyre-pyrolysis-oil.jpg",
+    image: "/images/products/tpo-sample.webp",
     ctaLabel: "Explore TPO",
     href: "#/products/tpo"
   },
@@ -82,7 +82,7 @@ export const products: Product[] = [
     applications: "CONCRETE / BUILDING MATERIALS / COUNTERWEIGHTS",
     description: "Small, round steel beads used as a heavy aggregate in concrete and building materials that need extra weight and density.",
     specs: ["Concrete", "Building Materials"],
-    image: "/images/products/steel-shot-illustration.jpg",
+    image: "/images/products/steel-shots.webp",
     ctaLabel: "Explore Steel Shots",
     href: "#/products/steel-shots"
   },
@@ -93,7 +93,7 @@ export const products: Product[] = [
     applications: "STEELMAKING / FOUNDRIES / METAL RECYCLING",
     description: "Steel wire recovered from end-of-life tyres after pyrolysis: a scrap feedstock for steelmakers, foundries and metal recyclers.",
     specs: ["Steelmaking", "Foundries"],
-    image: "/images/products/pyrolysis-steel.jpg",
+    image: "/images/products/tyre-steel-wire.webp",
     ctaLabel: "Explore Pyrolysis Steel",
     href: "#/products/pyrolysis-steel"
   }

@@ -23,7 +23,7 @@ export function AboutPage() {
       description:
         "Commissioning of advanced processing operations in India, establishing large-scale industrial infrastructure for tyre recycling.",
       badge: "Expansion",
-      image: "/images/timeline/2009-tyre-recycling-plant.jpg",
+      image: "/images/plant/quality-lab.webp",
     },
     {
       year: "Present",
@@ -31,7 +31,7 @@ export function AboutPage() {
       description:
         "Commercial-scale continuous pyrolysis and material refining producing ASTM-grade rCB, distilled TPO, and circular secondary commodities.",
       badge: "Operational Scale",
-      image: "/images/products/carbon-black.jpg",
+      image: "/images/products/pyrolysis-oil.jpg",
     },
     {
       year: "Future",
@@ -62,17 +62,17 @@ export function AboutPage() {
     {
       title: "Secondary Material Recovery",
       description: "Precision multi-stage classification and micronisation yielding high-purity rCB and fuels.",
-      image: "/images/products/carbon-black.jpg",
+      image: "/images/products/rcb-beads.webp",
     },
     {
       title: "Quality Testing Laboratories",
       description: "In-house spectrometry, ash-content determination, and colloidal reinforcement verification.",
-      image: "/images/plant/quality-lab.webp",
+      image: "/images/plant/laboratory.webp",
     },
     {
       title: "Finished Product Handling",
       description: "Automated pelletising, nitrogen-blanketed packaging, and containerised bulk dispatch.",
-      image: "/images/infrastructure/infra-product-dispatch.jpg",
+      image: "/images/plant/finished-bags.webp",
     },
   ];
 
@@ -110,8 +110,8 @@ export function AboutPage() {
       {/* ============================================================== */}
       <section className="relative min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
         <img
-          src={images.about}
-          alt="Finster Carbon reactor hall"
+          src="/images/plant/storage-tanks.webp"
+          alt="Storage tanks at the Finster Carbon plant"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/80 to-[#120224]/50" />

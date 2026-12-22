@@ -244,7 +244,7 @@ function Hero({ p }: { p: ProductDetail }) {
   return (
     <section className="relative min-h-[90vh] flex items-center pt-32 pb-20 bg-[#120224] text-white overflow-hidden">
       <div className="absolute inset-0">
-        <img src={p.image} alt="" className="w-full h-full object-cover opacity-30 scale-105 grayscale contrast-125" />
+        <img src={p.heroImage} alt="" className="w-full h-full object-cover opacity-30 scale-105 grayscale contrast-125" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#120224] via-[#120224]/90 to-[#120224]/70" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-transparent to-[#120224]/80" />
       </div>

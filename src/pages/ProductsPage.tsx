@@ -21,15 +21,15 @@ export function ProductsPage() {
     },
     {
       name: "Crumb Rubber",
-      image: "/images/products/crumb-rubber.jpg",
+      image: "/images/plant/processing-hall.webp",
     },
     {
       name: "Black Masterbatch",
-      image: "/images/products/black-masterbatch.jpg",
+      image: "/images/plant/finished-bags.webp",
     },
     {
       name: "Steel Shots",
-      image: "/images/products/steel-shot-illustration.jpg",
+      image: "/images/products/steel-grit.webp",
     },
     {
       name: "Tyre Pyrolysis Steel",

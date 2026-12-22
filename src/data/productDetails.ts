@@ -8,6 +8,8 @@ export type ProductDetail = {
   accent: string;
   tagline: string;
   image: string;
+  /** Background behind the page title. */
+  heroImage: string;
   intro: string;
   metrics: { value: string; label: string }[];
   overview: { heading: string; accent: string; paragraphs: string[]; highlights: string[]; caption: string };
@@ -50,7 +52,8 @@ export const productDetails = defineProducts({
     title: "Tyre Pyrolysis Oil",
     accent: "(TPO)",
     tagline: "Energy Recovered from Every Tyre.",
-    image: "/images/products/pyrolysis-oil.jpg",
+    image: "/images/products/tpo-density-test.webp",
+    heroImage: "/images/products/pyrolysis-oil.jpg",
     intro:
       "Tyre Pyrolysis Oil (TPO) is a high-energy liquid fuel derived from the thermal decomposition of waste tyres. It serves as a sustainable, cost-effective alternative to conventional fossil fuels, helping industries reduce their environmental footprint while maintaining high calorific efficiency.",
     metrics: [
@@ -117,7 +120,7 @@ export const productDetails = defineProducts({
           subtitle: "Preparation",
           desc: "Tyres are shredded into even pieces, and the embedded steel wire is separated so it can be recovered too.",
           highlight: "Steel separated for recovery",
-          image: "/images/infrastructure/infra-shredding-facility.jpg"
+          image: "/images/plant/rubber-chips.webp"
         },
         {
           title: "Pyrolysis",
@@ -131,7 +134,7 @@ export const productDetails = defineProducts({
           subtitle: "Oil recovery",
           desc: "The vapour is cooled and condensed into liquid oil. Gas that doesn't condense is used to fire the reactors.",
           highlight: "Process gas reused as plant fuel",
-          image: "/images/infrastructure/infra-pyrolysis-reactors.jpg"
+          image: "/images/engineering.jpg"
         },
         {
           title: "Storage & Dispatch",
@@ -227,6 +230,7 @@ export const productDetails = defineProducts({
     accent: "Rubber",
     tagline: "Clean Granules. Consistent Quality.",
     image: "/images/products/crumb-rubber.jpg",
+    heroImage: "/images/plant/plant-exterior.webp",
     intro:
       "Crumb rubber is made from 100% recycled scrap tyres. Our advanced mechanical grinding process guarantees a clean granulate free of steel and fibres, making it suitable for high-performance industrial and consumer applications.",
     metrics: [
@@ -293,7 +297,7 @@ export const productDetails = defineProducts({
           subtitle: "Size reduction",
           desc: "Whole tyres are shredded into chips that can be fed evenly into the granulating line.",
           highlight: "Even chips for steady grinding",
-          image: "/images/infrastructure/infra-shredding-facility.jpg"
+          image: "/images/plant/rubber-chips.webp"
         },
         {
           title: "Separation",
@@ -307,14 +311,14 @@ export const productDetails = defineProducts({
           subtitle: "Sizing",
           desc: "The rubber is cut to size and passed through precision sieves to give a uniform particle size.",
           highlight: "Eight grades and sizes",
-          image: "/images/products/crumb-rubber.jpg"
+          image: "/images/products/crumb-rubber-closeup.webp"
         },
         {
           title: "Testing & Dispatch",
           subtitle: "Quality control",
           desc: "Batches are checked in our laboratory, then packed for delivery.",
           highlight: "Tested in-house",
-          image: "/images/plant/quality-lab.webp"
+          image: "/images/plant/laboratory.webp"
         }
       ]
     },
@@ -430,6 +434,7 @@ export const productDetails = defineProducts({
     accent: "Masterbatch",
     tagline: "It's the New Black.",
     image: "/images/products/black-masterbatch.jpg",
+    heroImage: "/images/plant/finished-bags.webp",
     intro:
       "Black masterbatch is a highly concentrated granular additive used in the plastics industry to give thermoplastic products deep black colour, UV resistance and opacity. Ours is made with virgin polymer and offered with a carbon content of 30% to 45%, for injection moulding, blow moulding, roto moulding and extrusion.",
     metrics: [
@@ -489,7 +494,7 @@ export const productDetails = defineProducts({
           subtitle: "Selection",
           desc: "Virgin LLDPE and carbon black are selected to suit the grade being made.",
           highlight: "Virgin polymer carrier",
-          image: "/images/products/carbon-black.jpg"
+          image: "/images/products/rcb-beads.webp"
         },
         {
           title: "Blending",
@@ -503,21 +508,21 @@ export const productDetails = defineProducts({
           subtitle: "Dispersion",
           desc: "The blend is melted and mixed so the carbon is spread evenly through the polymer.",
           highlight: "Uniform dispersion",
-          image: "/images/timeline/future-circular-polymers.jpg"
+          image: "/images/engineering.jpg"
         },
         {
           title: "Granulating",
           subtitle: "Finishing",
           desc: "The compound is cooled and cut into even granules that feed smoothly into your machine.",
           highlight: "Free-flowing granules",
-          image: "/images/products/black-masterbatch.jpg"
+          image: "/images/products/black-masterbatch-closeup.webp"
         },
         {
           title: "Testing & Packing",
           subtitle: "Quality control",
           desc: "Batches are tested in our laboratory, then packed in lined bags that keep moisture out.",
           highlight: "Moisture below 0.3%",
-          image: "/images/plant/quality-lab.webp"
+          image: "/images/plant/laboratory.webp"
         }
       ]
     },
@@ -634,7 +639,8 @@ export const productDetails = defineProducts({
     title: "Steel",
     accent: "Shots",
     tagline: "Small Beads. Serious Weight.",
-    image: "/images/products/steel-shot-illustration.jpg",
+    image: "/images/products/steel-shots.webp",
+    heroImage: "/images/products/recovered-steel.jpg",
     intro:
       "Steel shots are small, round steel beads used in concrete and building materials. Mixed in as a heavy aggregate, they add weight and density where ordinary stone can't, from counterweights to shielding walls.",
     metrics: [
@@ -656,7 +662,7 @@ export const productDetails = defineProducts({
         "Much denser than stone aggregate.",
         "Part of our tyre recovery value chain."
       ],
-      caption: "Illustration. Ask us for photos and samples of the current grade."
+      caption: "Steel shots. Ask us for a sample of the current grade."
     },
     comparison: {
       heading: "When Ordinary Stone Isn't Heavy Enough.",
@@ -701,28 +707,28 @@ export const productDetails = defineProducts({
           subtitle: "Opening up the tyre",
           desc: "Tyres are shredded so the steel wire can be released from the rubber.",
           highlight: "Wire released from rubber",
-          image: "/images/infrastructure/infra-shredding-facility.jpg"
+          image: "/images/plant/rubber-chips.webp"
         },
         {
           title: "Steel Separation",
           subtitle: "Recovery",
           desc: "Magnets separate the steel from the rubber and fibre, so each material can be used on its own.",
           highlight: "Magnetic separation",
-          image: "/images/products/recovered-steel.jpg"
+          image: "/images/products/tyre-steel-wire.webp"
         },
         {
           title: "Steel Shots",
           subtitle: "Finished material",
           desc: "Steel is supplied as small round beads that can be weighed and mixed like any other aggregate.",
           highlight: "Round steel beads",
-          image: "/images/products/steel-shot-illustration.jpg"
+          image: "/images/products/steel-grit.webp"
         },
         {
           title: "Dispatch",
           subtitle: "Supply",
           desc: "Material is packed and sent to concrete producers and building material manufacturers.",
           highlight: "Domestic and export supply",
-          image: "/images/infrastructure/infra-product-dispatch.jpg"
+          image: "/images/plant/finished-bags.webp"
         }
       ]
     },
@@ -820,7 +826,8 @@ export const productDetails = defineProducts({
     title: "Tyre Pyrolysis",
     accent: "Steel",
     tagline: "Tyre Wire, Ready for a Second Melt.",
-    image: "/images/products/recovered-steel.jpg",
+    image: "/images/products/tyre-steel-wire.webp",
+    heroImage: "/images/plant/processing-hall.webp",
     intro:
       "Tyre pyrolysis steel is the steel wire left behind when end-of-life tyres go through pyrolysis. Once the rubber has broken down, the wire is separated and supplied as scrap feedstock for making new steel.",
     metrics: [
@@ -887,14 +894,14 @@ export const productDetails = defineProducts({
           subtitle: "Preparation",
           desc: "Tyres are shredded into smaller pieces so they heat evenly in the reactor.",
           highlight: "Sized for the reactor",
-          image: "/images/infrastructure/infra-shredding-facility.jpg"
+          image: "/images/plant/rubber-chips.webp"
         },
         {
           title: "Pyrolysis",
           subtitle: "Heat without oxygen",
           desc: "The rubber breaks down into oil vapour, gas and solid carbon. The steel stays solid.",
           highlight: "Rubber removed by heat",
-          image: "/images/infrastructure/infra-pyrolysis-reactors.jpg"
+          image: "/images/plant/reactor-hall.webp"
         },
         {
           title: "Steel Separation",
@@ -908,7 +915,7 @@ export const productDetails = defineProducts({
           subtitle: "Supply",
           desc: "The recovered steel is sent to steelmakers, foundries and metal recyclers.",
           highlight: "Domestic and export supply",
-          image: "/images/infrastructure/infra-product-dispatch.jpg"
+          image: "/images/plant/plant-exterior.webp"
         }
       ]
     },

@@ -6,17 +6,17 @@ import { SectionLabel } from "./SectionLabel";
 // Content follows the value-chain diagram supplied by the client (December 2026).
 const feedstock = [
   { name: "Tyre bales", image: "/images/infrastructure/infra-tyre-sorting.jpg" },
-  { name: "20 mm chips", image: "/images/plant/processing-hall.webp", position: "0% 88%" },
+  { name: "20 mm chips", image: "/images/plant/rubber-chips.webp" },
 ];
 
 const outputs = [
   { name: "Crumb Rubber", image: "/images/products/crumb-rubber.jpg" },
-  { name: "Steel Shots", image: "/images/products/steel-shot-illustration.jpg" },
+  { name: "Steel Shots", image: "/images/products/steel-shots.webp" },
   { name: "Carbon Black", image: "/images/products/carbon-black.jpg", position: "28% 50%" },
   { name: "Retort Carbon", image: "/images/products/retort-carbon.png" },
-  { name: "Steel Scrap", image: "/images/products/recovered-steel.jpg", position: "100% 90%" },
+  { name: "Steel Scrap", image: "/images/products/tyre-steel-wire.webp" },
   { name: "Black Masterbatch", image: "/images/products/black-masterbatch.jpg" },
-  { name: "Pyrolysis Oil", image: "/images/products/tyre-pyrolysis-oil.jpg" },
+  { name: "Pyrolysis Oil", image: "/images/products/tpo-sample.webp" },
 ];
 
 // "drop" places each icon along the arc on wide screens.
@@ -107,7 +107,6 @@ export function ValueChain() {
                       alt=""
                       loading="lazy"
                       className="aspect-[3/2] w-full rounded-xl object-cover"
-                      style={{ objectPosition: item.position }}
                     />
                     <figcaption className="mt-2 text-sm font-semibold">{item.name}</figcaption>
                   </figure>

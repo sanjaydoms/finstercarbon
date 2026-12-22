@@ -35,7 +35,7 @@ export function Sustainability() {
 
       <div ref={ref} className="mx-auto mt-16 max-w-[1600px] px-4 md:px-6 lg:mt-20">
         <motion.div style={{ clipPath }} className="overflow-hidden">
-          <img src={images.sustainability} alt="Green river valley at golden hour with a low-profile facility in the distance" className="aspect-[4/3] w-full object-cover sm:aspect-[21/9]" />
+          <img src={images.sustainability} alt="Solar panels across the roof of the Finster Carbon plant" className="aspect-[4/3] w-full object-cover sm:aspect-[21/9]" />
         </motion.div>
       </div>
 

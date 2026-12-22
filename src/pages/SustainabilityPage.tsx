@@ -72,7 +72,7 @@ export function SustainabilityPage() {
       {/* ============================================================== */}
       <section className="relative min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
         <img
-          src={images.sustainability}
+          src="/images/plant/storage-tanks.webp"
           alt="Finster Carbon Sustainability"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
@@ -130,8 +130,8 @@ export function SustainabilityPage() {
               <Wipe>
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-zinc-200">
                 <img
-                  src={images.brand}
-                  alt="End of life tyres recycling"
+                  src={images.sustainability}
+                  alt="Solar panels across the roof of the Finster Carbon plant"
                   className="w-full h-full object-cover"
                 />
               </div>

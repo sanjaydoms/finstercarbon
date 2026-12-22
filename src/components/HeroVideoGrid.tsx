@@ -34,15 +34,15 @@ const VIDEO_TILES: VideoTile[] = [
   },
   // Tile 4: Mid-Right Technical Detail (Cols 9-12, Rows 3-4 on Desktop) - STILL until plant footage is supplied
   {
-    poster: "/images/products/crumb-rubber.jpg",
-    alt: "Hand holding crumb rubber granules",
+    poster: "/images/plant/finished-bags.webp",
+    alt: "Pallets of packed Finster Carbon bags in the warehouse",
     className: "col-span-6 md:col-span-4 lg:col-span-4 row-span-2",
     isVideo: false,
   },
   // Tile 5: Bottom-Left Heavy Industrial (Cols 1-4, Rows 5-6 on Desktop) - VIDEO
   {
     src: "/videos/grid-2.mp4",
-    poster: "/images/engineering.jpg",
+    poster: "/images/hero/grid-2.webp",
     alt: "Engineers inspecting industrial facility infrastructure",
     className: "col-span-6 md:col-span-4 lg:col-span-4 row-span-2",
     isVideo: true,
@@ -50,7 +50,7 @@ const VIDEO_TILES: VideoTile[] = [
   // Tile 6: Bottom-Center Material Transformation (Cols 5-9, Rows 5-6 on Desktop) - VIDEO
   {
     src: "/videos/grid-3-opt.mp4",
-    poster: "/images/engineering.jpg",
+    poster: "/images/hero/grid-3-opt.webp",
     alt: "Advanced secondary material recovery and processing plant",
     className: "col-span-6 md:col-span-6 lg:col-span-5 row-span-2",
     isVideo: true,
@@ -58,7 +58,7 @@ const VIDEO_TILES: VideoTile[] = [
   // Tile 7: Bottom-Right Precision Systems (Cols 10-12, Rows 5-6 on Desktop) - VIDEO
   {
     src: "/videos/grid-5.mp4",
-    poster: "/images/engineering.jpg",
+    poster: "/images/hero/grid-5.webp",
     alt: "Precision automated robotic machinery and operations",
     className: "col-span-12 md:col-span-6 lg:col-span-3 row-span-2",
     isVideo: true,
