@@ -111,11 +111,11 @@ export function Footer({ green = false }: { green?: boolean }) {
         <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
           <p>© {year} Finster Carbon. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#privacy" className={linkClass}>
+            <a href="#/privacy-policy" className={linkClass}>
               Privacy Policy
             </a>
-            <a href="#terms" className={linkClass}>
-              Terms of Use
+            <a href="#/terms" className={linkClass}>
+              Terms &amp; Conditions
             </a>
           </div>
         </div>

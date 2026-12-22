@@ -31,7 +31,12 @@ export function LeadFormExtras({ tone, consent, onConsent, trap, onTrap, error }
           className="mt-0.5 h-4 w-4 flex-shrink-0 accent-[#7c3aed]"
         />
         <span>
-          I agree to Finster Carbon storing my details and contacting me about this request.
+          I agree to Finster Carbon storing my details and contacting me about this request, as described in the{" "}
+          {/* New tab, so a half-filled form isn't lost */}
+          <a href="#/privacy-policy" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:no-underline">
+            Privacy Policy
+          </a>
+          .
         </span>
       </label>
 

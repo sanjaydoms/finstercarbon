@@ -15,6 +15,7 @@ import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { BlogArticlePage } from "./pages/BlogArticlePage";
+import { LegalPage } from "./pages/LegalPage";
 import { findArticle } from "./data/articles";
 import { productDetails, type ProductSlug } from "./data/productDetails";
 
@@ -34,6 +35,8 @@ const pageLabels: Record<string, string> = {
   events: "Events",
   blog: "Blog",
   contact: "Contact Us",
+  "privacy-policy": "Privacy Policy",
+  terms: "Terms & Conditions",
 };
 const labelFor = (route: string) =>
   route.startsWith("product:")
@@ -87,7 +90,8 @@ export function App() {
       setNextRoute(route);
       // Animations don't run in a hidden tab, so switch straight away there
       if (reduce || document.hidden) showNextPage();
-      else setCurtain("cover");
+      // A transition already under way finishes first; onRevealed then starts the next one
+      else setCurtain((phase) => (phase === "idle" ? "cover" : phase));
     };
 
     const handleHashChange = () => {
@@ -109,6 +113,8 @@ export function App() {
         goTo(blogRoute(raw));
       } else if (raw.startsWith("contact")) {
         goTo("contact");
+      } else if (raw === "privacy-policy" || raw === "terms") {
+        goTo(raw);
       } else if (!raw || raw === "home" || raw === "top") {
         goTo("home");
       }
@@ -149,6 +155,9 @@ export function App() {
         return <BlogPage />;
       case "contact":
         return <ContactPage />;
+      case "privacy-policy":
+      case "terms":
+        return <LegalPage slug={currentRoute} />;
       case "home":
       default:
         return <HomePage />;
@@ -169,7 +178,7 @@ export function App() {
           // Let the new page paint under the curtain before lifting it
           requestAnimationFrame(() => requestAnimationFrame(() => setCurtain("reveal")));
         }}
-        onRevealed={() => setCurtain("idle")}
+        onRevealed={() => setCurtain(nextRouteRef.current === shownRouteRef.current ? "idle" : "cover")}
       />
 
       {/* Global Persistent Sticky Header */}
