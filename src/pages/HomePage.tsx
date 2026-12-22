@@ -1,8 +1,7 @@
 import { HeroVideoGrid } from "../components/HeroVideoGrid";
 import { About } from "../components/About";
-import { Products } from "../components/Products";
+import { MaterialsIntro, Products } from "../components/Products";
 import { CircularProcess } from "../components/CircularProcess";
-import { Approach } from "../components/Approach";
 import { Engineering } from "../components/Engineering";
 import { BrandStatement } from "../components/BrandStatement";
 import { Capabilities } from "../components/Capabilities";
@@ -16,12 +15,12 @@ export function HomePage() {
       <HeroVideoGrid />
       {/* 2. About Us */}
       <About />
-      {/* 2.5. Our Products / Materials */}
-      <Products />
+      {/* 2.5. Materials */}
+      <MaterialsIntro />
       {/* 2.8. The Finster Carbon Circular Process */}
       <CircularProcess />
-      {/* 3. Our Approach */}
-      <Approach />
+      {/* 3. Our Products */}
+      <Products />
       {/* 4. Engineering & Operations */}
       <Engineering />
       {/* 5. Brand Statement */}

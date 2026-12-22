@@ -3,11 +3,12 @@ import { Reveal, SectionRise, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { products } from "../data/siteContent";
 
-export function Products() {
+/** Opening statement. The product cards follow after the circular process section. */
+export function MaterialsIntro() {
   return (
     <SectionRise
-      id="products"
-      className="relative w-full scroll-mt-24 bg-[#f8f6fc] text-[#240643] overflow-hidden py-20 sm:py-24 lg:py-32"
+      id="materials"
+      className="relative w-full scroll-mt-24 bg-[#f8f6fc] text-[#240643] overflow-hidden pt-20 sm:pt-24 lg:pt-32 pb-8 sm:pb-12 -mb-px"
     >
       {/* Soft atmospheric background ambient gradients */}
       <div
@@ -33,7 +34,7 @@ export function Products() {
         {/* ============================================================== */}
         {/* 01. SECTION HEADER                                            */}
         {/* ============================================================== */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-12 sm:pb-16 border-b border-[#240643]/10">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <div className="max-w-2xl">
             <Reveal>
               <SectionLabel tone="dark">MATERIALS</SectionLabel>
@@ -55,14 +56,14 @@ export function Products() {
             </Reveal>
           </div>
 
-          {/* Section CTA linking to Our Approach */}
+          {/* Section CTA linking to the product cards */}
           <Reveal delay={0.15}>
             <div className="flex items-center">
               <a
-                href="#approach"
+                href="#our-products"
                 className="group inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-semibold tracking-wide text-white bg-[#7c3aed] hover:bg-[#6d28d9] shadow-lg shadow-purple-600/25 transition-all duration-300 hover:shadow-xl hover:shadow-purple-600/35 hover:-translate-y-0.5 active:scale-95"
               >
-                <span>Our Approach</span>
+                <span>See Our Products</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
@@ -70,10 +71,23 @@ export function Products() {
         </div>
       </div>
 
-      {/* ============================================================== */}
-      {/* 02. PRODUCT PORTFOLIO: FULL-WIDTH SEAMLESS VERTICAL PANELS     */}
-      {/* ============================================================== */}
-      <div className="mt-12 sm:mt-16 w-full">
+    </SectionRise>
+  );
+}
+
+/** Product cards: full-width seamless vertical panels. */
+export function Products() {
+  return (
+    <section id="our-products" className="relative w-full scroll-mt-16 bg-[#f8f6fc] text-[#240643] overflow-hidden pt-20 sm:pt-24">
+      <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
+        <Reveal>
+          <SectionLabel tone="dark">OUR PRODUCTS</SectionLabel>
+          <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight leading-[1.12]">
+            Explore Our <span className="text-[#7c3aed]">Product Range.</span>
+          </h2>
+        </Reveal>
+      </div>
+      <div className="mt-10 sm:mt-14 w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full">
           {products.map((product, i) => (
             <Wipe key={product.number} delay={0.1 * (i % 3)} className="h-full">
@@ -134,6 +148,6 @@ export function Products() {
           ))}
         </div>
       </div>
-    </SectionRise>
+    </section>
   );
 }

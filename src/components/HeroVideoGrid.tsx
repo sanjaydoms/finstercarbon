@@ -161,10 +161,10 @@ export function HeroVideoGrid() {
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
             {/* Primary CTA */}
             <a
-              href="#approach"
+              href="#circular-process"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-[#120224] text-[15px] font-medium tracking-wide transition-all duration-300 hover:bg-[#a855f7] hover:text-white shadow-lg hover:shadow-xl active:scale-[0.98] group"
             >
-              <span>Discover Our Approach</span>
+              <span>Discover Our Process</span>
               <ArrowUpRight className="h-4 w-4 stroke-[2.25] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 

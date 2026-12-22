@@ -107,13 +107,6 @@ export const companyStats = [
   { value: "36,000 Tons", label: "Annual TPO Production", detail: "Single largest vertically integrated TPO facility in the world" }
 ];
 
-export const approachStages = [
-{ number: "01", title: "Resource Collection", description: "Responsible handling of end-of-life resources." },
-{ number: "02", title: "Preparation", description: "Structured preparation for recovery processes." },
-{ number: "03", title: "Transformation", description: "Industrial processes designed around resource recovery." },
-{ number: "04", title: "Circular Value", description: "Supporting more responsible resource utilisation." }];
-
-
 export const operations = [
 "Process-driven operations",
 "Industrial infrastructure and equipment",
@@ -154,5 +147,4 @@ export const contactDetails = {
 export const socialLinks = [
 { label: "LinkedIn", href: "https://www.linkedin.com" },
 { label: "Instagram", href: "https://www.instagram.com" },
-{ label: "X", href: "https://x.com" },
 { label: "YouTube", href: "https://www.youtube.com" }];
