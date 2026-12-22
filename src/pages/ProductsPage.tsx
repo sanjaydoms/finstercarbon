@@ -99,7 +99,7 @@ export function ProductsPage() {
     {
       name: "Steel Shots",
       grade: "Steel Shots",
-      appearance: "Round steel beads",
+      appearance: "Cut steel pieces",
       packaging: "Shared on request",
     },
     {

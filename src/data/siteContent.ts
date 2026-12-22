@@ -80,7 +80,7 @@ export const products: Product[] = [
     title: "Steel Shots",
     tag: "Recovered Steel",
     applications: "CONCRETE / BUILDING MATERIALS / COUNTERWEIGHTS",
-    description: "Small, round steel beads used as a heavy aggregate in concrete and building materials that need extra weight and density.",
+    description: "Small, cut pieces of steel used as a heavy aggregate in concrete and building materials that need extra weight and density.",
     specs: ["Concrete", "Building Materials"],
     image: "/images/products/steel-shots.webp",
     ctaLabel: "Explore Steel Shots",

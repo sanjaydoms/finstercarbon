@@ -638,13 +638,13 @@ export const productDetails = defineProducts({
     breadcrumb: "STEEL SHOTS",
     title: "Steel",
     accent: "Shots",
-    tagline: "Small Beads. Serious Weight.",
+    tagline: "Small Pieces. Serious Weight.",
     image: "/images/products/steel-shots.webp",
     heroImage: "/images/products/recovered-steel.jpg",
     intro:
-      "Steel shots are small, round steel beads used in concrete and building materials. Mixed in as a heavy aggregate, they add weight and density where ordinary stone can't, from counterweights to shielding walls.",
+      "Steel shots are small, cut pieces of steel used in concrete and building materials. Mixed in as a heavy aggregate, they add weight and density where ordinary stone can't, from counterweights to shielding walls.",
     metrics: [
-      { value: "Round", label: "Steel beads" },
+      { value: "Cut", label: "Steel pieces" },
       { value: "Dense", label: "Heavy aggregate" },
       { value: "Concrete", label: "Main use" },
       { value: "ISO 9001", label: "Certified operations" }
@@ -658,7 +658,7 @@ export const productDetails = defineProducts({
       ],
       highlights: [
         "Adds weight without adding volume.",
-        "Round shape flows through the mix.",
+        "Weighed and mixed like other aggregates.",
         "Much denser than stone aggregate.",
         "Part of our tyre recovery value chain."
       ],
@@ -681,12 +681,12 @@ export const productDetails = defineProducts({
       ours: {
         tag: "HIGH-DENSITY MIX",
         title: "Steel Shots",
-        desc: "Round steel beads that replace some of the aggregate in a heavyweight mix.",
+        desc: "Cut steel pieces that replace some of the aggregate in a heavyweight mix.",
         points: [
           "Around three times as dense as stone",
           "Smaller counterweights for the same mass",
           "Adds density for shielding concrete",
-          "Round beads fill gaps between larger aggregate"
+          "Small pieces fill gaps between larger aggregate"
         ]
       }
     },
@@ -719,9 +719,9 @@ export const productDetails = defineProducts({
         {
           title: "Steel Shots",
           subtitle: "Finished material",
-          desc: "Steel is supplied as small round beads that can be weighed and mixed like any other aggregate.",
-          highlight: "Round steel beads",
-          image: "/images/products/steel-grit.webp"
+          desc: "Steel is supplied as small cut pieces that can be weighed and mixed like any other aggregate.",
+          highlight: "Cut steel pieces",
+          image: "/images/products/steel-shots-closeup.webp"
         },
         {
           title: "Dispatch",
@@ -738,8 +738,8 @@ export const productDetails = defineProducts({
       items: [
         { title: "High density", desc: "Puts more mass into the same volume than stone aggregate." },
         { title: "Compact designs", desc: "Counterweights and ballast can be made smaller for the same weight." },
-        { title: "Good packing", desc: "Small round beads help fill the spaces between larger aggregate." },
-        { title: "Easy to batch", desc: "Beads can be weighed and added like other aggregates." },
+        { title: "Good packing", desc: "Small pieces help fill the spaces between larger aggregate." },
+        { title: "Easy to batch", desc: "The pieces can be weighed and added like other aggregates." },
         { title: "Flexible mix design", desc: "Adjust the share of steel shot to reach the density you're aiming for." },
         { title: "Resource recovery", desc: "Part of a value chain that recovers the steel, rubber, oil and carbon in tyres." }
       ]
@@ -785,7 +785,7 @@ export const productDetails = defineProducts({
       text: "Size range, hardness, chemistry and packaging depend on the grade. Tell us what your mix needs and we'll confirm the details.",
       rows: [
         { label: "Product", value: "Steel Shots" },
-        { label: "Physical appearance", value: "Round steel beads" },
+        { label: "Physical appearance", value: "Cut steel pieces" },
         { label: "Main use", value: "Concrete and building materials" },
         { label: "Size range", value: "Shared on request" },
         { label: "Packaging", value: "Shared on request" }
@@ -806,9 +806,9 @@ export const productDetails = defineProducts({
       text: "The steel in a tyre is far from worn out when the tread is. Recovering it keeps a valuable metal in use and out of landfill, alongside the rubber, oil and carbon from the same tyre."
     },
     faqs: [
-      { q: "What are steel shots?", a: "Small, round steel beads. In construction they are used as a heavy aggregate in concrete and other building materials." },
+      { q: "What are steel shots?", a: "Small, cut pieces of steel. In construction they are used as a heavy aggregate in concrete and other building materials." },
       { q: "Why add steel to concrete?", a: "For weight. Steel is around three times as dense as stone, so it raises the density of the mix without making the part bigger." },
-      { q: "Are steel shots the same as steel fibres?", a: "No. Fibres are thin strands that help control cracking. Shots are round beads that add density. They do different jobs." },
+      { q: "Are steel shots the same as steel fibres?", a: "No. Fibres are thin strands that help control cracking. Shots are short, solid pieces that add density. They do different jobs." },
       { q: "Do they replace reinforcing bars?", a: "No. Steel shot is an aggregate. Structural reinforcement should still be designed by your engineer." },
       { q: "Does the mix need special care?", a: "Yes. Heavy aggregate can settle if the mix is too wet or over-vibrated, so mix design, placing and compaction need proper control." },
       { q: "Which sizes do you supply?", a: "Send us an enquiry with your application and our team will confirm the sizes and grades available." }
@@ -995,7 +995,7 @@ export const productDetails = defineProducts({
     },
     faqs: [
       { q: "What is tyre pyrolysis steel?", a: "It is the steel wire from inside a tyre, recovered after the rubber has been broken down by heat in a pyrolysis reactor." },
-      { q: "How is it different from your steel shots?", a: "Pyrolysis steel is wire, sold as scrap to be melted. Steel shots are small round beads, used as a heavy aggregate in concrete." },
+      { q: "How is it different from your steel shots?", a: "Pyrolysis steel is wire, sold as scrap to be melted. Steel shots are small cut pieces, used as a heavy aggregate in concrete." },
       { q: "Does pyrolysis melt the steel?", a: "No. Pyrolysis runs far below the melting point of steel, so the wire stays solid while the rubber breaks down." },
       { q: "Is there rubber or carbon left on the wire?", a: "Most of the rubber is broken down, but some carbon dust can remain on the surface. Tell us your limits and we'll confirm the condition of the current batch." },
       { q: "Can I use it without melting it?", a: "It is supplied as scrap feedstock, not as finished wire. It shouldn't be used as reinforcement or structural steel." },
