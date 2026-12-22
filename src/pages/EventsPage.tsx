@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ArrowUpRight, Calendar, MapPin, Award } from "lucide-react";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
@@ -7,39 +6,31 @@ import { csrActivities } from "../data/csr";
 import { images } from "../data/siteContent";
 
 export function EventsPage() {
-  const [filter, setFilter] = useState("all");
-
-  const upcomingEvents = [
-    {
-      title: "MRAI International Material Recycling Conference 2026",
-      category: "awards",
-      date: "February 12–14, 2026",
-      location: "Goa, India",
-      role: "Keynote Speaker & Award Recipient",
-      desc: "Finster Carbon honored with the Tyre Recycling Excellence Award 2026 for pioneering continuous closed-loop pyrolysis and ASTM rCB commercialisation.",
-      badge: "Industry Honors",
-    },
-    {
-      title: "IFAT Munich 2026 — World's Leading Environmental Trade Fair",
-      category: "exhibitions",
-      date: "May 4–8, 2026",
-      location: "Messe München, Germany",
-      role: "Exhibitor & Innovation Hall Panelist",
-      desc: "Showcasing high-purity secondary carbon black compounds and zero-flaring pyrolysis engineering for international European compounders.",
-      badge: "Hall B4 • Booth 312",
-    },
+  const pastEvents = [
     {
       title: "THE TIRE COLOGNE 2026",
-      category: "exhibitions",
-      date: "June 9–11, 2026",
-      location: "Koelnmesse, Cologne, Germany",
-      role: "Circular Materials Sponsor",
-      desc: "Connecting with global tyre OEMs and tier-1 compounders to establish certified closed-loop circular feedstock programs.",
-      badge: "Hall 7 • Stand D040",
+      type: "exhibitions",
+      year: "June 2026",
+      location: "Cologne, Germany",
+      image: "/images/plant/reactor-hall.webp",
+      summary: "Connected with global tyre OEMs and tier-1 compounders on certified closed-loop circular feedstock programs.",
     },
-  ];
-
-  const pastEvents = [
+    {
+      title: "IFAT Munich 2026",
+      type: "exhibitions",
+      year: "May 2026",
+      location: "Munich, Germany",
+      image: "/images/products/crumb-rubber.jpg",
+      summary: "Showcased high-purity secondary carbon black compounds and zero-flaring pyrolysis engineering for European compounders.",
+    },
+    {
+      title: "MRAI International Material Recycling Conference 2026",
+      type: "awards",
+      year: "February 2026",
+      location: "Goa, India",
+      image: "/images/plant/plant-exterior.webp",
+      summary: "Received the Tyre Recycling Excellence Award 2026 for continuous closed-loop pyrolysis and rCB commercialisation.",
+    },
     {
       title: "Tyre Recycling Excellence Awards 2025",
       type: "awards",
@@ -65,11 +56,6 @@ export function EventsPage() {
       summary: "Showcasing high-tensile recovered steel wire performance across European electric arc furnace operators.",
     },
   ];
-
-  const filteredUpcoming =
-    filter === "all"
-      ? upcomingEvents
-      : upcomingEvents.filter((e) => e.category === filter);
 
   return (
     <div className="w-full bg-[#120224] text-white">
@@ -199,88 +185,9 @@ export function EventsPage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 03. UPCOMING EVENTS                                            */}
-      {/* ============================================================== */}
-      <section className="relative py-24 sm:py-32 bg-[#0d011a] text-white">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-white/10">
-            <div>
-              <Reveal>
-                <SectionLabel tone="light">SCHEDULED CONFERENCES</SectionLabel>
-              </Reveal>
-              <Reveal delay={0.06}>
-                <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                  Upcoming Events &amp; Expos
-                </h2>
-              </Reveal>
-            </div>
-
-            {/* Filter Pills */}
-            <div className="flex flex-wrap gap-2">
-              {[
-                { id: "all", label: "All Events" },
-                { id: "exhibitions", label: "Exhibitions" },
-                { id: "awards", label: "Awards & Honors" },
-              ].map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setFilter(f.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-semibold transition-colors ${
-                    filter === f.id
-                      ? "bg-[#7c3aed] text-white"
-                      : "bg-white/5 text-white/70 hover:bg-white/10"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {filteredUpcoming.map((evt) => (
-              <div
-                key={evt.title}
-                className="group rounded-3xl bg-white/[0.04] border border-white/10 p-8 hover:border-[#a855f7]/60 hover:bg-white/[0.07] transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-[#7c3aed]/20 border border-[#7c3aed]/40 text-[11px] font-mono text-[#c084fc] font-semibold">
-                      {evt.badge}
-                    </span>
-                    <span className="text-xs font-mono text-purple-200/70">{evt.role}</span>
-                  </div>
-
-                  <h3 className="mt-5 text-xl sm:text-2xl font-bold text-white tracking-tight">
-                    {evt.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm text-purple-200/75 leading-relaxed font-light">
-                    {evt.desc}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono text-purple-200/60">
-                  <div className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#c084fc]" />
-                    <span>{evt.date}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#c084fc]" />
-                    <span>{evt.location}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
       {/* 04. PAST EVENTS & EXHIBITIONS                                  */}
       {/* ============================================================== */}
-      <section className="relative py-24 sm:py-32 bg-white text-[#240643]">
+      <section className="relative pb-24 sm:pb-32 bg-white text-[#240643]">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="max-w-2xl">
             <Reveal>
@@ -367,7 +274,7 @@ export function EventsPage() {
       {/* ============================================================== */}
       <FinalCta
         heading="Meet Us. Exchange Ideas. Create Possibilities."
-        text="Book an in-person meeting with our technical leadership during upcoming international exhibitions."
+        text="Book an in-person meeting with our technical leadership."
         href="#contact"
         label="Connect With Our Team"
       />
