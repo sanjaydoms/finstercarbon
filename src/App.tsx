@@ -15,6 +15,7 @@ import { BlogPage } from "./pages/BlogPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { BlogArticlePage } from "./pages/BlogArticlePage";
+import { CsrPage } from "./pages/CsrPage";
 import { LegalPage } from "./pages/LegalPage";
 import { findArticle } from "./data/articles";
 import { productDetails, type ProductSlug } from "./data/productDetails";
@@ -33,6 +34,7 @@ const pageLabels: Record<string, string> = {
   rcb: "Recovered Carbon Black",
   sustainability: "Sustainability",
   events: "Events",
+  csr: "Community & CSR",
   blog: "Blog",
   contact: "Contact Us",
   "privacy-policy": "Privacy Policy",
@@ -113,7 +115,7 @@ export function App() {
         goTo(blogRoute(raw));
       } else if (raw.startsWith("contact")) {
         goTo("contact");
-      } else if (raw === "privacy-policy" || raw === "terms") {
+      } else if (raw === "csr" || raw === "privacy-policy" || raw === "terms") {
         goTo(raw);
       } else if (!raw || raw === "home" || raw === "top") {
         goTo("home");
@@ -155,6 +157,8 @@ export function App() {
         return <BlogPage />;
       case "contact":
         return <ContactPage />;
+      case "csr":
+        return <CsrPage />;
       case "privacy-policy":
       case "terms":
         return <LegalPage slug={currentRoute} />;

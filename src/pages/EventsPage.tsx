@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { ArrowUpRight, Calendar, MapPin, Award } from "lucide-react";
-import { Reveal, SectionRise } from "../components/Reveal";
+import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
+import { csrActivities } from "../data/csr";
 import { images } from "../data/siteContent";
 
 export function EventsPage() {
@@ -35,15 +36,6 @@ export function EventsPage() {
       role: "Circular Materials Sponsor",
       desc: "Connecting with global tyre OEMs and tier-1 compounders to establish certified closed-loop circular feedstock programs.",
       badge: "Hall 7 • Stand D040",
-    },
-    {
-      title: "Plastindia 2026 — Global Plastics Exposition",
-      category: "seminars",
-      date: "October 18–22, 2026",
-      location: "Pragati Maidan, New Delhi",
-      role: "Technical Presenter",
-      desc: "Demonstrating high-tint recovered black masterbatch dispersion across polyolefin blown film and rigid packaging.",
-      badge: "Technical Forum",
     },
   ];
 
@@ -171,6 +163,42 @@ export function EventsPage() {
       </SectionRise>
 
       {/* ============================================================== */}
+      {/* 02b. PLASTINDIA 2026 (client's own stall photos)               */}
+      {/* ============================================================== */}
+      <section id="plastindia" className="bg-white pb-24 sm:pb-32 text-[#240643] scroll-mt-24">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
+          <Reveal className="max-w-3xl">
+            <SectionLabel tone="dark">EXHIBITION</SectionLabel>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Our Stall at Plastindia 2026</h2>
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#4b3e5e]">
+              We met visitors from the plastics and rubber industries to talk about recovered carbon black and black masterbatch.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-[#4b3e5e]">
+              <span className="flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#7c3aed]" />
+                5–10 February 2026
+              </span>
+              <span className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#7c3aed]" />
+                Bharat Mandapam, New Delhi
+              </span>
+            </div>
+          </Reveal>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:grid-rows-2">
+            <Wipe className="md:col-span-2 md:row-span-2">
+              <img src="/images/events/plastindia-2026-team.webp" alt="The Finster team at the Plastindia 2026 stall" className="aspect-[4/3] w-full rounded-3xl object-cover" />
+            </Wipe>
+            <Wipe delay={0.1}>
+              <img src="/images/events/plastindia-2026-stall.webp" alt="Three team members at the Finster Black stall" className="aspect-[4/3] md:aspect-auto h-full w-full rounded-3xl object-cover" />
+            </Wipe>
+            <Wipe delay={0.2}>
+              <img src="/images/events/plastindia-2026-meeting.webp" alt="The team meeting a visitor beside the black masterbatch display" className="aspect-[4/3] md:aspect-auto h-full w-full rounded-3xl object-cover" />
+            </Wipe>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
       {/* 03. UPCOMING EVENTS                                            */}
       {/* ============================================================== */}
       <section className="relative py-24 sm:py-32 bg-[#0d011a] text-white">
@@ -193,7 +221,6 @@ export function EventsPage() {
                 { id: "all", label: "All Events" },
                 { id: "exhibitions", label: "Exhibitions" },
                 { id: "awards", label: "Awards & Honors" },
-                { id: "seminars", label: "Seminars" },
               ].map((f) => (
                 <button
                   key={f.id}
@@ -302,27 +329,33 @@ export function EventsPage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 04b. CSR (from the live finstercarbon.com CSR page)            */}
+      {/* 04b. CSR preview; full details are on the CSR page              */}
       {/* ============================================================== */}
       <section id="csr" className="relative py-24 sm:py-28 bg-[#faf9fc] text-[#240643] scroll-mt-24 border-t border-[#240643]/10">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
-          <Reveal>
-            <SectionLabel tone="dark">CSR</SectionLabel>
+          <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <SectionLabel tone="dark">CSR</SectionLabel>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">Corporate Social Responsibility</h2>
+            </div>
+            <a
+              href="#/csr"
+              className="inline-flex w-fit items-center gap-2 rounded-full bg-[#7c3aed] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#6d28d9] transition-colors"
+            >
+              See All Our CSR Work
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-              Corporate Social Responsibility
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {["Education & Development", "Vaishali School"].map((title, i) => (
-              <Reveal key={title} delay={0.06 * i}>
-                <div className="h-full p-8 rounded-3xl bg-white border border-[#240643]/10 shadow-sm">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#7c3aed] font-semibold">
-                    CSR Work
-                  </span>
-                  <h3 className="mt-2 text-2xl font-bold leading-snug">{title}</h3>
-                </div>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {csrActivities.slice(0, 3).map((a, i) => (
+              <Reveal key={a.title} delay={0.06 * i} className="h-full">
+                <a href="#/csr" className="group block h-full overflow-hidden rounded-3xl bg-white border border-[#240643]/10 hover:border-[#7c3aed]/40 hover:shadow-xl transition-all duration-300">
+                  <img src={a.images[0].src} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                  <div className="p-6">
+                    <p className="text-sm font-semibold text-[#7c3aed]">{a.date}</p>
+                    <h3 className="mt-1.5 text-xl font-bold leading-snug group-hover:text-[#7c3aed] transition-colors">{a.title}</h3>
+                  </div>
+                </a>
               </Reveal>
             ))}
           </div>

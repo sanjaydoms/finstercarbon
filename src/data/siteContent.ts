@@ -14,6 +14,7 @@ export const navLinks = [
   { label: "Products", href: "#/products" },
   { label: "Sustainability", href: "#/sustainability" },
   { label: "Events", href: "#/events" },
+  { label: "CSR", href: "#/csr" },
   { label: "Blog", href: "#/blog" }
 ];
 
@@ -133,6 +134,7 @@ export const footerLinks = [
   { label: "Products", href: "#/products" },
   { label: "Sustainability", href: "#/sustainability" },
   { label: "Events", href: "#/events" },
+  { label: "CSR", href: "#/csr" },
   { label: "Blog", href: "#/blog" },
   { label: "Contact Us", href: "#/contact" }
 ];
