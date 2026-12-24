@@ -106,7 +106,7 @@ export const productDetails = defineProducts({
     process: {
       heading: "How a Tyre",
       accent: "Becomes Fuel.",
-      text: "Choose a stage to see what happens between the tyre yard and the tanker.",
+      text: "Scroll to see what happens between the tyre yard and the tanker.",
       steps: [
         {
           title: "Tyre Collection",
@@ -283,7 +283,7 @@ export const productDetails = defineProducts({
     process: {
       heading: "From Truck Tyre",
       accent: "to Clean Granule.",
-      text: "Choose a stage to see how a whole tyre becomes a precise, clean granulate.",
+      text: "Scroll to see how a whole tyre becomes a precise, clean granulate.",
       steps: [
         {
           title: "Tyre Selection",
@@ -487,7 +487,7 @@ export const productDetails = defineProducts({
     process: {
       heading: "How We Make",
       accent: "the New Black.",
-      text: "Choose a stage to see how carbon black and virgin polymer become a uniform granule.",
+      text: "Scroll to see how carbon black and virgin polymer become a uniform granule.",
       steps: [
         {
           title: "Raw Materials",
@@ -541,7 +541,7 @@ export const productDetails = defineProducts({
     applications: {
       heading: "One Masterbatch.",
       accent: "Four Processes.",
-      text: "Choose your process to see where our masterbatch is used.",
+      text: "Scroll to see where our masterbatch is used in each process.",
       tabs: [
         {
           label: "Injection Moulding",
@@ -693,7 +693,7 @@ export const productDetails = defineProducts({
     process: {
       heading: "From Tyre Wire",
       accent: "to Steel Shot.",
-      text: "Choose a stage to follow the steel from the tyre to the concrete mix.",
+      text: "Scroll to follow the steel from the tyre to the concrete mix.",
       steps: [
         {
           title: "Tyre Collection",
@@ -880,7 +880,7 @@ export const productDetails = defineProducts({
     process: {
       heading: "From Worn Tyre",
       accent: "to Steel Feedstock.",
-      text: "Choose a stage to follow the steel from the tyre to the melt shop.",
+      text: "Scroll to follow the steel from the tyre to the melt shop.",
       steps: [
         {
           title: "Tyre Collection",

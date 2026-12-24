@@ -3,6 +3,8 @@ import { ArrowRight, Award, Check, CheckCircle2, ChevronDown, Leaf, Package, Sen
 import { LeadFormExtras } from "../components/LeadFormExtras";
 import { CtaTexture } from "../components/FinalCta";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
+import { ScrollApplications } from "../components/ScrollApplications";
+import { ScrollProcess } from "../components/ScrollProcess";
 import { SectionLabel } from "../components/SectionLabel";
 import { productDetails, type ProductDetail, type ProductSlug } from "../data/productDetails";
 import { useLeadForm } from "../lib/leads";
@@ -119,7 +121,7 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
         </div>
       </section>
 
-      <Process process={p.process} />
+      <ScrollProcess label="HOW IT'S MADE" {...p.process} />
 
       {/* Benefits */}
       <section className="py-24 sm:py-32 bg-[#faf9fc] border-b border-[#240643]/10">
@@ -143,7 +145,7 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
         </div>
       </section>
 
-      <Applications applications={p.applications} />
+      <ScrollApplications label="APPLICATIONS" {...p.applications} />
       <Specs specs={p.specs} />
 
       {/* Quality */}
@@ -293,108 +295,6 @@ function Hero({ p }: { p: ProductDetail }) {
             ))}
           </dl>
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Process({ process }: { process: ProductDetail["process"] }) {
-  const [active, setActive] = useState(0);
-  const step = process.steps[active];
-
-  return (
-    <section id="process" className="scroll-mt-20 py-24 sm:py-32 bg-[#120224] text-white">
-      <div className={WRAP}>
-        <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
-            <SectionLabel tone="light">HOW IT'S MADE</SectionLabel>
-            <h2 className={H2}>
-              {process.heading} <span className={`block ${LIGHT_ON_DARK}`}>{process.accent}</span>
-            </h2>
-          </div>
-          <p className="text-base text-purple-200/75 max-w-md leading-relaxed">{process.text}</p>
-        </Reveal>
-
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-5 gap-3">
-          {process.steps.map((s, i) => (
-            <button
-              key={s.title}
-              type="button"
-              aria-pressed={active === i}
-              onClick={() => setActive(i)}
-              className={`p-4 rounded-2xl text-left text-[15px] font-bold leading-snug border transition-colors duration-300 last:col-span-2 lg:last:col-span-1 ${
-                active === i ? "bg-white text-[#120224] border-white" : "bg-[#1b0533] border-white/10 hover:border-purple-300/40 hover:bg-[#230842]"
-              }`}
-            >
-              {s.title}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 rounded-3xl bg-[#1a0533] border border-white/15 p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div aria-live="polite">
-            <span className="text-sm text-purple-300">{step.subtitle}</span>
-            <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold">{step.title}</h3>
-            <p className="mt-5 text-base sm:text-lg text-purple-100/85 leading-relaxed">{step.desc}</p>
-            <p className="mt-6 inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-purple-950/40 border border-purple-500/20 text-[15px] font-bold">
-              <CheckCircle2 className="w-5 h-5 text-purple-300 flex-shrink-0" />
-              {step.highlight}
-            </p>
-          </div>
-          <img src={step.image} alt="" className="aspect-[16/11] w-full rounded-2xl border border-white/20 object-cover" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Applications({ applications }: { applications: ProductDetail["applications"] }) {
-  const [active, setActive] = useState(0);
-  const tab = applications.tabs[active];
-
-  return (
-    <section id="applications" className="scroll-mt-20 py-24 sm:py-32 bg-[#120224] text-white">
-      <div className={WRAP}>
-        <Reveal className="max-w-3xl">
-          <SectionLabel tone="light">APPLICATIONS</SectionLabel>
-          <h2 className={H2}>
-            {applications.heading} <span className={`block ${LIGHT_ON_DARK}`}>{applications.accent}</span>
-          </h2>
-          <p className="mt-4 text-base sm:text-lg text-purple-200/75 leading-relaxed">{applications.text}</p>
-        </Reveal>
-
-        <div className="mt-10 flex flex-wrap gap-2">
-          {applications.tabs.map((t, i) => (
-            <button
-              key={t.label}
-              type="button"
-              aria-pressed={active === i}
-              onClick={() => setActive(i)}
-              className={`px-6 py-3 rounded-full text-sm font-semibold border transition-colors duration-300 ${
-                active === i ? "bg-[#7c3aed] border-[#7c3aed]" : "bg-[#1e0738] border-white/15 text-purple-200 hover:text-white hover:border-white/40"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-6 rounded-3xl bg-[#1b0533] border border-white/15 p-6 sm:p-12">
-          <h3 className="text-2xl sm:text-3xl font-extrabold">{tab.tagline}</h3>
-          <p className="mt-3 max-w-3xl text-base text-purple-100/80 leading-relaxed">{tab.desc}</p>
-          <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {tab.items.map((item) => (
-              <li key={item.name} className="p-5 rounded-2xl bg-white/5 border border-white/10">
-                <h4 className="text-base font-bold">{item.name}</h4>
-                <p className="mt-1.5 text-[15px] text-purple-200/75 leading-relaxed">{item.detail}</p>
-              </li>
-            ))}
-          </ul>
-          <a href="#enquiry" className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold hover:text-purple-300 transition-colors">
-            Ask about your application
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
       </div>
     </section>
   );

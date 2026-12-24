@@ -9,7 +9,6 @@ import {
   Package,
   Layers,
   Leaf,
-  Sparkles,
   Send,
   Check,
   Flame,
@@ -17,17 +16,13 @@ import {
 } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { CtaTexture } from "../components/FinalCta";
+import { ScrollApplications } from "../components/ScrollApplications";
+import { ScrollProcess } from "../components/ScrollProcess";
 import { SectionLabel } from "../components/SectionLabel";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
 
 export function RcbProductPage() {
-  // State for interactive Process Step
-  const [activeProcessStep, setActiveProcessStep] = useState(0);
-
-  // State for Application Tabs
-  const [activeAppTab, setActiveAppTab] = useState<"rubber" | "plastics" | "coatings">("rubber");
-
   // State for FAQ Accordion
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -56,7 +51,6 @@ export function RcbProductPage() {
 
   const processSteps = [
     {
-      num: "01",
       title: "End-of-Life Tyres",
       subtitle: "Feedstock Qualification",
       desc: "Discarded passenger and commercial truck radial tyres enter the resource recovery stream. Each tyre lot is inspected, sorted, and catalogued to ensure consistent baseline elastomer composition.",
@@ -65,7 +59,6 @@ export function RcbProductPage() {
       metrics: "Radial & Commercial Feedstock"
     },
     {
-      num: "02",
       title: "Material Preparation",
       subtitle: "Mechanical Pre-Processing",
       desc: "Tyres undergo multi-stage mechanical shredding, primary magnetic separation to de-wire high-tensile bead steel, and precision granulating to produce uniform rubber chips calibrated for continuous feeding.",
@@ -74,7 +67,6 @@ export function RcbProductPage() {
       metrics: "98% Steel Separation Efficiency"
     },
     {
-      num: "03",
       title: "Pyrolysis",
       subtitle: "Continuous Thermal Decomposition",
       desc: "Thermal conversion takes place within an oxygen-depleted, sealed continuous reactor under precisely modulated vacuum and temperature curves, cracking long-chain hydrocarbons into oil vapor, syngas, and raw solid char.",
@@ -83,7 +75,6 @@ export function RcbProductPage() {
       metrics: "Controlled Oxygen-Depleted Atmosphere"
     },
     {
-      num: "04",
       title: "Carbon Recovery & Refining",
       subtitle: "De-ashing, Micronisation & Pelletisation",
       desc: "The raw carbonaceous solid is recovered, separated from residual sub-millimeter brass wires, de-ashed, jet-milled to tight particle distributions, and wet-pelletised with organic binders to eliminate airborne dust.",
@@ -92,7 +83,6 @@ export function RcbProductPage() {
       metrics: "Jet-Milled & Pelletised Finish"
     },
     {
-      num: "05",
       title: "Industrial Application",
       subtitle: "Quality Certified Compounding",
       desc: "Finished rCB lots are tested in our certified QA laboratory according to ASTM standards for surface area, structure, and ash content, then packaged in moisture-barrier bags for delivery to compounders worldwide.",
@@ -102,11 +92,12 @@ export function RcbProductPage() {
     }
   ];
 
-  const appData = {
-    rubber: {
+  const applications = [
+    {
+      label: "Rubber Compounds",
       tagline: "Built for Demanding Rubber Formulations",
       desc: "Recovered carbon black (rCB), derived from end-of-life tyre pyrolysis, is a sustainable, semi-reinforcing filler used to replace or blend with virgin carbon black. It improves tensile strength, abrasion resistance and durability, with UV resistance, in tyres, conveyor belts, sealants and moulded rubber goods.",
-      primaryApplications: [
+      items: [
         { name: "Tyres", detail: "Reinforcing filler that blends with or replaces virgin carbon black." },
         { name: "Tubes", detail: "Strength and durability with a lower carbon footprint." },
         { name: "Conveyor Belts", detail: "Abrasion resistance for demanding duty." },
@@ -116,30 +107,32 @@ export function RcbProductPage() {
         { name: "Rubber Profiles", detail: "Black reinforcement for extruded profiles." },
         { name: "Moulded & Extruded Rubber Products", detail: "Improved processing characteristics and consistent quality." }
       ],
-      substitutionRate: "Up to 25% – 100% substitution of N660 / N774 virgin furnace grades depending on compound specs."
+      note: "Up to 25% – 100% substitution of N660 / N774 virgin furnace grades depending on compound specs."
     },
-    plastics: {
+    {
+      label: "Plastics & Polymers",
       tagline: "Circular Black Pigment & UV Stabilisation",
       desc: "Used in the plastics industry as a sustainable, cost-effective filler and pigment. Our rCB gives deep black colour, UV stabilisation, and antistatic and conductive properties to plastic products such as containers, films and pipes.",
-      primaryApplications: [
+      items: [
         { name: "Black Masterbatch", detail: "Deep black pigmentation with consistent quality." },
         { name: "PVC Pipes", detail: "UV protection that extends product lifespan." },
         { name: "PVC Compounds", detail: "Black colourant with antistatic and conductive properties." },
         { name: "Reprocess Granules", detail: "Supports circular economy initiatives." }
       ],
-      substitutionRate: "Complete or partial replacement of standard utility pigment blacks in masterbatch recipes."
+      note: "Complete or partial replacement of standard utility pigment blacks in masterbatch recipes."
     },
-    coatings: {
+    {
+      label: "Paints & Coatings",
       tagline: "Industrial Primers, Sealants & Protective Mastics",
       desc: "Carbon black is a key pigment and performance additive in protective, decorative and functional finishes. Finster Black's rCB is a high-quality black pigment and functional additive for paints, inks and coatings, giving intense colour, UV resistance and improved durability.",
-      primaryApplications: [
+      items: [
         { name: "Paints", detail: "Deep, rich black colour and superior UV absorption." },
         { name: "Inks", detail: "Good dispersion properties in various binders." },
         { name: "Coatings", detail: "Enhanced scratch resistance; cost-effective, environmentally friendly pigment source." }
       ],
-      substitutionRate: "Direct inclusion for pigmentary tinting and rheological reinforcement."
+      note: "Direct inclusion for pigmentary tinting and rheological reinforcement."
     }
-  };
+  ];
 
   const techSpecs = [
     { parameter: "Product Name", value: "Recovered Carbon Black (rCB)", testMethod: "Finster Grade Identifier", category: "General" },
@@ -507,113 +500,14 @@ export function RcbProductPage() {
       {/* ============================================================== */}
       {/* 04. THE RECOVERY PROCESS (Signature Experience: Waste to Carbon)*/}
       {/* ============================================================== */}
-      <section id="process" className="relative py-24 sm:py-32 bg-[#120224] text-white border-b border-white/10 overflow-hidden">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
-          {/* Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/10">
-            <div>
-              <Reveal>
-                <SectionLabel tone="light">FROM WASTE TO MATERIAL</SectionLabel>
-              </Reveal>
-
-              <Reveal delay={0.06}>
-                <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold tracking-tight text-white leading-[1.08]">
-                  Every Particle <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-purple-400">
-                    Has a Journey.
-                  </span>
-                </h2>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.12}>
-              <p className="text-sm sm:text-base text-purple-200/70 max-w-md font-light leading-relaxed">
-                Discover the precision engineering that transforms discarded rubber into ASTM-grade secondary carbon. Select any stage to inspect the technical conversion parameters.
-              </p>
-            </Reveal>
-          </div>
-
-          {/* Interactive Horizontal Process Navigator */}
-          <div className="mt-12">
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {processSteps.map((step, idx) => (
-                <button
-                  key={step.num}
-                  type="button"
-                  onClick={() => setActiveProcessStep(idx)}
-                  className={`p-4 rounded-2xl text-left transition-all duration-300 border ${
-                    activeProcessStep === idx
-                      ? "bg-white text-[#120224] border-white shadow-xl shadow-purple-950/40"
-                      : "bg-[#1b0533] text-white border-white/10 hover:border-purple-300/40 hover:bg-[#230842]"
-                  }`}
-                >
-                  <h4 className="text-sm font-bold leading-snug">{step.title}</h4>
-                </button>
-              ))}
-            </div>
-
-            {/* Featured Active Stage Showcase */}
-            <div className="mt-10 rounded-3xl bg-[#1a0533] border border-white/15 p-6 sm:p-10 lg:p-12 overflow-hidden shadow-2xl">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Left Description & Specs */}
-                <div className="lg:col-span-6 space-y-6">
-                  <div className="flex items-center gap-3">
-                    <div>
-                      <span className="text-xs font-mono tracking-widest text-purple-300 uppercase">
-                        {processSteps[activeProcessStep].subtitle}
-                      </span>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                        {processSteps[activeProcessStep].title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="text-base sm:text-lg text-purple-100/85 leading-relaxed font-light">
-                    {processSteps[activeProcessStep].desc}
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
-                    <div className="p-4 rounded-xl bg-purple-950/40 border border-purple-500/20">
-                      <span className="text-[11px] font-mono text-purple-300/70 uppercase block">KEY SPECIFICATION</span>
-                      <span className="text-sm font-bold text-white mt-1 block">
-                        {processSteps[activeProcessStep].highlight}
-                      </span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-purple-950/40 border border-purple-500/20">
-                      <span className="text-[11px] font-mono text-purple-300/70 uppercase block">PROCESS METRIC</span>
-                      <span className="text-sm font-bold text-purple-300 mt-1 block">
-                        {processSteps[activeProcessStep].metrics}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <span className="text-xs text-purple-300/60 font-mono">
-                      * Matched to Finster Carbon continuous plant operational standards.
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right Photographic View */}
-                <div className="lg:col-span-6">
-                  <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-white/20 bg-zinc-950 shadow-2xl">
-                    <img
-                      src={processSteps[activeProcessStep].image}
-                      alt={processSteps[activeProcessStep].title}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#120224]/80 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-white/10 text-xs font-mono text-purple-200">
-                      {processSteps[activeProcessStep].title}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScrollProcess
+        label="FROM WASTE TO MATERIAL"
+        heading="Every Particle"
+        accent="Has a Journey."
+        text="Discover the precision engineering that transforms discarded rubber into ASTM-grade secondary carbon. Scroll to follow each stage."
+        steps={processSteps}
+        note="* Matched to Finster Carbon continuous plant operational standards."
+      />
 
       {/* ============================================================== */}
       {/* 05. KEY FEATURES & BENEFITS (Warm White Two-Column Editorial)  */}
@@ -701,111 +595,13 @@ export function RcbProductPage() {
       {/* ============================================================== */}
       {/* 06. INDUSTRY APPLICATIONS (Dark Interactive Tabs Layout)        */}
       {/* ============================================================== */}
-      <section id="applications" className="relative py-24 sm:py-32 bg-[#120224] text-white border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
-          {/* Header */}
-          <div className="max-w-3xl">
-            <Reveal>
-              <SectionLabel tone="light">WHERE rCB MAKES AN IMPACT</SectionLabel>
-            </Reveal>
-
-            <Reveal delay={0.06}>
-              <h2 className="mt-4 text-[clamp(2.2rem,4.5vw,3.6rem)] font-extrabold tracking-tight text-white leading-[1.1]">
-                One Recovered Material. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-purple-400">
-                  Multiple Industrial Applications.
-                </span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <p className="mt-4 text-base sm:text-lg text-purple-200/75 leading-relaxed font-light">
-                Engineered to meet specific mechanical, rheological, and pigmentary demands across industrial compounders.
-              </p>
-            </Reveal>
-          </div>
-
-          {/* Interactive Application Tabs */}
-          <div className="mt-12">
-            <div className="inline-flex p-1.5 rounded-full bg-[#1e0738] border border-white/15 gap-1.5">
-              {[
-                { id: "rubber", label: "Rubber Compounds", icon: Layers },
-                { id: "plastics", label: "Plastics & Polymers", icon: Sparkles },
-                { id: "coatings", label: "Paints & Coatings", icon: Flame }
-              ].map(tab => {
-                const Icon = tab.icon;
-                const isActive = activeAppTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveAppTab(tab.id as any)}
-                    className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 ${
-                      isActive
-                        ? "bg-[#7c3aed] text-white shadow-lg shadow-purple-900/40"
-                        : "text-purple-200 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Tab Content Display */}
-            <div className="mt-10 rounded-3xl bg-[#1b0533] border border-white/15 p-8 sm:p-12 shadow-2xl">
-              <div className="max-w-3xl">
-                <span className="text-xs font-mono uppercase tracking-widest text-purple-300">
-                  APPLICATION PROFILE
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-                  {appData[activeAppTab].tagline}
-                </h3>
-                <p className="mt-3 text-base text-purple-100/80 leading-relaxed font-light">
-                  {appData[activeAppTab].desc}
-                </p>
-              </div>
-
-              {/* Application Sub-Areas Grid */}
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {appData[activeAppTab].primaryApplications.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-300/40 transition-all duration-300"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#c084fc]" />
-                      <h4 className="text-base font-bold text-white">{item.name}</h4>
-                    </div>
-                    <p className="mt-2 text-xs text-purple-200/70 leading-relaxed font-light">
-                      {item.detail}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Substitution Rate Bar */}
-              <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-purple-300 flex-shrink-0" />
-                  <span className="text-sm font-medium text-purple-100">
-                    {appData[activeAppTab].substitutionRate}
-                  </span>
-                </div>
-
-                <a
-                  href="#enquiry"
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-white hover:text-purple-300 transition-colors"
-                >
-                  Enquire for {activeAppTab} trial samples
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ScrollApplications
+        label="WHERE rCB MAKES AN IMPACT"
+        heading="One Recovered Material."
+        accent="Multiple Industrial Applications."
+        text="Engineered to meet specific mechanical, rheological, and pigmentary demands across industrial compounders."
+        tabs={applications}
+      />
 
       {/* ============================================================== */}
       {/* 07. TECHNICAL SPECIFICATIONS (Warm White B2B Data Table)       */}
