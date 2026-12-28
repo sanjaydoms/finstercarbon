@@ -3,7 +3,6 @@ import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
 import { csrActivities } from "../data/csr";
-import { images } from "../data/siteContent";
 
 export function EventsPage() {
   const pastEvents = [
@@ -12,7 +11,7 @@ export function EventsPage() {
       type: "exhibitions",
       year: "June 2026",
       location: "Cologne, Germany",
-      image: "/images/products/rcb-beads.webp",
+      image: "/images/events/cologne.webp",
       summary: "Connected with global tyre OEMs and tier-1 compounders on certified closed-loop circular feedstock programs.",
     },
     {
@@ -20,7 +19,7 @@ export function EventsPage() {
       type: "exhibitions",
       year: "May 2026",
       location: "Munich, Germany",
-      image: "/images/plant/laboratory.webp",
+      image: "/images/events/munich.webp",
       summary: "Showcased high-purity secondary carbon black compounds and zero-flaring pyrolysis engineering for European compounders.",
     },
     {
@@ -28,7 +27,7 @@ export function EventsPage() {
       type: "awards",
       year: "February 2026",
       location: "Goa, India",
-      image: "/images/plant/finished-bags.webp",
+      image: "/images/events/goa.webp",
       summary: "Received the Tyre Recycling Excellence Award 2026 for continuous closed-loop pyrolysis and rCB commercialisation.",
     },
     {
@@ -36,7 +35,7 @@ export function EventsPage() {
       type: "awards",
       year: "2025",
       location: "Mumbai, India",
-      image: images.partners,
+      image: "/images/events/trophies.webp",
       summary: "Recognized as Best-in-Class Secondary Carbon Recovery Operator by Indian Polymer Association.",
     },
     {
@@ -44,7 +43,7 @@ export function EventsPage() {
       type: "seminars",
       year: "2025",
       location: "Singapore",
-      image: images.engineering,
+      image: "/images/events/singapore.webp",
       summary: "Technical presentation on ASTM D1765 equivalent recovery tolerances from end-of-life radial tyres.",
     },
     {
@@ -52,7 +51,7 @@ export function EventsPage() {
       type: "conferences",
       year: "2024",
       location: "Düsseldorf, Germany",
-      image: "/images/products/recovered-steel.jpg",
+      image: "/images/events/molten-steel.webp",
       summary: "Showcasing high-tensile recovered steel wire performance across European electric arc furnace operators.",
     },
   ];
@@ -138,8 +137,8 @@ export function EventsPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-purple-200">
                 <img
-                  src="/images/plant/plant-exterior.webp"
-                  alt="Finster Carbon plant exterior"
+                  src="/images/events/conference.webp"
+                  alt="Audience at a conference"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -210,7 +209,7 @@ export function EventsPage() {
                   <div className="relative aspect-[16/10] overflow-hidden bg-zinc-200">
                     <img
                       src={pe.image}
-                      alt={pe.title}
+                      alt=""
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-[11px] font-mono text-white font-semibold">

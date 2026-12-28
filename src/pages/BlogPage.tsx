@@ -5,7 +5,6 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { FinalCta } from "../components/FinalCta";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
-import { images } from "../data/siteContent";
 import { articles, readMinutes } from "../data/articles";
 
 const [featured, ...latest] = articles;
@@ -43,8 +42,8 @@ export function BlogPage() {
       {/* ============================================================== */}
       <section className="relative min-h-[70vh] lg:min-h-[75vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
         <img
-          src={images.brand}
-          alt="Finster Carbon Knowledge & Insights"
+          src="/images/blog/microscopes.webp"
+          alt=""
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/85 to-[#120224]/50" />

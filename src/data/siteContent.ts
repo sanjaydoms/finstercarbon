@@ -1,10 +1,7 @@
 export const images = {
   hero: "/images/engineering.jpg",
-  brand: "/images/brand.jpg",
   about: "/images/plant/reactor-hall.webp",
-  engineering: "/images/engineering.jpg",
   sustainability: "/images/plant/solar-roof.webp",
-  partners: "/images/partners.jpg",
   cta: "/images/plant/plant-exterior.webp"
 };
 
