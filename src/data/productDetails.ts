@@ -141,7 +141,7 @@ export const productDetails = defineProducts({
           subtitle: "Testing and supply",
           desc: "The oil is stored in tanks, tested in our laboratory and loaded into road tankers for delivery.",
           highlight: "Supplied by the tanker load",
-          image: "/images/plant/storage-tanks.webp"
+          image: "/images/products/tpo-tanker.webp"
         }
       ]
     },
