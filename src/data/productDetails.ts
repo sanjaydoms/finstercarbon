@@ -113,7 +113,7 @@ export const productDetails = defineProducts({
           subtitle: "Feedstock",
           desc: "End-of-life tyres are collected, inspected and sorted before they enter the plant.",
           highlight: "End-of-life tyres only",
-          image: "/images/infrastructure/infra-tyre-sorting.jpg"
+          image: "/images/infrastructure/tyre-pile.webp"
         },
         {
           title: "Shredding",
@@ -700,7 +700,7 @@ export const productDetails = defineProducts({
           subtitle: "Feedstock",
           desc: "End-of-life tyres arrive at our plant with their steel bead and belt wire still inside.",
           highlight: "Steel in every tyre",
-          image: "/images/infrastructure/infra-tyre-sorting.jpg"
+          image: "/images/infrastructure/used-tyres.webp"
         },
         {
           title: "Shredding",
@@ -887,7 +887,7 @@ export const productDetails = defineProducts({
           subtitle: "Feedstock",
           desc: "End-of-life tyres arrive at our plant with steel wire in their beads and belts.",
           highlight: "Steel in every tyre",
-          image: "/images/infrastructure/infra-tyre-sorting.jpg"
+          image: "/images/infrastructure/used-tyres.webp"
         },
         {
           title: "Shredding",

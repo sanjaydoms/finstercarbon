@@ -5,7 +5,7 @@ import { SectionLabel } from "./SectionLabel";
 
 // Content follows the value-chain diagram supplied by the client (December 2026).
 const feedstock = [
-  { name: "Tyre bales", image: "/images/infrastructure/infra-tyre-sorting.jpg" },
+  { name: "Tyre bales", image: "/images/infrastructure/used-tyres.webp" },
   { name: "20 mm chips", image: "/images/plant/rubber-chips.webp" },
 ];
 

@@ -54,7 +54,7 @@ export function RcbProductPage() {
       title: "End-of-Life Tyres",
       subtitle: "Feedstock Qualification",
       desc: "Discarded passenger and commercial truck radial tyres enter the resource recovery stream. Each tyre lot is inspected, sorted, and catalogued to ensure consistent baseline elastomer composition.",
-      image: "/images/timeline/2009-tyre-recycling-plant.jpg",
+      image: "/images/infrastructure/tyre-pile.webp",
       highlight: "100% Post-Consumer Tyre Feedstock",
       metrics: "Radial & Commercial Feedstock"
     },

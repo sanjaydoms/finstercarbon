@@ -13,8 +13,8 @@ interface VideoTile {
 const VIDEO_TILES: VideoTile[] = [
   // Tile 1: Hero Large Landscape (Cols 1-5, Rows 1-4 on Desktop) - STILL until plant footage is supplied
   {
-    poster: "/images/infrastructure/infra-tyre-sorting.jpg",
-    alt: "Stacks of used tyres",
+    poster: "/images/infrastructure/tyre-pile.webp",
+    alt: "Pile of used tyres",
     className: "col-span-12 md:col-span-6 lg:col-span-5 row-span-4",
     isVideo: false,
   },

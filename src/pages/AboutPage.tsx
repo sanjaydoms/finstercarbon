@@ -47,7 +47,7 @@ export function AboutPage() {
     {
       title: "Tyre Collection & Sorting",
       description: "Structured sourcing networks screening end-of-life radial and commercial tyre feedstocks.",
-      image: "/images/infrastructure/infra-tyre-sorting.jpg",
+      image: "/images/infrastructure/tyre-pile.webp",
     },
     {
       title: "Automated Processing Facilities",
