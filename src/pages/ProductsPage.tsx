@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import { ArrowUpRight, CheckCircle2, Download } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
+import { ScrollSpecs } from "../components/ScrollSpecs";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
 import { ValueChain } from "../components/ValueChain";
 import { products } from "../data/siteContent";
 
 export function ProductsPage() {
-  const [selectedProductIndex, setSelectedProductIndex] = useState(0);
   const [activeHeroProduct, setActiveHeroProduct] = useState(0);
 
   const heroProducts = [
@@ -147,18 +147,22 @@ export function ProductsPage() {
     },
   ];
 
-  const selectedSpec = technicalSpecs[selectedProductIndex];
-  const specRows = [
-    ["Physical Appearance", selectedSpec.appearance],
-    ["Particle Size / Form", selectedSpec.particleSize],
-    ["Polymer", selectedSpec.polymer],
-    ["Carbon Content", selectedSpec.carbonContent],
-    ["Ash Content Tolerance", selectedSpec.ashContent],
-    ["Moisture Content", selectedSpec.moistureContent],
-    ["Specific Gravity", selectedSpec.specificGravity],
-    ["Bulk Density", selectedSpec.bulkDensity],
-    ["Packaging & Dispatch", selectedSpec.packaging],
-  ].filter(([, value]) => value);
+  const specSheets = technicalSpecs.map((spec) => ({
+    name: spec.name,
+    grade: spec.grade,
+    testMethod: spec.testMethod,
+    rows: [
+      { label: "Physical Appearance", value: spec.appearance ?? "" },
+      { label: "Particle Size / Form", value: spec.particleSize ?? "" },
+      { label: "Polymer", value: spec.polymer ?? "" },
+      { label: "Carbon Content", value: spec.carbonContent ?? "" },
+      { label: "Ash Content Tolerance", value: spec.ashContent ?? "" },
+      { label: "Moisture Content", value: spec.moistureContent ?? "" },
+      { label: "Specific Gravity", value: spec.specificGravity ?? "" },
+      { label: "Bulk Density", value: spec.bulkDensity ?? "" },
+      { label: "Packaging & Dispatch", value: spec.packaging ?? "" },
+    ].filter((row) => row.value),
+  }));
 
   return (
     <div className="w-full bg-[#120224] text-white">
@@ -281,9 +285,6 @@ export function ProductsPage() {
                     <div className="mt-6">
                       <a
                         href={product.href || "#specs"}
-                        onClick={() => {
-                          if (!product.href) setSelectedProductIndex(i);
-                        }}
                         className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#7c3aed] border border-white/25 hover:border-[#7c3aed] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300"
                       >
                         <span>{product.ctaLabel}</span>
@@ -301,7 +302,7 @@ export function ProductsPage() {
       {/* ============================================================== */}
       {/* 03. TECHNICAL SPECIFICATIONS (B2B Spec Sheet Explorer)         */}
       {/* ============================================================== */}
-      <SectionRise id="specs" className="relative py-24 sm:py-32 bg-white text-[#240643] scroll-mt-24">
+      <SectionRise id="specs" className="relative pt-24 sm:pt-32 pb-8 bg-white text-[#240643] scroll-mt-24">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 pb-12 border-b border-[#240643]/10">
             <div>
@@ -319,58 +320,7 @@ export function ProductsPage() {
             </p>
           </div>
 
-          {/* Product Selector Pills */}
-          <div className="mt-10 flex flex-wrap gap-3">
-            {technicalSpecs.map((spec, i) => (
-              <button
-                key={spec.name}
-                type="button"
-                onClick={() => setSelectedProductIndex(i)}
-                className={`px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 ${
-                  selectedProductIndex === i
-                    ? "bg-[#7c3aed] text-white shadow-lg shadow-purple-600/30"
-                    : "bg-[#240643]/5 text-[#240643] hover:bg-[#240643]/10"
-                }`}
-              >
-                {spec.name}
-              </button>
-            ))}
-          </div>
-
-          {/* Active Specification Detail Table */}
-          <div className="mt-10 rounded-3xl bg-[#faf9fc] p-8 sm:p-12 border border-[#240643]/10 shadow-lg">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#240643]/10">
-              <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#7c3aed]">
-                  COMMERCIAL GRADE
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#240643] mt-1">
-                  {selectedSpec.grade}
-                </h3>
-              </div>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#240643] hover:bg-[#7c3aed] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors"
-              >
-                <Download className="w-4 h-4" />
-                <span>Request Official Datasheet</span>
-              </a>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {specRows.map(([label, value]) => (
-                <div key={label} className="p-5 rounded-2xl bg-white border border-[#240643]/8 shadow-sm">
-                  <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">{label}</span>
-                  <p className="mt-1.5 text-base font-bold text-[#240643]">{value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-[#240643]/10 flex items-center justify-between text-xs text-[#4b3e5e] font-mono">
-              <span>{selectedSpec.testMethod ? `Standard Test Method: ${selectedSpec.testMethod}` : "Contact us for test reports and full details"}</span>
-              <span className="text-[#7c3aed] font-semibold">✓ ISO 9001:2015 Process Certified</span>
-            </div>
-          </div>
+          <ScrollSpecs specs={specSheets} />
         </div>
       </SectionRise>
 

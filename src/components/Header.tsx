@@ -68,10 +68,12 @@ export function Header({ green = false }: { green?: boolean }) {
                     className="relative"
                     onMouseEnter={() => setProductsOpen(true)}
                     onMouseLeave={() => setProductsOpen(false)}
+                    onFocus={(e) => e.target.matches(":focus-visible") && setProductsOpen(true)}
+                    onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setProductsOpen(false)}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setProductsOpen((prev) => !prev)}
+                    <a
+                      href={link.href}
+                      onClick={() => setProductsOpen(false)}
                       aria-expanded={productsOpen}
                       aria-haspopup="true"
                       className="inline-flex items-center gap-1.5 text-[14.5px] font-normal text-white/90 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:text-white"
@@ -82,7 +84,7 @@ export function Header({ green = false }: { green?: boolean }) {
                           productsOpen ? "rotate-180" : ""
                         }`}
                       />
-                    </button>
+                    </a>
 
                     <AnimatePresence>
                       {productsOpen && (
@@ -189,19 +191,24 @@ export function Header({ green = false }: { green?: boolean }) {
                           }}
                           className="border-b border-white/10"
                         >
-                          <button
-                            type="button"
-                            onClick={() => setMobileProductsOpen((prev) => !prev)}
-                            aria-expanded={mobileProductsOpen}
-                            className="flex w-full items-center justify-between py-3.5 text-2xl font-medium tracking-tight text-white/90 hover:text-white"
-                          >
-                            <span>{link.label}</span>
-                            <ChevronDownIcon
-                              className={`h-5 w-5 transition-transform duration-200 ${
-                                mobileProductsOpen ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
+                          <div className="flex items-center justify-between text-2xl font-medium tracking-tight text-white/90">
+                            <a href={link.href} onClick={() => setOpen(false)} className="flex-1 py-3.5 hover:text-white">
+                              {link.label}
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => setMobileProductsOpen((prev) => !prev)}
+                              aria-expanded={mobileProductsOpen}
+                              aria-label="Show all products"
+                              className="grid h-11 w-11 place-items-center -mr-3 hover:text-white"
+                            >
+                              <ChevronDownIcon
+                                className={`h-5 w-5 transition-transform duration-200 ${
+                                  mobileProductsOpen ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+                          </div>
 
                           <AnimatePresence>
                             {mobileProductsOpen && (

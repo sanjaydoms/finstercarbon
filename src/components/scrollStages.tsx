@@ -36,9 +36,14 @@ export function useScrollStages(count: number) {
   return { trackRef, trackStyle: { height: `${100 + count * 60}vh` }, active, progress, goTo };
 }
 
-type StageTabsProps = { labels: string[]; active: number; progress: MotionValue<number>; onSelect: (i: number) => void };
+type StageTabsProps = { labels: string[]; active: number; progress: MotionValue<number>; onSelect: (i: number) => void; light?: boolean };
 
-export function StageTabs({ labels, active, progress, onSelect }: StageTabsProps) {
+export function StageTabs({ labels, active, progress, onSelect, light = false }: StageTabsProps) {
+  const on = light ? "bg-[#240643] text-white border-[#240643]" : "bg-white text-[#120224] border-white";
+  const off = light
+    ? "bg-[#faf9fc] text-[#240643] border-[#240643]/15 hover:border-[#7c3aed]/50"
+    : "bg-[#1b0533] border-white/10 hover:border-purple-300/40";
+
   return (
     <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }}>
       {labels.map((label, i) => (
@@ -48,7 +53,7 @@ export function StageTabs({ labels, active, progress, onSelect }: StageTabsProps
           aria-current={active === i ? "step" : undefined}
           onClick={() => onSelect(i)}
           className={`relative overflow-hidden rounded-2xl border p-4 text-left text-[15px] font-bold leading-snug transition-colors duration-300 ${
-            active === i ? "bg-white text-[#120224] border-white" : "bg-[#1b0533] border-white/10 hover:border-purple-300/40"
+            active === i ? on : off
           }`}
         >
           {label}
