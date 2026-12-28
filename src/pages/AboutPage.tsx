@@ -15,7 +15,7 @@ export function AboutPage() {
       description:
         "Company heritage established in the USA, setting foundational principles of industrial material processing and recovery discipline.",
       badge: "Inception",
-      image: "/images/timeline/1957-wire-plant.webp",
+      image: "/images/timeline/1957-factory-workers.webp",
     },
     {
       year: "2009",
@@ -23,7 +23,7 @@ export function AboutPage() {
       description:
         "Commissioning of advanced processing operations in India, establishing large-scale industrial infrastructure for tyre recycling.",
       badge: "Expansion",
-      image: "/images/timeline/2009-tyre-workshop.webp",
+      image: "/images/timeline/2009-used-tyres.webp",
     },
     {
       year: "Present",
@@ -31,7 +31,7 @@ export function AboutPage() {
       description:
         "Commercial-scale continuous pyrolysis and material refining producing ASTM-grade rCB, distilled TPO, and circular secondary commodities.",
       badge: "Operational Scale",
-      image: "/images/timeline/present-integrated-plant.webp",
+      image: "/images/timeline/present-processing-plant.webp",
     },
     {
       year: "Future",
@@ -39,7 +39,7 @@ export function AboutPage() {
       description:
         "Pioneering next-generation polymer compounding, closed-loop syngas capture, and cross-border circular commodity supply chains.",
       badge: "Vision 2030",
-      image: "/images/products/black-masterbatch.jpg",
+      image: "/images/timeline/future-renewable-energy.webp",
     },
   ];
 
@@ -419,7 +419,7 @@ export function AboutPage() {
               <div className="mt-3 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                 <img
                   src={timelineEvents[0].image}
-                  alt="USA Heritage"
+                  alt=""
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -471,7 +471,7 @@ export function AboutPage() {
               <div className="mt-3 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                 <img
                   src={timelineEvents[1].image}
-                  alt="Indian Operations"
+                  alt=""
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -523,7 +523,7 @@ export function AboutPage() {
               <div className="mt-3 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                 <img
                   src={timelineEvents[2].image}
-                  alt="Integrated Recovery"
+                  alt=""
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -575,7 +575,7 @@ export function AboutPage() {
               <div className="mt-3 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                 <img
                   src={timelineEvents[3].image}
-                  alt="Future Vision"
+                  alt=""
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -611,7 +611,7 @@ export function AboutPage() {
                   <div className="mt-4 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                     <img
                       src={evt.image}
-                      alt={evt.title}
+                      alt=""
                       className="w-full h-full object-cover"
                     />
                   </div>
