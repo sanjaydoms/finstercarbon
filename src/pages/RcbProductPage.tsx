@@ -86,7 +86,7 @@ export function RcbProductPage() {
       title: "Industrial Application",
       subtitle: "Quality Certified Compounding",
       desc: "Finished rCB lots are tested in our certified QA laboratory according to ASTM standards for surface area, structure, and ash content, then packaged in moisture-barrier bags for delivery to compounders worldwide.",
-      image: "/images/timeline/future-circular-polymers.jpg",
+      image: "/images/plant/testing-and-dispatch.webp",
       highlight: "ISO 9001 Batch-Certified Release",
       metrics: "ASTM D1765 / D6556 Compliance"
     }

@@ -318,7 +318,7 @@ export const productDetails = defineProducts({
           subtitle: "Quality control",
           desc: "Batches are checked in our laboratory, then packed for delivery.",
           highlight: "Tested in-house",
-          image: "/images/plant/laboratory.webp"
+          image: "/images/plant/testing-and-dispatch.webp"
         }
       ]
     },
@@ -522,7 +522,7 @@ export const productDetails = defineProducts({
           subtitle: "Quality control",
           desc: "Batches are tested in our laboratory, then packed in lined bags that keep moisture out.",
           highlight: "Moisture below 0.3%",
-          image: "/images/plant/laboratory.webp"
+          image: "/images/plant/testing-and-dispatch.webp"
         }
       ]
     },
