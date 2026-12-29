@@ -158,7 +158,8 @@ export function Header({ green = false }: { green?: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className="fixed inset-0 z-50 flex flex-col bg-[#1e0538] px-6 py-6 text-white md:px-10 overflow-y-auto"
+            /* The header is transformed, so inset-0 would only fill the header bar */
+            className="fixed inset-x-0 top-0 h-dvh z-50 flex flex-col bg-[#1e0538] px-6 py-6 text-white md:px-10 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
