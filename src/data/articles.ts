@@ -92,14 +92,14 @@ export const articles: Article[] = [
       {
         heading: "Where it fits today",
         body: [
-          "rCB is a strong candidate where semi-reinforcing grades are used now, and where deep black colour is useful but the highest jetness isn't essential.",
+          "rCB is a strong candidate where semi-reinforcing grades are used now, and where black colour is needed but the very darkest shade isn't essential.",
           {
             table: {
               head: ["Industry", "Good starting points", "Take more care with"],
               rows: [
                 ["Rubber", "Mats, fenders, profiles, gaskets, belts", "Tyre treads and other high-wear parts"],
                 ["Plastics", "Utility black masterbatch, moulded goods", "Pressure pipe and very thin film"],
-                ["Coatings", "Primers, mastics, industrial paints", "High-gloss, high-jetness finishes"],
+                ["Coatings", "Primers, mastics, industrial paints", "High-gloss finishes that need the darkest black"],
               ],
             },
           },
@@ -178,7 +178,7 @@ export const articles: Article[] = [
         heading: "Where it is used",
         body: [
           "In rubber, rCB works as a semi-reinforcing filler. Common uses are conveyor belts, fenders, gaskets, seals, tubes, extruded profiles and moulded goods, along with some parts of a tyre.",
-          "In plastics, it is used as a black pigment in masterbatch, moulded products and pipes that don't carry pressure. In coatings, it gives colour and UV absorption in paints, inks and protective finishes.",
+          "In plastics, it is used as a black pigment in masterbatch, moulded products and pipes that don't carry pressure. In coatings, it gives colour and UV absorption in paints and protective finishes.",
         ],
       },
       {
@@ -239,7 +239,7 @@ export const articles: Article[] = [
               head: ["Inside the tyre", "What it can become", "Where it is used"],
               rows: [
                 ["Rubber", "Crumb rubber", "Sports surfaces, roads, mats, moulded goods"],
-                ["Rubber and oils", "Tyre pyrolysis oil", "Industrial fuel and process feedstock"],
+                ["Rubber and oils", "Tyre pyrolysis oil", "Industrial oil and process feedstock"],
                 ["Carbon black", "Recovered carbon black", "Rubber, plastics, coatings"],
                 ["Steel wire", "Recovered steel", "Steelmaking and building materials"],
               ],
@@ -262,7 +262,7 @@ export const articles: Article[] = [
           {
             list: [
               "Supply: recovered materials come from a local waste stream, so they add a second source beside oil-based ones.",
-              "Cost: recovered fuels and fillers are often chosen because they are cost-effective.",
+              "Cost: recovered oils and fillers are often chosen because they are cost-effective.",
               "Customer requirements: recycled content now appears in tenders and supplier questionnaires.",
               "Regulation: producer responsibility rules are spreading, and they reward companies that can show where material went.",
             ],
@@ -273,7 +273,7 @@ export const articles: Article[] = [
         heading: "The picture in India",
         body: [
           "India's waste tyre rules, introduced in 2022, make tyre producers and importers responsible for end-of-life tyres. They meet the duty by buying certificates from registered recyclers. The recognised products include reclaimed rubber, crumb rubber, crumb rubber modified bitumen, recovered carbon black, and pyrolysis oil and char.",
-          "The rules also separate uses by value. Recovered carbon black counts as a raw material that can go back into new tyres, whereas ordinary pyrolysis oil and char are treated as fuel. The direction is clear: the closer a material gets to its original use, the more it is worth recovering well.",
+          "The rules also separate uses by value. Recovered carbon black counts as a raw material that can go back into new tyres, while ordinary pyrolysis oil and char are ranked below it. The direction is clear: the closer a material gets to its original use, the more it is worth recovering well.",
         ],
       },
       {
@@ -436,7 +436,7 @@ export const articles: Article[] = [
               rows: [
                 ["Pallets and crates", "Garbage bags and general film", "Pressure pipe"],
                 ["Buckets and furniture", "Mulch film", "Food-contact products, unless approved"],
-                ["Non-pressure conduit and profiles", "Geomembranes", "High-gloss, deep-jet surfaces"],
+                ["Non-pressure conduit and profiles", "Geomembranes", "High-gloss surfaces that need the darkest black"],
               ],
             },
           },

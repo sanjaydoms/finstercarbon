@@ -3,7 +3,7 @@ import { Download } from "lucide-react";
 import { EASE_OUT, Reveal } from "./Reveal";
 import { StageTabs, usePinned, useScrollStages } from "./scrollStages";
 
-export type ProductSpec = { name: string; grade: string; rows: { label: string; value: string }[]; testMethod?: string };
+export type ProductSpec = { name: string; grade: string; rows: { label: string; value: string }[] };
 
 const PANEL = "rounded-3xl bg-[#faf9fc] p-6 sm:p-10 lg:p-6 xl:p-8 border border-[#240643]/10 shadow-lg";
 
@@ -88,7 +88,7 @@ function SpecSheet({ spec }: { spec: ProductSpec }) {
 
       <div className="mt-auto pt-6">
         <div className="pt-5 border-t border-[#240643]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4b3e5e] font-mono">
-          <span>{spec.testMethod ? `Standard Test Method: ${spec.testMethod}` : "Contact us for test reports and full details"}</span>
+          <span>Contact us for test reports and full details</span>
           <span className="text-[#7c3aed] font-semibold">✓ ISO 9001:2015 Process Certified</span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Check, Clock } from "lucide-react";
 import { FinalCta } from "../components/FinalCta";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
+import { HeroOverlay } from "../components/HeroOverlay";
 import { articles, readMinutes, type Article, type Block } from "../data/articles";
 
 export function BlogArticlePage({ article }: { article: Article }) {
@@ -11,8 +12,8 @@ export function BlogArticlePage({ article }: { article: Article }) {
   return (
     <article className="w-full bg-[#120224] text-white">
       <header className="relative overflow-hidden pt-36 pb-20 sm:pb-24">
-        <img src={article.image} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/85 to-[#120224]/60" />
+        <img src={article.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <HeroOverlay />
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
           <Reveal>
             <a href="#/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-purple-200 hover:text-white transition-colors">

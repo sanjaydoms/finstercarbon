@@ -3,6 +3,7 @@ import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { FinalCta } from "../components/FinalCta";
+import { HeroOverlay } from "../components/HeroOverlay";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { articles, readMinutes } from "../data/articles";
@@ -44,9 +45,9 @@ export function BlogPage() {
         <img
           src="/images/blog/microscopes.webp"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/85 to-[#120224]/50" />
+        <HeroOverlay />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
           <div className="max-w-3xl">

@@ -115,7 +115,7 @@ export function SectionRise({ children, id, className }: { children: React.React
 export function CountUp({ value }: { value: string }) {
   const reduce = useReducedMotion();
   const [ref, shown] = useRevealed<HTMLSpanElement>();
-  const digits = value.match(/^[\d,]+/)?.[0];
+  const [, prefix = "", digits = ""] = value.match(/^(\D*)([\d,]+)/) ?? [];
   const target = digits ? Number(digits.replace(/,/g, "")) : 0;
   const [count, setCount] = useState(0);
 
@@ -134,8 +134,9 @@ export function CountUp({ value }: { value: string }) {
     <span ref={ref} className="tabular-nums">
       <span className="sr-only">{value}</span>
       <span aria-hidden="true">
+        {prefix}
         {count.toLocaleString("en-US")}
-        {value.slice(digits.length)}
+        {value.slice(prefix.length + digits.length)}
       </span>
     </span>
   );

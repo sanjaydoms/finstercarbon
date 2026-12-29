@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { Reveal, SectionRise } from "../components/Reveal";
+import { Reveal, SectionRise, Wipe } from "../components/Reveal";
+import { ScrollProcess } from "../components/ScrollProcess";
 import { ScrollSpecs } from "../components/ScrollSpecs";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
@@ -11,29 +12,57 @@ export function ProductsPage() {
   const [activeHeroProduct, setActiveHeroProduct] = useState(0);
 
   const heroProducts = [
+    { name: "Recovered Carbon Black (rCB)", image: "/images/products/rcb-granules.webp" },
+    { name: "Tyre Pyrolysis Oil (TPO)", image: "/images/products/tpo-tanker.webp" },
+    { name: "Crumb Rubber", image: "/images/products/crumb-rubber.jpg" },
+    { name: "Black Masterbatch", image: "/images/products/black-masterbatch.jpg" },
+    { name: "Recycled Pyrolysis Steel Wire", image: "/images/products/pyrolysis-steel-wire.webp" },
+    { name: "Steel Shots", image: "/images/products/steel-shots-closeup.webp" },
+  ];
+
+  // The manufacturing process is described here once, for every product (client feedback, 28 December 2026).
+  const processSteps = [
     {
-      name: "Recovered Carbon Black (rCB)",
-      image: "/images/products/carbon-black.jpg",
+      title: "Collection",
+      subtitle: "Feedstock",
+      desc: "End-of-life passenger and commercial truck tyres are inspected, sorted and screened before they enter the plant.",
+      highlight: "End-of-life tyres only",
+      image: "/images/infrastructure/tyre-pile.webp",
     },
     {
-      name: "Tyre Pyrolysis Oil (TPO)",
-      image: "/images/products/pyrolysis-oil.jpg",
+      title: "Preparation",
+      subtitle: "Size reduction",
+      desc: "Tyres are reduced to uniform rubber chips that feed evenly into the next stage. Some of this rubber is separated and sifted into crumb rubber.",
+      highlight: "Uniform rubber chips",
+      image: "/images/plant/rubber-chips.webp",
     },
     {
-      name: "Crumb Rubber",
-      image: "/images/plant/processing-hall.webp",
+      title: "Pyrolysis",
+      subtitle: "Thermal conversion",
+      desc: "The rubber is heated in a sealed reactor without oxygen. It breaks down into hydrocarbon vapour, gas and solid carbon.",
+      highlight: "Sealed, oxygen-free reactor",
+      image: "/images/plant/reactor-hall.webp",
     },
     {
-      name: "Black Masterbatch",
-      image: "/images/plant/finished-bags.webp",
+      title: "Condensation",
+      subtitle: "Oil recovery",
+      desc: "The vapour is cooled and condensed into tyre pyrolysis oil. Gas that doesn't condense is used to heat the reactors.",
+      highlight: "Process gas reused in the plant",
+      image: "/images/products/tpo-beaker.webp",
     },
     {
-      name: "Steel Shots",
-      image: "/images/products/steel-grit.webp",
+      title: "Carbon & Steel",
+      subtitle: "Milling and pelletizing",
+      desc: "The raw carbonaceous solid is separated from residual steel wires, milled to tight particle distributions and pelletized to eliminate airborne dust.",
+      highlight: "Pelletized recovered carbon black",
+      image: "/images/products/rcb-beads.webp",
     },
     {
-      name: "Tyre Pyrolysis Steel",
-      image: "/images/products/recovered-steel.jpg",
+      title: "Testing & Dispatch",
+      subtitle: "Quality control",
+      desc: "Finished lots are tested in our certified laboratory according to standards, then packed or loaded into tankers for delivery.",
+      highlight: "Tested before dispatch",
+      image: "/images/plant/testing-and-dispatch.webp",
     },
   ];
 
@@ -51,25 +80,19 @@ export function ProductsPage() {
     grade: string;
     appearance: string;
     packaging: string;
+    mainUse?: string;
     particleSize?: string;
     ashContent?: string;
     polymer?: string;
     carbonContent?: string;
     moistureContent?: string;
-    specificGravity?: string;
     bulkDensity?: string;
-    testMethod?: string;
   }[] = [
     {
       name: "Recovered Carbon Black (rCB)",
-      grade: "Finster rCB-P200",
-      appearance: "Deep black micro-pellets / powder",
-      particleSize: "20–45 nm primary, <325 mesh",
-      ashContent: "≤ 13.5%",
-      moistureContent: "≤ 1.0%",
-      specificGravity: "1.75–1.82 g/cm³",
-      packaging: "25kg valve bags / 1000kg bulk supersacks",
-      testMethod: "ASTM D1506 / ASTM D1509",
+      grade: "Recovered Carbon Black (rCB)",
+      appearance: "Black pellets or powder",
+      packaging: "20 or 25 kg multi-layered bags / 500 or 1,000 kg FIBC bags",
     },
     {
       name: "Tyre Pyrolysis Oil (TPO)",
@@ -97,15 +120,17 @@ export function ProductsPage() {
       packaging: "25 kg laminated PP bags with HM liner",
     },
     {
-      name: "Steel Shots",
-      grade: "Steel Shots",
-      appearance: "Cut steel pieces",
+      name: "Pyrolysis Steel Wire",
+      grade: "Recycled Pyrolysis Steel Wire",
+      appearance: "Small cut pieces of steel wire",
+      mainUse: "Concrete and building materials",
       packaging: "Shared on request",
     },
     {
-      name: "Tyre Pyrolysis Steel",
-      grade: "Tyre Pyrolysis Steel",
-      appearance: "Recovered steel wire",
+      name: "Steel Shots",
+      grade: "Steel Shots",
+      appearance: "Small cut pieces of steel",
+      mainUse: "Shot blasting",
       packaging: "Shared on request",
     },
   ];
@@ -113,52 +138,47 @@ export function ProductsPage() {
   const applications = [
     {
       title: "Rubber & Tyres",
-      description: "Substantial replacement for virgin carbon black in tread compounds, sidewalls, conveyor belting, and technical molded rubber goods.",
-      image: "/images/products/crumb-rubber.jpg",
-      benefits: ["Equivalent tensile reinforcement", "Reduced compound viscosity", "Substantial scope-3 CO₂ reduction"],
+      description: "Recovered carbon black blends with virgin carbon black in tyres, conveyor belts and other industrial rubber products.",
+      benefits: ["Semi-reinforcing filler", "Consistent quality", "More than 85% GHG savings"],
     },
     {
-      title: "Plastics & Polymers",
+      title: "Plastics",
       description: "Black masterbatch made with virgin polymer, for injection moulding, blow moulding, roto moulding and extrusion.",
-      image: "/images/products/black-masterbatch.jpg",
-      benefits: ["Superior dispersion index", "UV stabilization", "Food-contact compliant grade available"],
+      benefits: ["Black colour and opacity", "UV resistance", "Food-contact compliant grade available"],
     },
     {
-      title: "Paints & Performance Coatings",
-      description: "Fine-ground micronised carbon pigment for industrial primers, protective underbody coatings, and anti-corrosive finishes.",
-      image: "/images/products/carbon-black.jpg",
-      benefits: ["Deep jetness color tone", "Conductive grounding properties", "Cost-effective pigment loading"],
+      title: "Paints & Coatings",
+      description: "Recovered carbon black used as a black pigment in protective, decorative and functional finishes.",
+      benefits: ["Black pigment with consistent quality", "UV resistance", "Improved durability"],
     },
     {
-      title: "Industrial Thermal Feedstocks",
-      description: "Refined secondary hydrocarbon fuel replacing heavy furnace oil in industrial boilers, glassworks, and bitumen plants.",
-      image: "/images/products/tyre-pyrolysis-oil.jpg",
-      benefits: ["High gross calorific value (>10,200 kcal/kg)", "Low sulfur content", "Consistent flash point"],
+      title: "Petrochemical Complexes",
+      description: "Tyre pyrolysis oil: a circular input for the petrochemical chain for further refining and upgrading.",
+      benefits: ["High-energy industrial oil", "Made from end-of-life tyres", "Supplied in tankers"],
     },
     {
       title: "Concrete & Building Materials",
-      description: "Steel shots used as a heavy aggregate, for concrete that needs more weight and density in less space.",
-      benefits: ["Counterweights and ballast", "High-density shielding concrete", "Precast products and blocks"],
+      description: "Recycled pyrolysis steel wire used as a heavy aggregate, for concrete that needs extra weight and strength.",
+      benefits: ["Counterweights and ballast", "Precast products and blocks", "Heavy mortars and grouts"],
     },
     {
-      title: "Steelmaking & Foundries",
-      description: "Steel wire recovered from tyre pyrolysis, used as scrap feedstock to make new steel and castings.",
-      benefits: ["Furnace charge for steelmaking", "Melting stock for foundries", "Feedstock for scrap processors"],
+      title: "Shot Blasting",
+      description: "Steel shots used to clean metal and prepare it for painting or coating.",
+      benefits: ["Rust and scale removal", "Surface preparation", "Reusable blasting media"],
     },
   ];
 
   const specSheets = technicalSpecs.map((spec) => ({
     name: spec.name,
     grade: spec.grade,
-    testMethod: spec.testMethod,
     rows: [
       { label: "Physical Appearance", value: spec.appearance ?? "" },
+      { label: "Main Use", value: spec.mainUse ?? "" },
       { label: "Particle Size / Form", value: spec.particleSize ?? "" },
       { label: "Polymer", value: spec.polymer ?? "" },
       { label: "Carbon Content", value: spec.carbonContent ?? "" },
       { label: "Ash Content Tolerance", value: spec.ashContent ?? "" },
       { label: "Moisture Content", value: spec.moistureContent ?? "" },
-      { label: "Specific Gravity", value: spec.specificGravity ?? "" },
       { label: "Bulk Density", value: spec.bulkDensity ?? "" },
       { label: "Packaging & Dispatch", value: spec.packaging ?? "" },
     ].filter((row) => row.value),
@@ -176,7 +196,7 @@ export function ProductsPage() {
             key={p.name}
             src={p.image}
             alt={p.name}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${idx === 0 ? "brightness-[2.2]" : ""} ${
               activeHeroProduct === idx
                 ? "opacity-75 sm:opacity-90 scale-100"
                 : "opacity-0 scale-105 pointer-events-none"
@@ -311,18 +331,52 @@ export function ProductsPage() {
               </Reveal>
               <Reveal delay={0.06}>
                 <h2 className="mt-3 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight text-[#240643] leading-[1.12]">
-                  Verified Laboratory Standards.
+                  Product Specifications.
                 </h2>
               </Reveal>
             </div>
             <p className="text-sm sm:text-base text-[#4b3e5e] max-w-md">
-              Formulated to direct ASTM/ISO standards. Every batch is supported with comprehensive Certificate of Analysis (CoA) documentation.
+              A quick view of each product. Contact us for test reports and the full specification.
             </p>
           </div>
 
           <ScrollSpecs specs={specSheets} />
         </div>
       </SectionRise>
+
+      {/* ============================================================== */}
+      {/* CIRCULAR DIAGRAM (client's own) & THE SHARED PROCESS           */}
+      {/* ============================================================== */}
+      <section id="circular" className="scroll-mt-20 bg-white py-20 sm:py-28 text-[#240643]">
+        <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-12">
+          <Reveal className="lg:col-span-5">
+            <SectionLabel tone="dark">CIRCULAR BY DESIGN</SectionLabel>
+            <h2 className="mt-4 text-[clamp(2.2rem,4vw,3.6rem)] font-bold tracking-tight leading-[1.12]">
+              One Tyre. <span className="block text-[#7c3aed]">One Full Circle.</span>
+            </h2>
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#4b3e5e]">
+              All our products come from the same loop. Collected tyres become carbon, oil, steel and rubber, and those materials go back into new products.
+            </p>
+          </Reveal>
+          <Wipe className="lg:col-span-7">
+            <img
+              src="/images/finster-circular-process.jpg"
+              alt="The Finster Carbon circle: collection, sorting and processing, pyrolysis, oil and steel, product re-entry, then back to collection"
+              width={1024}
+              height={858}
+              className="mx-auto h-auto w-full max-w-[680px]"
+            />
+          </Wipe>
+        </div>
+      </section>
+
+      <ScrollProcess
+        label="HOW IT'S MADE"
+        heading="From End-of-Life Tyre"
+        accent="to Finished Material."
+        text="One process, many products. Scroll to follow each stage."
+        steps={processSteps}
+      />
 
       {/* ============================================================== */}
       {/* VALUE CHAIN & END-USE INDUSTRIES (client diagram)             */}
@@ -390,7 +444,7 @@ export function ProductsPage() {
       {/* ============================================================== */}
       <FinalCta
         heading="Need a material solution for your manufacturing process?"
-        text="Speak with our materials engineers to test lab-batch samples and integrate circular commodities into your production."
+        text="Share your requirements. Our team will review your enquiry and get back to you shortly."
         href="#contact"
         label="Request a Technical Discussion"
       />

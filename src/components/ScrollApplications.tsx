@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { EASE_OUT, Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { StageTabs, usePinned, useScrollStages } from "./scrollStages";
 
-type Application = { label: string; tagline: string; desc: string; items: { name: string; detail: string }[]; note?: string };
+type Application = { label: string; tagline: string; desc: string; items: { name: string; detail?: string }[] };
 
 type ScrollApplicationsProps = {
   label: string;
@@ -105,12 +105,6 @@ function Intro({ tab }: { tab: Application }) {
       <p className="text-sm text-purple-300">{tab.label}</p>
       <h3 className="mt-1 text-2xl sm:text-3xl lg:max-xl:text-2xl font-extrabold">{tab.tagline}</h3>
       <p className="mt-4 text-base text-purple-100/85 leading-relaxed">{tab.desc}</p>
-      {tab.note && (
-        <p className="mt-5 flex gap-3 text-[15px] font-medium text-purple-100">
-          <CheckCircle2 className="mt-0.5 w-5 h-5 text-purple-300 flex-shrink-0" aria-hidden="true" />
-          {tab.note}
-        </p>
-      )}
     </>
   );
 }
@@ -119,7 +113,7 @@ function ItemText({ item }: { item: Application["items"][number] }) {
   return (
     <>
       <h4 className="text-base font-bold leading-snug">{item.name}</h4>
-      <p className="mt-1 text-sm text-purple-200/75 leading-snug">{item.detail}</p>
+      {item.detail && <p className="mt-1 text-sm text-purple-200/75 leading-snug">{item.detail}</p>}
     </>
   );
 }

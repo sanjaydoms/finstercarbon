@@ -1,6 +1,5 @@
 export const images = {
   hero: "/images/engineering.jpg",
-  about: "/images/plant/reactor-hall.webp",
   sustainability: "/images/plant/solar-roof.webp",
   cta: "/images/plant/plant-exterior.webp"
 };
@@ -44,8 +43,8 @@ export const products: Product[] = [
     title: "Tyre Pyrolysis Oil (TPO)",
     tag: "Liquid Hydrocarbon",
     applications: "PETROCHEMICAL COMPLEXES / FURNACES / FOUNDRIES",
-    description: "A high-energy liquid fuel from the thermal decomposition of waste tyres: a cost-effective alternative to conventional fossil fuels.",
-    specs: ["Industrial Fuel", "Feedstock"],
+    description: "A high-energy pyrolysis oil from the decomposition of end-of-life tyres.",
+    specs: ["Industrial Oil", "Feedstock"],
     image: "/images/products/tpo-sample.webp",
     ctaLabel: "Explore TPO",
     href: "#/products/tpo"
@@ -55,7 +54,7 @@ export const products: Product[] = [
     title: "Crumb Rubber",
     tag: "Circular Elastomer",
     applications: "ASPHALT / SPORTS SURFACES / MOULDED GOODS",
-    description: "Made from 100% recycled scrap tyres by mechanical grinding: a clean granulate free of steel and fibres.",
+    description: "Made from 100% end-of-life tyres by mechanical grinding: a clean granulate free of steel and fibres.",
     specs: ["Asphalt", "Sports Surfaces", "Moulded Goods"],
     image: "/images/products/crumb-rubber.jpg",
     ctaLabel: "Explore Crumb Rubber",
@@ -66,7 +65,7 @@ export const products: Product[] = [
     title: "Black Masterbatch",
     tag: "Color Concentrate",
     applications: "INJECTION / BLOW / ROTO MOULDING / EXTRUSION",
-    description: "Made with virgin polymer and 30% to 45% carbon content, giving plastics deep black colour, UV resistance and opacity.",
+    description: "Made with virgin polymer and 30% to 45% carbon content, giving plastics black colour, UV resistance and opacity.",
     specs: ["Plastics", "Polymers"],
     image: "/images/products/black-masterbatch.jpg",
     ctaLabel: "Explore Masterbatch",
@@ -74,33 +73,33 @@ export const products: Product[] = [
   },
   {
     number: "05",
-    title: "Steel Shots",
+    title: "Recycled Pyrolysis Steel Wire",
     tag: "Recovered Steel",
-    applications: "CONCRETE / BUILDING MATERIALS / COUNTERWEIGHTS",
-    description: "Small, cut pieces of steel used as a heavy aggregate in concrete and building materials that need extra weight and density.",
+    applications: "FOR CONCRETE REINFORCEMENT",
+    description: "Small cut pieces of steel wire used as a heavy aggregate in concrete and building materials that need extra weight and strength.",
     specs: ["Concrete", "Building Materials"],
-    image: "/images/products/steel-shots.webp",
-    ctaLabel: "Explore Steel Shots",
-    href: "#/products/steel-shots"
+    image: "/images/products/pyrolysis-steel-wire.webp",
+    ctaLabel: "Explore Steel Wire",
+    href: "#/products/pyrolysis-steel"
   },
   {
     number: "06",
-    title: "Tyre Pyrolysis Steel",
-    tag: "Recovered Steel",
-    applications: "STEELMAKING / FOUNDRIES / METAL RECYCLING",
-    description: "Steel wire recovered from end-of-life tyres after pyrolysis: a scrap feedstock for steelmakers, foundries and metal recyclers.",
-    specs: ["Steelmaking", "Foundries"],
-    image: "/images/products/tyre-steel-wire.webp",
-    ctaLabel: "Explore Pyrolysis Steel",
-    href: "#/products/pyrolysis-steel"
+    title: "Steel Shots",
+    tag: "Blasting Media",
+    applications: "FOR SHOT BLASTING",
+    description: "Small cut pieces of steel used for shot blasting.",
+    specs: ["Shot Blasting"],
+    image: "/images/products/steel-shots.webp",
+    ctaLabel: "Explore Steel Shots",
+    href: "#/products/steel-shots"
   }
 ];
 
 // Figures as stated on the live finstercarbon.com home page.
 export const companyStats = [
-  { value: "15 Million", label: "Waste Tyres Collected", detail: "End-of-life tyres processed annually" },
+  { value: "15 Million", label: "End-of-Life Tyres Collected", detail: "Processed annually" },
   { value: "Zero", label: "Landfill", detail: "All tyres collected are recycled, none sent to landfill" },
-  { value: "85%", label: "GHG Reduction", detail: "Lower CO₂ emissions than virgin carbon black production" },
+  { value: "> 85%", label: "GHG Savings", detail: "Lower CO₂ emissions as compared to fossil fuels" },
   { value: "36,000 Tons", label: "Annual TPO Production", detail: "Single largest vertically integrated TPO facility in the world" }
 ];
 
@@ -131,13 +130,22 @@ export const footerLinks = [
 
 
 export const contactDetails = {
-  email: "bp@finstercarbon.com",
+  email: "sales@finstercarbon.com",
   phone: "+91 99675 17738",
-  addressLines: [
-    "M/s. Finster Black Pvt. Ltd.",
-    "New Era Warehousing and Industrial Complex,",
-    "Village Vanivali/Lohop, Tal-Khalapur,",
-    "Dist-Raigad, Maharashtra, India"
+  addresses: [
+    {
+      title: "Corporate Office",
+      lines: ["Finster Black Pvt. Ltd.", "New Era Mills Compound, Mogul Lane,", "Matunga (W), Mumbai 400016,", "Maharashtra, India"]
+    },
+    {
+      title: "Manufacturing Complex",
+      lines: [
+        "M/s. Finster Black Pvt. Ltd.",
+        "New Era Warehousing and Industrial Complex,",
+        "Village Vanivali/Lohop, Tal-Khalapur,",
+        "Dist-Raigad, Maharashtra, India"
+      ]
+    }
   ]
 };
 

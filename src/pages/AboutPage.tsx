@@ -3,6 +3,7 @@ import { ArrowUpRight, Factory, TrendingUp, Cpu, Sparkles } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
+import { HeroOverlay } from "../components/HeroOverlay";
 import { images } from "../data/siteContent";
 
 export function AboutPage() {
@@ -15,30 +16,30 @@ export function AboutPage() {
       description:
         "Company heritage established in the USA, setting foundational principles of industrial material processing and recovery discipline.",
       badge: "Inception",
-      image: "/images/timeline/1957-factory-workers.webp",
+      image: "/images/timeline/1957-tyres.webp",
     },
     {
       year: "2009",
       title: "Indian Operations Milestone",
       description:
         "Commissioning of advanced processing operations in India, establishing large-scale industrial infrastructure for tyre recycling.",
-      badge: "Expansion",
-      image: "/images/timeline/2009-used-tyres.webp",
+      badge: "Past",
+      image: "/images/plant/admin-building.webp",
     },
     {
       year: "Present",
       title: "Integrated Tyre Recovery & Manufacturing",
       description:
-        "Commercial-scale continuous pyrolysis and material refining producing ASTM-grade rCB, distilled TPO, and circular secondary commodities.",
-      badge: "Operational Scale",
-      image: "/images/timeline/present-processing-plant.webp",
+        "Commercial continuous pyrolysis producing sustainable raw materials.",
+      badge: "Present",
+      image: "/images/plant/reactor-hall.webp",
     },
     {
       year: "Future",
-      title: "Advancing Circular Industrial Materials",
+      title: "Advancing Circular Materials",
       description:
-        "Pioneering next-generation polymer compounding, closed-loop syngas capture, and cross-border circular commodity supply chains.",
-      badge: "Vision 2030",
+        "Advancing circular supply chains to next-generation sustainable refinement.",
+      badge: "Future",
       image: "/images/timeline/future-renewable-energy.webp",
     },
   ];
@@ -46,7 +47,7 @@ export function AboutPage() {
   const infrastructureItems = [
     {
       title: "Tyre Collection & Sorting",
-      description: "Structured sourcing networks screening end-of-life radial and commercial tyre feedstocks.",
+      description: "Structured sourcing networks collecting and screening end-of-life tyres.",
       image: "/images/infrastructure/tyre-pile.webp",
     },
     {
@@ -61,17 +62,17 @@ export function AboutPage() {
     },
     {
       title: "Secondary Material Recovery",
-      description: "Precision multi-stage classification and micronisation yielding high-purity rCB and fuels.",
+      description: "Precision multi-stage classification and micronisation yielding high-purity rCB and tyre pyrolysis oil.",
       image: "/images/products/rcb-beads.webp",
     },
     {
       title: "Quality Testing Laboratories",
-      description: "In-house spectrometry, ash-content determination, and colloidal reinforcement verification.",
+      description: "Precision testing, verified compliance and consistent supply.",
       image: "/images/plant/laboratory.webp",
     },
     {
       title: "Finished Product Handling",
-      description: "Automated pelletising, nitrogen-blanketed packaging, and containerised bulk dispatch.",
+      description: "Safe containment, zero contamination and seamless dispatch. Handled with precision and delivered with integrity. Automated palletizing and packaging.",
       image: "/images/plant/finished-bags.webp",
     },
   ];
@@ -81,7 +82,7 @@ export function AboutPage() {
       icon: Factory,
       title: "Integrated Operations",
       tagline: "End-to-End Control",
-      description: "From certified tyre collection through to micron-level secondary material recovery, every process is conducted within self-owned infrastructure.",
+      description: "From certified tyre collection to micron-level secondary material recovery, every process is conducted within self-owned infrastructure.",
     },
     {
       icon: Cpu,
@@ -112,9 +113,9 @@ export function AboutPage() {
         <img
           src="/images/plant/storage-tanks.webp"
           alt="Storage tanks at the Finster Carbon plant"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/80 to-[#120224]/50" />
+        <HeroOverlay />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
           <div className="max-w-3xl">
@@ -133,7 +134,7 @@ export function AboutPage() {
 
             <Reveal delay={0.12}>
               <p className="mt-6 text-lg sm:text-xl leading-relaxed text-purple-200/80 max-w-2xl font-light">
-                We transform end-of-life tyres into valuable materials that power industries, support manufacturing, and advance the circular economy.
+                We transform end-of-life tyres into valuable raw materials that power industries, support manufacturing, and advance the circular economy.
               </p>
             </Reveal>
 
@@ -420,7 +421,7 @@ export function AboutPage() {
                 <img
                   src={timelineEvents[0].image}
                   alt=""
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale"
                 />
               </div>
             </div>
@@ -459,7 +460,7 @@ export function AboutPage() {
               <div className="flex items-center justify-between">
                 <span className="text-xl font-extrabold font-mono text-[#7c3aed]">2009</span>
                 <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-purple-50 text-[#7c3aed] font-bold">
-                  Expansion
+                  Past
                 </span>
               </div>
               <h4 className="text-sm font-bold text-[#240643] mt-1.5 leading-snug">
@@ -472,7 +473,7 @@ export function AboutPage() {
                 <img
                   src={timelineEvents[1].image}
                   alt=""
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[center_62%]"
                 />
               </div>
             </div>
@@ -511,20 +512,20 @@ export function AboutPage() {
               <div className="flex items-center justify-between">
                 <span className="text-xl font-extrabold font-mono text-[#7c3aed]">Present</span>
                 <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-purple-50 text-[#7c3aed] font-bold">
-                  Scale
+                  Present
                 </span>
               </div>
               <h4 className="text-sm font-bold text-[#240643] mt-1.5 leading-snug">
                 Integrated Tyre Recovery
               </h4>
               <p className="mt-1 text-[11.5px] leading-relaxed text-[#4b3e5e]">
-                Commercial continuous pyrolysis producing ASTM-grade rCB, distilled TPO, and circular secondary commodities.
+                Commercial continuous pyrolysis producing sustainable raw materials.
               </p>
               <div className="mt-3 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                 <img
                   src={timelineEvents[2].image}
                   alt=""
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[center_85%]"
                 />
               </div>
             </div>
@@ -563,14 +564,14 @@ export function AboutPage() {
               <div className="flex items-center justify-between">
                 <span className="text-xl font-extrabold font-mono text-[#7c3aed]">Future</span>
                 <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-purple-50 text-[#7c3aed] font-bold">
-                  Vision 2030
+                  Future
                 </span>
               </div>
               <h4 className="text-sm font-bold text-[#240643] mt-1.5 leading-snug">
                 Advancing Circular Materials
               </h4>
               <p className="mt-1 text-[11.5px] leading-relaxed text-[#4b3e5e]">
-                Next-generation polymer compounding, closed-loop syngas capture, and circular supply chains.
+                Advancing circular supply chains to next-generation sustainable refinement.
               </p>
               <div className="mt-3 aspect-[16/10] w-full rounded-xl overflow-hidden bg-zinc-100">
                 <img
@@ -612,7 +613,7 @@ export function AboutPage() {
                     <img
                       src={evt.image}
                       alt=""
-                      className="w-full h-full object-cover"
+                      className={`w-full h-full object-cover ${["grayscale", "object-[center_62%]", "object-[center_85%]", ""][idx]}`}
                     />
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import { ArrowUpRight, ShieldCheck, Leaf, Flame, Zap, RefreshCw, TrendingDown } 
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
+import { HeroOverlay } from "../components/HeroOverlay";
 import { images } from "../data/siteContent";
 
 export function SustainabilityPage() {
@@ -17,10 +18,10 @@ export function SustainabilityPage() {
     {
       num: "02",
       icon: TrendingDown,
-      title: "Carbon Reduction",
+      title: "Carbon Savings",
       paragraphs: [
         "The use of recycled materials such as rCB and Tire Pyrolysis Oil (TPO) results in significant carbon emission savings compared to conventional virgin materials.",
-        "By replacing virgin carbon black and fossil-based feedstocks, our process helps reduce greenhouse gas emissions (GHG) and supports industry efforts toward lower-carbon manufacturing.",
+        "By replacing virgin carbon black and fossil-based feedstocks, our process delivers more than 85% greenhouse gas (GHG) savings and supports industry efforts toward lower-carbon manufacturing.",
       ],
     },
   ];
@@ -32,7 +33,7 @@ export function SustainabilityPage() {
       title: "Energy Efficiency",
       paragraphs: [
         "Our process is designed to maximize energy efficiency.",
-        "The pyrolysis reactors are fired using syngas generated during the pyrolysis process itself, significantly reducing external fuel requirements. In addition, the facility is partially powered by on-site solar energy, further lowering the plant's carbon footprint and improving overall energy sustainability.",
+        "The pyrolysis reactors are fired using syngas generated during the pyrolysis process itself, significantly reducing external fuel requirements. This lowers the plant's carbon footprint and improves overall energy sustainability.",
       ],
     },
     {
@@ -56,15 +57,6 @@ export function SustainabilityPage() {
     },
   ];
 
-  const certifications = [
-    { code: "ISO 9001:2015", label: "Quality Management Systems" },
-    { code: "ISO 14001:2015", label: "Environmental Management Systems" },
-    { code: "ISO 45001:2018", label: "Occupational Health & Safety" },
-    { code: "CPCB Compliant", label: "Central Pollution Control Board Approved" },
-    { code: "ISCC Plus Aligned", label: "Circular & Bio-Economy Framework" },
-    { code: "REACH Registered", label: "EU Chemical Standards Transparency" },
-  ];
-
   return (
     <div className="w-full bg-[#04170f] text-white">
       {/* ============================================================== */}
@@ -74,9 +66,9 @@ export function SustainabilityPage() {
         <img
           src="/images/plant/storage-tanks.webp"
           alt="Finster Carbon Sustainability"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#04170f] via-[#04170f]/85 to-[#04170f]/50" />
+        <HeroOverlay green />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
           <div className="max-w-3xl">
@@ -154,13 +146,19 @@ export function SustainabilityPage() {
                   At Finster Black, we are committed to pioneering sustainable solutions that address environmental challenges while delivering exceptional value.
                 </p>
               </div>
+              <div className="mt-8 rounded-2xl border border-[#047857]/20 bg-[#f1f9f5] p-6">
+                <h3 className="text-xl font-bold text-[#0a2f1f]">Sustainable Operations</h3>
+                <p className="mt-2 text-base sm:text-[17px] leading-relaxed text-[#3d5248]">
+                  Our Indian operations are powered by 4 megawatts of solar energy.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </SectionRise>
 
       {/* ============================================================== */}
-      {/* 03. CIRCULAR ECONOMY & CARBON REDUCTION                        */}
+      {/* 03. CIRCULAR ECONOMY & CARBON SAVINGS                          */}
       {/* ============================================================== */}
       <section className="relative py-24 sm:py-32 bg-[#062016] text-white border-y border-white/10">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
@@ -252,21 +250,11 @@ export function SustainabilityPage() {
             </Reveal>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {certifications.map((cert) => (
-              <div
-                key={cert.code}
-                className="rounded-2xl bg-white/[0.04] p-6 border border-white/10 flex items-start gap-4"
-              >
-                <div className="p-2 rounded-xl bg-[#047857]/20 text-[#6ee7b7] shrink-0">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-lg font-bold text-white">{cert.code}</h4>
-                  <p className="text-xs text-emerald-100/70 mt-1">{cert.label}</p>
-                </div>
-              </div>
-            ))}
+          <div className="mt-12 mx-auto flex w-fit items-center gap-4 rounded-2xl bg-white/[0.04] px-8 py-6 border border-white/10">
+            <div className="p-2 rounded-xl bg-[#047857]/20 text-[#6ee7b7]">
+              <ShieldCheck className="w-8 h-8" />
+            </div>
+            <h3 className="text-2xl font-bold text-white">ISCC certified</h3>
           </div>
         </div>
       </section>
@@ -277,7 +265,7 @@ export function SustainabilityPage() {
       <FinalCta
         green
         heading="Let's Move Towards a More Circular Industrial Future."
-        text="Partner with Finster Carbon to decarbonize your supply chain and achieve verifiable Scope 3 reductions."
+        text="Partner with Finster Carbon to decarbonize your supply chain and achieve verifiable Scope 3 savings."
         href="#contact"
         label="Partner With Finster Carbon"
       />

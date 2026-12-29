@@ -50,7 +50,7 @@ export function MaterialsIntro() {
 
             <Reveal delay={0.1}>
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#4b3e5e] max-w-xl">
-                Recovered resources. Refined performance. Designed for demanding
+                Recovered resources. Reliable performance. Designed for demanding
                 industrial applications.
               </p>
             </Reveal>

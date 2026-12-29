@@ -4,20 +4,18 @@ import {
   ChevronDown,
   CheckCircle2,
   Download,
-  FileText,
   ShieldCheck,
   Package,
   Layers,
-  Leaf,
   Send,
   Check,
-  Flame,
   Award
 } from "lucide-react";
 import { Reveal, SectionRise } from "../components/Reveal";
 import { CtaTexture } from "../components/FinalCta";
+import { HeroOverlay } from "../components/HeroOverlay";
+import { ProductEmails } from "../components/ProductEmails";
 import { ScrollApplications } from "../components/ScrollApplications";
-import { ScrollProcess } from "../components/ScrollProcess";
 import { SectionLabel } from "../components/SectionLabel";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
@@ -34,7 +32,7 @@ export function RcbProductPage() {
     workEmail: "",
     company: "",
     application: "Rubber Compounding",
-    gradePreference: "ASTM Semi-Reinforcing Grade",
+    gradePreference: "Pelletised Semi-Reinforcing Grade",
     estimatedVolume: "10 - 50 Metric Tons",
     message: ""
   });
@@ -49,114 +47,49 @@ export function RcbProductPage() {
     tds.reset();
   };
 
-  const processSteps = [
-    {
-      title: "End-of-Life Tyres",
-      subtitle: "Feedstock Qualification",
-      desc: "Discarded passenger and commercial truck radial tyres enter the resource recovery stream. Each tyre lot is inspected, sorted, and catalogued to ensure consistent baseline elastomer composition.",
-      image: "/images/infrastructure/tyre-pile.webp",
-      highlight: "100% Post-Consumer Tyre Feedstock",
-      metrics: "Radial & Commercial Feedstock"
-    },
-    {
-      title: "Material Preparation",
-      subtitle: "Mechanical Pre-Processing",
-      desc: "Tyres undergo multi-stage mechanical shredding, primary magnetic separation to de-wire high-tensile bead steel, and precision granulating to produce uniform rubber chips calibrated for continuous feeding.",
-      image: "/images/plant/rubber-chips.webp",
-      highlight: "High-Purity Rubber Granulate",
-      metrics: "98% Steel Separation Efficiency"
-    },
-    {
-      title: "Pyrolysis",
-      subtitle: "Continuous Thermal Decomposition",
-      desc: "Thermal conversion takes place within an oxygen-depleted, sealed continuous reactor under precisely modulated vacuum and temperature curves, cracking long-chain hydrocarbons into oil vapor, syngas, and raw solid char.",
-      image: "/images/plant/reactor-hall.webp",
-      highlight: "Zero-Direct Flaring Closed Reactor",
-      metrics: "Controlled Oxygen-Depleted Atmosphere"
-    },
-    {
-      title: "Carbon Recovery & Refining",
-      subtitle: "De-ashing, Micronisation & Pelletisation",
-      desc: "The raw carbonaceous solid is recovered, separated from residual sub-millimeter brass wires, de-ashed, jet-milled to tight particle distributions, and wet-pelletised with organic binders to eliminate airborne dust.",
-      image: "/images/products/carbon-powder.webp",
-      highlight: "ASTM-Equivalent Particle Geometry",
-      metrics: "Jet-Milled & Pelletised Finish"
-    },
-    {
-      title: "Industrial Application",
-      subtitle: "Quality Certified Compounding",
-      desc: "Finished rCB lots are tested in our certified QA laboratory according to ASTM standards for surface area, structure, and ash content, then packaged in moisture-barrier bags for delivery to compounders worldwide.",
-      image: "/images/plant/testing-and-dispatch.webp",
-      highlight: "ISO 9001 Batch-Certified Release",
-      metrics: "ASTM D1765 / D6556 Compliance"
-    }
-  ];
-
   const applications = [
     {
-      label: "Rubber Compounds",
+      label: "Rubber",
       tagline: "Built for Demanding Rubber Formulations",
-      desc: "Recovered carbon black (rCB), derived from end-of-life tyre pyrolysis, is a sustainable, semi-reinforcing filler used to replace or blend with virgin carbon black. It improves tensile strength, abrasion resistance and durability, with UV resistance, in tyres, conveyor belts, sealants and moulded rubber goods.",
+      desc: "Recovered carbon black (rCB), derived from end-of-life tyre pyrolysis, is a sustainable, semi-reinforcing filler that blends with virgin carbon black in rubber products.",
       items: [
-        { name: "Tyres", detail: "Reinforcing filler that blends with or replaces virgin carbon black." },
-        { name: "Tubes", detail: "Strength and durability with a lower carbon footprint." },
-        { name: "Conveyor Belts", detail: "Abrasion resistance for demanding duty." },
-        { name: "Rubber Fenders", detail: "Durable, impact-absorbing rubber compounds." },
-        { name: "Oil Seals", detail: "Consistent quality for sealing components." },
-        { name: "Gaskets", detail: "Strength and durability in sealing goods." },
-        { name: "Rubber Profiles", detail: "Black reinforcement for extruded profiles." },
-        { name: "Moulded & Extruded Rubber Products", detail: "Improved processing characteristics and consistent quality." }
-      ],
-      note: "Up to 25% – 100% substitution of N660 / N774 virgin furnace grades depending on compound specs."
+        { name: "Tyres", detail: "Reinforcing filler that blends with virgin carbon black." },
+        { name: "Tubes" },
+        { name: "Conveyor Belts" },
+        { name: "Rubber Fenders" },
+        { name: "Oil Seals" },
+        { name: "Gaskets" },
+        { name: "Rubber Profiles" },
+        { name: "Moulded, Extruded & Other Industrial Rubber Products" }
+      ]
     },
     {
-      label: "Plastics & Polymers",
-      tagline: "Circular Black Pigment & UV Stabilisation",
-      desc: "Used in the plastics industry as a sustainable, cost-effective filler and pigment. Our rCB gives deep black colour, UV stabilisation, and antistatic and conductive properties to plastic products such as containers, films and pipes.",
+      label: "Plastics",
+      tagline: "Black Colour, UV Resistance and Opacity",
+      desc: "Our rCB gives black colour, UV resistance and opacity to plastic products. It is a black solid pigment with consistent quality, reliable UV resistance and thermal stability.",
       items: [
-        { name: "Black Masterbatch", detail: "Deep black pigmentation with consistent quality." },
-        { name: "PVC Pipes", detail: "UV protection that extends product lifespan." },
-        { name: "PVC Compounds", detail: "Black colourant with antistatic and conductive properties." },
-        { name: "Reprocess Granules", detail: "Supports circular economy initiatives." }
-      ],
-      note: "Complete or partial replacement of standard utility pigment blacks in masterbatch recipes."
+        { name: "Black Masterbatch" },
+        { name: "PVC Pipes" },
+        { name: "PVC Compounds" },
+        { name: "Reprocess Granules" }
+      ]
     },
     {
       label: "Paints & Coatings",
-      tagline: "Industrial Primers, Sealants & Protective Mastics",
-      desc: "Carbon black is a key pigment and performance additive in protective, decorative and functional finishes. Finster Black's rCB is a high-quality black pigment and functional additive for paints, inks and coatings, giving intense colour, UV resistance and improved durability.",
-      items: [
-        { name: "Paints", detail: "Deep, rich black colour and superior UV absorption." },
-        { name: "Inks", detail: "Good dispersion properties in various binders." },
-        { name: "Coatings", detail: "Enhanced scratch resistance; cost-effective, environmentally friendly pigment source." }
-      ],
-      note: "Direct inclusion for pigmentary tinting and rheological reinforcement."
+      tagline: "A Black Pigment for Surface Finishes",
+      desc: "Our rCB is a black pigment for protective, decorative and functional finishes, giving colour, UV resistance and improved durability.",
+      items: [{ name: "Paints" }, { name: "Coatings" }]
     }
-  ];
-
-  const techSpecs = [
-    { parameter: "Product Name", value: "Recovered Carbon Black (rCB)", testMethod: "Finster Grade Identifier", category: "General" },
-    { parameter: "Physical Appearance", value: "Black Uniform Pelletised Granules or Milled Powder", testMethod: "Visual Inspection", category: "Physical" },
-    { parameter: "Carbon Content (Fixed Carbon)", value: "> 80.0 – 85.0 %", testMethod: "ASTM D3172 Modified", category: "Composition" },
-    { parameter: "Ash Content", value: "12.0 – 15.0 %", testMethod: "ASTM D1506", category: "Composition" },
-    { parameter: "Total Moisture / Volatiles", value: "< 1.5 % (At Packaging)", testMethod: "ASTM D1509", category: "Physical" },
-    { parameter: "Nitrogen Surface Area (NSA / BET)", value: "50 – 75 m²/g", testMethod: "ASTM D6556", category: "Surface" },
-    { parameter: "Statistical Thickness Surface Area (STSA)", value: "48 – 70 m²/g", testMethod: "ASTM D6556", category: "Surface" },
-    { parameter: "Oil Absorption Number (OAN)", value: "60 – 85 cm³/100g", testMethod: "ASTM D2414", category: "Structure" },
-    { parameter: "Compressed Oil Absorption (COAN)", value: "55 – 70 cm³/100g", testMethod: "ASTM D3493", category: "Structure" },
-    { parameter: "Sieve Residue (325 Mesh / 45 µm)", value: "< 0.05 % (500 ppm max)", testMethod: "ASTM D1514", category: "Purity" },
-    { parameter: "Pour Density (Pelletised)", value: "360 – 440 kg/m³", testMethod: "ASTM D1513", category: "Bulk" },
-    { parameter: "Heavy Metals / Leachate", value: "RoHS / REACH Compliant Screened", testMethod: "ICP-OES / EPA 3052", category: "Compliance" }
   ];
 
   const faqs = [
     {
       q: "What is Recovered Carbon Black (rCB)?",
-      a: "Recovered Carbon Black (rCB) is an engineered secondary carbon material recovered through the continuous thermal pyrolysis of end-of-life tyres in an oxygen-depleted reactor. The process vaporises the volatile oils and syngas, leaving behind a high-purity carbonaceous char that is subsequently de-ashed, jet-milled, and pelletised into industrial-grade rCB."
+      a: "Recovered Carbon Black (rCB) is an engineered secondary carbon material recovered through the continuous thermal pyrolysis of end-of-life tyres in an oxygen-depleted reactor. The process vaporises the volatile oils and syngas, leaving behind a high-purity carbonaceous char that is then milled and pelletised into industrial-grade rCB."
     },
     {
       q: "How is rCB different from virgin carbon black?",
-      a: "Virgin carbon black is manufactured via the partial combustion of virgin petroleum or coal tar feedstocks, generating up to 2.5–3.0 kg of direct CO2 emissions per kilogram produced. In contrast, Finster rCB is recovered from existing end-of-life rubber materials without burning virgin oil, reducing CO2 emissions by 85% compared with virgin carbon black production, while offering comparable reinforcing properties in selected rubber and plastic formulations."
+      a: "Virgin carbon black is manufactured via the partial combustion of virgin petroleum or coal tar feedstocks, generating up to 2.5–3.0 kg of direct CO2 emissions per kilogram produced. In contrast, Finster rCB is recovered from existing end-of-life rubber materials without burning virgin oil, with more than 85% GHG savings compared with virgin carbon black production, while offering comparable reinforcing properties in selected rubber and plastic formulations."
     },
     {
       q: "Which industries use recovered carbon black?",
@@ -164,19 +97,19 @@ export function RcbProductPage() {
     },
     {
       q: "Can rCB replace virgin carbon black completely?",
-      a: "Depending on the application, rCB can replace between 15% and 100% of conventional virgin furnace blacks such as ASTM N660, N774, N550, or N330. For semi-reinforcing mechanical rubber goods, 50% to 100% substitution is frequently achieved. For high-stress dynamic applications, partial hybrid blending (20%–40% rCB) ensures equal tensile strength while meeting strict corporate circularity targets."
+      a: "Depending on the application, rCB can replace between 15% and 100% of conventional virgin furnace blacks such as N660, N774, N550, or N330. For semi-reinforcing mechanical rubber goods, 50% to 100% substitution is frequently achieved. For high-stress dynamic applications, partial hybrid blending (20%–40% rCB) ensures equal tensile strength while meeting strict corporate circularity targets."
     },
     {
       q: "What technical specifications and grades are available?",
-      a: "Finster Carbon produces both pelletised (low-dust) and milled powder rCB grades with BET surface areas ranging from 50 to 75 m²/g and oil absorption (OAN) between 60 and 85 cm³/100g. Detailed grade-specific Technical Data Sheets (TDS) and Certificates of Analysis (CoA) are provided with every batch."
+      a: "Finster Carbon produces both pelletised (low-dust) and milled powder rCB. Contact us with your application and our team will share the technical data sheet for the right grade."
     },
     {
       q: "Is recovered carbon black a truly sustainable material?",
-      a: "Yes. By transforming discarded tyres—an urgent global waste hazard—into secondary carbon, rCB diverts valuable elastomers from landfills and scrap piles, prevents spontaneous landfill fires, and enables closed-loop circular manufacturing with 85% lower CO2 emissions compared to virgin carbon black production."
+      a: "Yes. By transforming end-of-life tyres into secondary carbon, rCB diverts valuable elastomers from landfills and enables closed-loop circular manufacturing with more than 85% GHG savings compared to virgin carbon black production."
     },
     {
       q: "How can I request a sample lot or formal quotation?",
-      a: "You can request a technical trial sample (1 kg, 5 kg, or 25 kg pilot bags) or a commercial volume quotation directly through the product enquiry form below or by emailing technical@finstercarbon.com. Our materials engineering team will review your compounding requirements and supply the optimal grade."
+      a: "You can request a sample batch or a commercial quotation through the enquiry form below, or by emailing bp@finstercarbon.com. Our team will review your enquiry and get back to you shortly."
     }
   ];
 
@@ -189,12 +122,11 @@ export function RcbProductPage() {
         {/* Authentic Macro Texture Background */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/images/products/carbon-black.jpg"
-            alt="Recovered Carbon Black Macro Texture"
-            className="w-full h-full object-cover object-center opacity-30 scale-105 filter grayscale contrast-125"
+            src="/images/products/rcb-granules.webp"
+            alt=""
+            className="w-full h-full object-cover object-center brightness-[2.2]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#120224] via-[#120224]/90 to-[#120224]/70" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-transparent to-[#120224]/80" />
+          <HeroOverlay />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
@@ -264,12 +196,12 @@ export function RcbProductPage() {
           <Reveal delay={0.24}>
             <div className="mt-16 sm:mt-24 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
               <div>
-                <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">85%</span>
-                <span className="text-xs text-purple-200/60 uppercase tracking-wider font-mono">CO2e Footprint Reduction</span>
+                <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">&gt; 85%</span>
+                <span className="text-xs text-purple-200/60 uppercase tracking-wider font-mono">GHG Savings</span>
               </div>
               <div>
-                <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">ASTM</span>
-                <span className="text-xs text-purple-200/60 uppercase tracking-wider font-mono">D1765 / D6556 Testing</span>
+                <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">Tested</span>
+                <span className="text-xs text-purple-200/60 uppercase tracking-wider font-mono">Every Batch</span>
               </div>
               <div>
                 <span className="block text-2xl sm:text-3xl font-extrabold font-mono text-white">Pelletised</span>
@@ -351,14 +283,11 @@ export function RcbProductPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#120224]/90 via-transparent to-transparent" />
                     <div className="absolute bottom-6 left-6 right-6 text-white">
-                      <span className="text-[11px] font-mono uppercase tracking-widest text-purple-300">
-                        SURFACE SPECIFICATION
-                      </span>
-                      <h4 className="text-xl font-bold mt-1">
-                        ASTM D6556 Surface Controlled
+                      <h4 className="text-xl font-bold">
+                        Pelletized recovered carbon black
                       </h4>
                       <p className="text-xs text-purple-200/80 mt-1 leading-relaxed">
-                        Granulated jet-black pellets engineered for rapid, dust-free dispersion in industrial mixing Banburys.
+                        Black pellets engineered for rapid, dust-free dispersion in industrial mixers.
                       </p>
                     </div>
                   </div>
@@ -464,7 +393,7 @@ export function RcbProductPage() {
                   </div>
 
                   <p className="mt-6 text-sm sm:text-base text-purple-100/90 leading-relaxed font-light">
-                    Recovered from end-of-life tyre materials through continuous controlled pyrolysis, followed by proprietary de-ashing, jet milling, and pelletising.
+                    Recovered from end-of-life tyre materials through continuous controlled pyrolysis, followed by milling and pelletising.
                   </p>
 
                   <ul className="mt-6 space-y-3.5 text-sm text-purple-100">
@@ -474,7 +403,7 @@ export function RcbProductPage() {
                     </li>
                     <li className="flex items-center gap-3">
                       <CheckCircle2 className="w-4 h-4 text-purple-300 flex-shrink-0" />
-                      <span>85% reduction in CO2 emissions vs virgin carbon black</span>
+                      <span>Reduction in CO₂ emissions versus virgin carbon black</span>
                     </li>
                     <li className="flex items-center gap-3">
                       <CheckCircle2 className="w-4 h-4 text-purple-300 flex-shrink-0" />
@@ -489,25 +418,13 @@ export function RcbProductPage() {
 
                 <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs font-mono text-purple-300">
                   <span>SOURCE: End-of-Life Tyres</span>
-                  <span>FOOTPRINT: 85% Lower CO2</span>
+                  <span>FOOTPRINT: 85% Lower CO₂</span>
                 </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
-
-      {/* ============================================================== */}
-      {/* 04. THE RECOVERY PROCESS (Signature Experience: Waste to Carbon)*/}
-      {/* ============================================================== */}
-      <ScrollProcess
-        label="FROM WASTE TO MATERIAL"
-        heading="Every Particle"
-        accent="Has a Journey."
-        text="Discover the precision engineering that transforms discarded rubber into ASTM-grade secondary carbon. Scroll to follow each stage."
-        steps={processSteps}
-        note="* Matched to Finster Carbon continuous plant operational standards."
-      />
 
       {/* ============================================================== */}
       {/* 05. KEY FEATURES & BENEFITS (Warm White Two-Column Editorial)  */}
@@ -543,7 +460,7 @@ export function RcbProductPage() {
                 num: "02",
                 title: "Material Versatility",
                 subtitle: "Multi-Polymer Compatibility",
-                desc: "Suitable for selected industrial rubber compounds, technical plastics, and surface coatings, functioning effectively as both a semi-reinforcing matrix filler and deep black pigment."
+                desc: "Suitable for selected industrial rubber compounds, technical plastics, and surface coatings, functioning effectively as both a semi-reinforcing matrix filler and black pigment."
               },
               {
                 num: "03",
@@ -555,7 +472,7 @@ export function RcbProductPage() {
                 num: "04",
                 title: "Material Consistency",
                 subtitle: "Controlled Particle Distribution",
-                desc: "Continuous automated de-ashing, fine jet-milling, and moisture-controlled pelletisation ensure repeatable dispersion behavior across industrial compounding Banburys."
+                desc: "Continuous milling and moisture-controlled pelletization ensure repeatable dispersion across compounding mixers."
               },
               {
                 num: "05",
@@ -604,92 +521,6 @@ export function RcbProductPage() {
       />
 
       {/* ============================================================== */}
-      {/* 07. TECHNICAL SPECIFICATIONS (Warm White B2B Data Table)       */}
-      {/* ============================================================== */}
-      <section id="specs" className="relative py-24 sm:py-32 bg-white text-[#240643] border-b border-[#240643]/10">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12">
-          {/* Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-[#240643]/10">
-            <div>
-              <Reveal>
-                <SectionLabel tone="dark">TECHNICAL INFORMATION</SectionLabel>
-              </Reveal>
-
-              <Reveal delay={0.06}>
-                <h2 className="mt-4 text-[clamp(2.3rem,4.5vw,3.75rem)] font-extrabold tracking-tight text-[#240643] leading-[1.1]">
-                  Every Detail <br />
-                  <span className="text-[#7c3aed]">
-                    Matters.
-                  </span>
-                </h2>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.12}>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <p className="text-sm text-[#4b3e5e] max-w-sm font-normal">
-                  Grade-specific technical properties tested in compliance with internationally recognised ASTM and ISO testing standards.
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => setShowTdsModal(true)}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#7c3aed] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#6d28d9] transition-all flex-shrink-0"
-                >
-                  <FileText className="w-4 h-4" />
-                  Request Full TDS
-                </button>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Structured Technical Specifications Table */}
-          <div className="mt-12 rounded-3xl bg-[#faf9fc] border border-[#240643]/15 overflow-hidden shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[700px]">
-                <thead>
-                  <tr className="border-b border-[#240643]/10 bg-white text-xs font-mono tracking-wider text-[#7c3aed] uppercase">
-                    <th className="py-4 px-6 sm:px-8">Parameter</th>
-                    <th className="py-4 px-6 sm:px-8">Specification / Typical Range</th>
-                    <th className="py-4 px-6 sm:px-8">Applicable Test Method</th>
-                    <th className="py-4 px-6 sm:px-8">Category</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#240643]/10 text-sm sm:text-base">
-                  {techSpecs.map((spec, idx) => (
-                    <tr
-                      key={idx}
-                      className="hover:bg-white transition-colors"
-                    >
-                      <td className="py-4 px-6 sm:px-8 font-semibold text-[#240643]">
-                        {spec.parameter}
-                      </td>
-                      <td className="py-4 px-6 sm:px-8 font-mono text-[#240643] font-bold">
-                        {spec.value}
-                      </td>
-                      <td className="py-4 px-6 sm:px-8 text-xs font-mono text-[#4b3e5e]">
-                        {spec.testMethod}
-                      </td>
-                      <td className="py-4 px-6 sm:px-8 text-xs font-mono">
-                        <span className="px-2.5 py-1 rounded-full bg-purple-50 text-[#7c3aed] border border-purple-200">
-                          {spec.category}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="p-6 bg-white border-t border-[#240643]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-[#4b3e5e]">
-              <span>* Values represent typical commercial production lot ranges. Batch-specific CoA provided with dispatch.</span>
-              <span className="text-[#7c3aed] font-bold">FINSTER CARBON LABORATORY SPECIFICATION</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================== */}
       {/* 08. QUALITY ASSURANCE & CERTIFICATIONS (Dark Carbon Laboratory) */}
       {/* ============================================================== */}
       <section className="relative py-24 sm:py-32 bg-[#120224] text-white border-b border-white/10">
@@ -725,11 +556,11 @@ export function RcbProductPage() {
                   },
                   {
                     title: "Automated Particle-Size & Dispersion Analysis",
-                    desc: "Continuous laser diffraction sizing and sieve verification to prevent oversize grits."
+                    desc: "Precision sieve verification ensuring grit-free material and smooth compound processing."
                   },
                   {
                     title: "Physical & Chemical Property Testing",
-                    desc: "In-house ASTM laboratory measuring nitrogen surface area (BET), ash percentage, and OAN structure."
+                    desc: "Testing for toluene transmittance and other key properties before release."
                   },
                   {
                     title: "Continuous Real-Time Process Control",
@@ -786,7 +617,7 @@ export function RcbProductPage() {
                     </div>
                     <div className="flex justify-between">
                       <span>APPLICABLE SCOPE:</span>
-                      <span className="text-white">Tyre Recovery & rCB Refining</span>
+                      <span className="text-white">Tyre Recovery & rCB Production</span>
                     </div>
                     <div className="flex justify-between">
                       <span>TRACEABILITY:</span>
@@ -822,7 +653,7 @@ export function RcbProductPage() {
 
             <Reveal delay={0.12}>
               <p className="mt-4 text-base sm:text-lg text-[#4b3e5e] leading-relaxed font-normal">
-                Finster Carbon offers flexible, moisture-sealed packaging and containerised logistics tailored to seamless integration into compounder bulk handling or bag discharge stations.
+                Finster Carbon offers flexible, moisture-sealed packaging and containerised logistics tailored to seamless integration into compounder material handling or bag discharge stations.
               </p>
             </Reveal>
           </div>
@@ -835,9 +666,9 @@ export function RcbProductPage() {
                   <div className="w-12 h-12 rounded-2xl bg-purple-50 text-[#7c3aed] flex items-center justify-center mb-6">
                     <Package className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#240643]">Standard Multi-Wall Bags</h3>
+                  <h3 className="text-xl font-bold text-[#240643]">Multi-Layered Bags</h3>
                   <p className="text-sm text-[#4b3e5e] mt-2 leading-relaxed">
-                    20 kg or 25 kg multi-wall craft paper valve bags with internal polyethylene moisture liners. Easy manual handling for batch Banbury loading.
+                    20 or 25 kg multi-layered bags with internal HM liners. Easy manual handling for batch loading.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-[#240643]/10 text-xs font-mono text-[#7c3aed] font-bold">
@@ -852,9 +683,9 @@ export function RcbProductPage() {
                   <div className="w-12 h-12 rounded-2xl bg-purple-50 text-[#7c3aed] flex items-center justify-center mb-6">
                     <Layers className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#240643]">FIBC Jumbo Bulk Bags</h3>
+                  <h3 className="text-xl font-bold text-[#240643]">FIBC Jumbo Bags</h3>
                   <p className="text-sm text-[#4b3e5e] mt-2 leading-relaxed">
-                    500 kg or 1,000 kg woven polypropylene bulk big bags fitted with bottom discharge spouts and protective PE liners for automated dispensing systems.
+                    500 kg or 1,000 kg bags fitted with bottom discharge spouts and protective liners for automated dispensing systems.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-[#240643]/10 text-xs font-mono text-[#7c3aed] font-bold">
@@ -871,7 +702,7 @@ export function RcbProductPage() {
                   </div>
                   <h3 className="text-xl font-bold text-[#240643]">Palletisation & Container Delivery</h3>
                   <p className="text-sm text-[#4b3e5e] mt-2 leading-relaxed">
-                    Shrink-wrapped, moisture-hooded wooden or plastic pallets optimised for standard 20 ft and 40 ft shipping containers and road freight.
+                    Shrink-wrapped, moisture-proofed wooden or plastic pallets optimised for standard 20 ft and 40 ft shipping containers and road freight.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-[#240643]/10 text-xs font-mono text-[#7c3aed] font-bold">
@@ -924,25 +755,10 @@ export function RcbProductPage() {
             </p>
           </Reveal>
 
-          {/* Environmental Metrics Callouts */}
           <Reveal delay={0.18}>
-            <div className="mt-12 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
-              <div className="p-6 rounded-2xl bg-white/5 border border-emerald-500/20 backdrop-blur-sm">
-                <Leaf className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
-                <span className="block text-3xl font-extrabold text-white font-mono">85%</span>
-                <span className="text-xs text-emerald-200/70 font-mono uppercase mt-1 block">CO2e Emissions Cut</span>
-              </div>
-              <div className="p-6 rounded-2xl bg-white/5 border border-emerald-500/20 backdrop-blur-sm">
-                <Flame className="w-6 h-6 text-emerald-300 mx-auto mb-2" />
-                <span className="block text-3xl font-extrabold text-white font-mono">Zero</span>
-                <span className="text-xs text-emerald-200/70 font-mono uppercase mt-1 block">Direct Flaring Waste</span>
-              </div>
-              <div className="p-6 rounded-2xl bg-white/5 border border-emerald-500/20 backdrop-blur-sm">
-                <Layers className="w-6 h-6 text-emerald-300 mx-auto mb-2" />
-                <span className="block text-3xl font-extrabold text-white font-mono">100%</span>
-                <span className="text-xs text-emerald-200/70 font-mono uppercase mt-1 block">Tyre Resource Reclaimed</span>
-              </div>
-            </div>
+            <p className="mt-6 text-base sm:text-lg font-semibold text-white">
+              More than 85% GHG savings. Zero landfill. 100% tyre resource recovery.
+            </p>
           </Reveal>
 
           <Reveal delay={0.24}>
@@ -1034,14 +850,14 @@ export function RcbProductPage() {
 
               <Reveal delay={0.12}>
                 <p className="mt-6 text-base sm:text-lg text-purple-100 leading-relaxed font-light">
-                  Tell us about your application, technical requirements and supply needs. Let's explore the right recovered carbon black solution for your business.
+                  Share your requirements. Our team will review your enquiry and get back to you shortly.
                 </p>
               </Reveal>
 
               <div className="mt-8 space-y-4 text-xs font-mono text-purple-100">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="w-4 h-4 text-white" />
-                  <span>Technical samples available in 1 kg, 5 kg, and 25 kg bags</span>
+                  <span>Sample batches available upon formal request</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="w-4 h-4 text-white" />
@@ -1052,6 +868,7 @@ export function RcbProductPage() {
                   <span>Global pallet and container shipping capabilities</span>
                 </div>
               </div>
+              <ProductEmails emails={["bp@finstercarbon.com", "marketing1@finstercarbon.com"]} />
             </div>
 
             {/* Right Form */}
@@ -1064,7 +881,7 @@ export function RcbProductPage() {
                     </div>
                     <h3 className="text-2xl font-bold text-white">Enquiry Received</h3>
                     <p className="text-sm text-purple-200/80 max-w-md mx-auto leading-relaxed">
-                      Thank you for contacting Finster Carbon. Our materials engineering team will review your application requirements and respond within 24 hours.
+                      Thank you for contacting Finster Carbon. Our team will review your enquiry and get back to you shortly.
                     </p>
                     <button
                       type="button"
@@ -1166,10 +983,10 @@ export function RcbProductPage() {
                           onChange={e => setFormData({ ...formData, gradePreference: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl bg-[#120224] border border-white/15 text-white text-sm focus:outline-none focus:border-purple-400"
                         >
-                          <option value="ASTM Semi-Reinforcing Grade">Pelletised ASTM Semi-Reinforcing</option>
-                          <option value="Milled Fine Powder Grade">Jet-Milled Fine Powder Grade</option>
+                          <option value="Pelletised Semi-Reinforcing Grade">Pelletised Semi-Reinforcing</option>
+                          <option value="Milled Fine Powder Grade">Milled Fine Powder Grade</option>
                           <option value="Masterbatch Pigment Grade">Plastics Pigment Grade</option>
-                          <option value="Sample Trial Lot">1 kg / 5 kg Trial Sample Kit</option>
+                          <option value="Sample Trial Lot">Trial Sample</option>
                         </select>
                       </div>
 
@@ -1182,7 +999,7 @@ export function RcbProductPage() {
                           onChange={e => setFormData({ ...formData, estimatedVolume: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl bg-[#120224] border border-white/15 text-white text-sm focus:outline-none focus:border-purple-400"
                         >
-                          <option value="Trial Sample (< 100 kg)">Trial Sample Kit (&lt; 100 kg)</option>
+                          <option value="Trial Sample (< 100 kg)">Trial Sample (&lt; 100 kg)</option>
                           <option value="1 - 10 Metric Tons">1 – 10 Metric Tons / Month</option>
                           <option value="10 - 50 Metric Tons">10 – 50 Metric Tons / Month</option>
                           <option value="50+ Metric Tons">50+ Metric Tons / Month (Full Container)</option>

@@ -12,9 +12,9 @@ const feedstock = [
 const outputs = [
   { name: "Crumb Rubber", image: "/images/products/crumb-rubber.jpg" },
   { name: "Steel Shots", image: "/images/products/steel-shots.webp" },
-  { name: "Carbon Black", image: "/images/products/carbon-black.jpg", position: "28% 50%" },
+  { name: "Carbon Black", image: "/images/products/rcb-beads.webp" },
   { name: "Retort Carbon", image: "/images/products/retort-carbon.png" },
-  { name: "Steel Scrap", image: "/images/products/tyre-steel-wire.webp" },
+  { name: "Pyrolysis Steel Wire", image: "/images/products/pyrolysis-steel-wire.webp" },
   { name: "Black Masterbatch", image: "/images/products/black-masterbatch.jpg" },
   { name: "Pyrolysis Oil", image: "/images/products/tpo-sample.webp" },
 ];
@@ -142,7 +142,6 @@ export function ValueChain() {
                       alt=""
                       loading="lazy"
                       className="h-14 w-14 rounded-full border border-[#240643]/10 bg-white object-cover"
-                      style={{ objectPosition: item.position }}
                     />
                     <span className="mt-1.5 text-[13px] font-semibold leading-tight">{item.name}</span>
                   </li>

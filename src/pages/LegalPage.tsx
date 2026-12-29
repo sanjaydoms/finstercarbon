@@ -62,7 +62,7 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
             ))}
 
             <address className="mt-6 rounded-3xl bg-[#f4f0fa] p-6 sm:p-8 text-[17px] leading-relaxed not-italic text-[#3a2a50]">
-              {contactDetails.addressLines.map((line) => (
+              {contactDetails.addresses[1].lines.map((line) => (
                 <span key={line} className="block">{line}</span>
               ))}
               <a href={`mailto:${contactDetails.email}`} className={`mt-4 block w-fit ${linkClass}`}>{contactDetails.email}</a>

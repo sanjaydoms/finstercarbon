@@ -33,7 +33,7 @@ export function HomePage() {
       {/* 9. Contact (Final CTA) */}
       <FinalCta
         heading="Let's Shape What's Next."
-        text="The future of industry depends on how we approach the resources, processes, and possibilities in front of us. Start a conversation with Finster Carbon to explore how we can move forward together."
+        text="Share your requirements. Our team will review your enquiry and get back to you shortly."
         href="#/contact"
         label="Contact Our Team"
       />

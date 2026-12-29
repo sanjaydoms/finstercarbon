@@ -1,6 +1,7 @@
 import { Calendar, Check, MapPin } from "lucide-react";
 import { FinalCta } from "../components/FinalCta";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
+import { HeroOverlay } from "../components/HeroOverlay";
 import { SectionLabel } from "../components/SectionLabel";
 import { csrActivities, csrPress, type CsrActivity } from "../data/csr";
 
@@ -17,8 +18,8 @@ export function CsrPage() {
   return (
     <div className="w-full bg-[#120224] text-white">
       <section className="relative flex min-h-[75vh] items-center overflow-hidden pt-32 pb-20 lg:min-h-[85vh]">
-        <img src="/images/csr/vashivali-school-group.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_75%] opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/75 to-[#120224]/55" />
+        <img src="/images/csr/vashivali-school-group.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_75%]" />
+        <HeroOverlay />
         <div className={`relative z-10 w-full ${WRAP}`}>
           <Reveal>
             <SectionLabel tone="light">CORPORATE SOCIAL RESPONSIBILITY</SectionLabel>

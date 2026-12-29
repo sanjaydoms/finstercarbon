@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, Phone, MapPin, CheckCircle2, Send, Building } from 
 import { Reveal, SectionRise } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
+import { HeroOverlay } from "../components/HeroOverlay";
 import { images } from "../data/siteContent";
 import { useLeadForm } from "../lib/leads";
 import { LeadFormExtras } from "../components/LeadFormExtras";
@@ -40,9 +41,9 @@ export function ContactPage() {
         <img
           src={images.cta}
           alt="Finster Carbon Contact"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-[#120224]/85 to-[#120224]/50" />
+        <HeroOverlay />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
           <div className="max-w-3xl">
@@ -61,7 +62,7 @@ export function ContactPage() {
 
             <Reveal delay={0.12}>
               <p className="mt-6 text-lg sm:text-xl leading-relaxed text-purple-200/80 max-w-2xl font-light">
-                Looking for recovered carbon black, tyre pyrolysis oil or sustainable material solutions? Our technical engineering team is ready to review your requirements.
+                Looking for recovered carbon black, tyre pyrolysis oil or sustainable material solutions? Share your requirements. Our team will review your enquiry and get back to you shortly.
               </p>
             </Reveal>
 
@@ -109,11 +110,11 @@ export function ContactPage() {
                     </div>
                     <div>
                       <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Business Enquiries</span>
-                      <a href="mailto:bp@finstercarbon.com" className="block text-base font-bold text-[#240643] hover:text-[#7c3aed] transition-colors mt-0.5">
-                        bp@finstercarbon.com
+                      <a href="mailto:sales@finstercarbon.com" className="block text-base font-bold text-[#240643] hover:text-[#7c3aed] transition-colors mt-0.5">
+                        sales@finstercarbon.com
                       </a>
-                      <a href="mailto:info@finstercarbon.com" className="block text-sm text-[#4b3e5e] hover:text-[#7c3aed] transition-colors">
-                        info@finstercarbon.com
+                      <a href="mailto:bp@finstercarbon.com" className="block text-base font-bold text-[#240643] hover:text-[#7c3aed] transition-colors mt-1">
+                        bp@finstercarbon.com
                       </a>
                     </div>
                   </div>
@@ -138,9 +139,9 @@ export function ContactPage() {
                       <Building className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Registered Office</span>
+                      <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Corporate Office</span>
                       <p className="text-sm font-semibold text-[#240643] mt-0.5">Finster Black Private Limited</p>
-                      <p className="text-xs text-[#4b3e5e]">Mumbai, Maharashtra, India</p>
+                      <p className="text-xs text-[#4b3e5e]">New Era Mills Compound, Mogul Lane, Matunga (W), Mumbai 400016, Maharashtra, India</p>
                     </div>
                   </div>
 
@@ -152,16 +153,17 @@ export function ContactPage() {
                     <div>
                       <span className="text-xs font-mono uppercase text-[#7c3aed] font-semibold">Manufacturing Complex</span>
                       <p className="text-sm font-semibold text-[#240643] mt-0.5">M/s. Finster Black Pvt. Ltd.</p>
-                      <p className="text-xs text-[#4b3e5e]">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad</p>
+                      <p className="text-xs text-[#4b3e5e]">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad, Maharashtra, India</p>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div className="mt-12 p-6 rounded-2xl bg-[#faf9fc] border border-[#240643]/8">
-                <span className="text-xs font-mono uppercase font-bold text-[#7c3aed]">Laboratory Testing Samples</span>
-                <p className="mt-1.5 text-xs text-[#4b3e5e] leading-relaxed">
-                  We supply 5kg to 25kg certified laboratory trial batches of rCB and TPO upon formal commercial evaluation request.
+                <span className="text-xs font-mono uppercase font-bold text-[#7c3aed]">Laboratory Testing Sample Request</span>
+                <p className="mt-2 text-lg font-bold text-[#240643]">Verify our quality before you scale.</p>
+                <p className="mt-1.5 text-sm text-[#4b3e5e] leading-relaxed">
+                  We supply sample batches of all products upon formal request.
                 </p>
               </div>
             </div>
@@ -176,7 +178,7 @@ export function ContactPage() {
                   Tell Us What You Need.
                 </h3>
                 <p className="mt-2 text-sm text-[#4b3e5e]">
-                  Share your manufacturing requirements and our chemical engineers will review your specs.
+                  Share your requirements. Our team will review your enquiry and get back to you shortly.
                 </p>
 
                 {submitted ? (
@@ -184,7 +186,7 @@ export function ContactPage() {
                     <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                     <h4 className="mt-4 text-xl font-bold text-emerald-900">Enquiry Received Successfully</h4>
                     <p className="mt-2 text-sm text-emerald-800">
-                      Thank you for contacting Finster Carbon. A technical representative will review your request and get in touch within 24 business hours.
+                      Thank you for contacting Finster Carbon. Our team will review your enquiry and get back to you shortly.
                     </p>
                     <button
                       type="button"
@@ -255,8 +257,8 @@ export function ContactPage() {
                           <option>Tyre Pyrolysis Oil (TPO)</option>
                           <option>Crumb Rubber</option>
                           <option>Black Masterbatch</option>
+                          <option>Recycled Pyrolysis Steel Wire</option>
                           <option>Steel Shots</option>
-                          <option>Tyre Pyrolysis Steel</option>
                           <option>Multiple / Other Secondary Feeds</option>
                         </select>
                       </div>
@@ -345,7 +347,7 @@ export function ContactPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#c084fc]" />
-                  <span>Dedicated industrial power, weighbridges, and bulk liquid handling berths</span>
+                  <span>Dedicated industrial power, weighbridges, and liquid handling berths</span>
                 </div>
               </div>
             </div>
@@ -359,7 +361,7 @@ export function ContactPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent sm:via-black/30 flex flex-col justify-end p-6">
                   <span className="text-xs font-mono text-purple-100 font-bold">KHALAPUR PLANT</span>
-                  <p className="text-sm text-white font-semibold mt-1">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad</p>
+                  <p className="text-sm text-white font-semibold mt-1">New Era Warehousing and Industrial Complex, Village Vanivali/Lohop, Tal-Khalapur, Dist-Raigad, Maharashtra, India</p>
                 </div>
               </div>
             </div>
@@ -372,9 +374,9 @@ export function ContactPage() {
       {/* ============================================================== */}
       <FinalCta
         heading="Every Great Material Partnership Starts With a Conversation."
-        text="Talk to Finster Carbon today to accelerate your circular transition."
-        href="mailto:bp@finstercarbon.com"
-        label="Email Technical Team Directly"
+        text="Share your requirements. Our team will review your enquiry and get back to you shortly."
+        href="mailto:sales@finstercarbon.com,bp@finstercarbon.com"
+        label="Email Our Team"
       />
     </div>
   );

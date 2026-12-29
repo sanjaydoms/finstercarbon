@@ -27,7 +27,7 @@ const STAGES: Stage[] = [
     tag: "Sorting & Processing",
     headline: "Preparing waste for a new purpose.",
     narrative:
-      "Inside our facility, each tyre is inspected, debeaded, and guided through precision mechanical shredding. Bulky scrap becomes clean, uniform rubber chips while embedded steel wire and textile fibers are separated early in the line.",
+      "Inside our facility, each tyre is inspected, debeaded, and guided through precision mechanical shredding. Bulky scrap becomes uniform rubber chips while embedded steel wire and textile fibers are separated early in the line.",
     outcome: "Uniform shredded chip feedstock",
     image: "/images/process/shredder.webp",
   },
@@ -35,25 +35,25 @@ const STAGES: Stage[] = [
     tag: "Pyrolysis",
     headline: "Where waste becomes valuable resources.",
     narrative:
-      "Inside continuous, oxygen-free reactors, shredded rubber undergoes controlled thermal depolymerization without combustion. Intense heat gently breaks long polymer chains into hydrocarbon vapour, non-condensable syngas, and solid carbon char.",
+      "Inside continuous oxygen-free reactors, shredded rubber undergoes controlled thermal depolymerization without combustion. Intense heat gently breaks long polymer chains into hydrocarbon vapour, non-condensable gas, and solid carbon char.",
     outcome: "Zero-combustion closed reactor",
-    image: "/images/process/reactor.webp",
+    image: "/images/process/reactor-oil.webp",
   },
   {
     tag: "Oil & Steel",
     headline: "Recovering value from every component.",
     narrative:
-      "Hydrocarbon vapours condense into refined Tyre Pyrolysis Oil (TPO) for industrial thermal systems, self-generated syngas loops back to heat the plant, and high-tensile bead and belt steel is recovered clean for secondary steelmaking.",
-    outcome: "Refined TPO & high-tensile steel",
-    image: "/images/process/oil.webp",
+      "Hydrocarbon vapours condense into Tyre Pyrolysis Oil (TPO), self-generated gas loops back to heat the reactors, and the steel wire is recovered for use in concrete and building materials.",
+    outcome: "Tyre pyrolysis oil & pyrolysis steel",
+    image: "/images/process/oil-steel.webp",
   },
   {
     tag: "Product Re-entry",
     headline: "Nothing goes to waste. The cycle continues.",
     narrative:
-      "The remaining carbon char is milled, purified, and pelletized into ASTM-grade Recovered Carbon Black (rCB)—re-entering tyres, technical rubber, polymers, and coatings to displace virgin fossil carbon and close the industrial loop.",
-    outcome: "ASTM-grade circular carbon black",
-    image: "/images/process/pellets.webp",
+      "The remaining carbon char is milled and pelletized into Recovered Carbon Black (rCB)—re-entering tyres, technical rubber, plastics, and coatings to displace virgin fossil carbon and close the industrial loop.",
+    outcome: "Circular carbon black granules",
+    image: "/images/process/carbon-granules.webp",
   },
 ];
 
@@ -250,7 +250,7 @@ export function CircularProcess() {
               From Waste to <span className="text-[#7c3aed]">Circular Resource.</span>
             </h2>
             <p className="text-sm sm:text-base text-[#4b3e5e] max-w-md leading-relaxed">
-              How an end-of-life tyre is reborn into circular carbon, distilled oil, and recovered steel.
+              How an end-of-life tyre is reborn into circular carbon, tyre pyrolysis oil, pyrolysis steel, and crumb rubber.
             </p>
           </div>
 

@@ -94,16 +94,19 @@ export function Footer({ green = false }: { green?: boolean }) {
                 <Phone className={icon} aria-hidden="true" />
                 {contactDetails.phone}
               </a>
-              <div className="flex gap-3 leading-relaxed text-white/75">
-                <MapPin className={icon} aria-hidden="true" />
-                <p>
-                  {contactDetails.addressLines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </p>
-              </div>
+              {contactDetails.addresses.map((address) => (
+                <div key={address.title} className="flex gap-3 leading-relaxed text-white/75">
+                  <MapPin className={icon} aria-hidden="true" />
+                  <p>
+                    <span className="block font-semibold text-white">{address.title}</span>
+                    {address.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ))}
             </address>
           </Column>
         </div>

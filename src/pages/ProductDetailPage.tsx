@@ -2,9 +2,10 @@ import { useState } from "react";
 import { ArrowRight, Award, Check, CheckCircle2, ChevronDown, Leaf, Package, Send, ShieldCheck } from "lucide-react";
 import { LeadFormExtras } from "../components/LeadFormExtras";
 import { CtaTexture } from "../components/FinalCta";
+import { HeroOverlay } from "../components/HeroOverlay";
+import { ProductEmails } from "../components/ProductEmails";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { ScrollApplications } from "../components/ScrollApplications";
-import { ScrollProcess } from "../components/ScrollProcess";
 import { SectionLabel } from "../components/SectionLabel";
 import { productDetails, type ProductDetail, type ProductSlug } from "../data/productDetails";
 import { useLeadForm } from "../lib/leads";
@@ -21,7 +22,7 @@ const PRIMARY =
 const qualityPoints = [
   { title: "Feedstock checks", desc: "Incoming material is inspected and sorted before it enters the process." },
   { title: "Process control", desc: "Each stage is monitored, so results stay steady from batch to batch." },
-  { title: "In-house laboratory", desc: "Batches are tested in our own laboratory before dispatch." },
+  { title: "In-house testing", desc: "Batches are tested before dispatch." },
   { title: "Clear documentation", desc: "Ask us for the test reports and data sheets that apply to your order." },
 ];
 
@@ -120,8 +121,6 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
           </div>
         </div>
       </section>
-
-      <ScrollProcess label="HOW IT'S MADE" {...p.process} />
 
       {/* Benefits */}
       <section className="py-24 sm:py-32 bg-[#faf9fc] border-b border-[#240643]/10">
@@ -237,7 +236,7 @@ export function ProductDetailPage({ slug }: { slug: ProductSlug }) {
       )}
 
       <Faqs faqs={p.faqs} name={name} />
-      <Enquiry enquiry={p.enquiry} name={name} />
+      <Enquiry enquiry={p.enquiry} emails={p.emails} name={name} />
     </div>
   );
 }
@@ -246,9 +245,8 @@ function Hero({ p }: { p: ProductDetail }) {
   return (
     <section className="relative min-h-[90vh] flex items-center pt-32 pb-20 bg-[#120224] text-white overflow-hidden">
       <div className="absolute inset-0">
-        <img src={p.heroImage} alt="" className="w-full h-full object-cover opacity-30 scale-105 grayscale contrast-125" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#120224] via-[#120224]/90 to-[#120224]/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#120224] via-transparent to-[#120224]/80" />
+        <img src={p.heroImage} alt="" className="w-full h-full object-cover" />
+        <HeroOverlay />
       </div>
 
       <div className={`${WRAP} z-10 w-full`}>
@@ -407,7 +405,7 @@ function Faqs({ faqs, name }: { faqs: ProductDetail["faqs"]; name: string }) {
   );
 }
 
-function Enquiry({ enquiry, name }: { enquiry: ProductDetail["enquiry"]; name: string }) {
+function Enquiry({ enquiry, emails, name }: { enquiry: ProductDetail["enquiry"]; emails: string[]; name: string }) {
   const lead = useLeadForm(`${name} enquiry`);
   const [form, setForm] = useState({
     name: "",
@@ -433,6 +431,7 @@ function Enquiry({ enquiry, name }: { enquiry: ProductDetail["enquiry"]; name: s
             {enquiry.heading} <span className="block">{enquiry.accent}</span>
           </h2>
           <p className="mt-6 text-base sm:text-lg text-purple-100 leading-relaxed">{enquiry.text}</p>
+          <ProductEmails emails={emails} />
         </Reveal>
 
         <div className="lg:col-span-7 rounded-3xl bg-[#1b0533] border border-white/15 p-6 sm:p-10 shadow-2xl">
@@ -440,7 +439,7 @@ function Enquiry({ enquiry, name }: { enquiry: ProductDetail["enquiry"]; name: s
             <div role="status" className="py-12 text-center">
               <Check className="w-16 h-16 p-4 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300" />
               <h3 className="mt-4 text-2xl font-bold">Enquiry received</h3>
-              <p className="mt-3 text-base text-purple-200/80">Thank you. Our team will review your requirements and get in touch.</p>
+              <p className="mt-3 text-base text-purple-200/80">Thank you. Our team will review your enquiry and get back to you shortly.</p>
               <button
                 type="button"
                 onClick={() => {
