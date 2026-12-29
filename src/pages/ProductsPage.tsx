@@ -37,7 +37,7 @@ export function ProductsPage() {
       subtitle: "Oil recovery",
       desc: "The vapour is cooled and condensed into tyre pyrolysis oil. Gas that doesn't condense is used to heat the reactors.",
       highlight: "Process gas reused in the plant",
-      image: "/images/products/tpo-beaker.webp",
+      image: "/images/products/tyre-pyrolysis-oil.jpg",
     },
     {
       title: "Carbon & Steel",

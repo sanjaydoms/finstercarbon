@@ -48,7 +48,7 @@ export const productDetails = defineProducts({
     title: "Tyre Pyrolysis Oil",
     accent: "(TPO)",
     tagline: "Energy Recovered from Every Tyre.",
-    image: "/images/products/tpo-beaker.webp",
+    image: "/images/products/tyre-pyrolysis-oil.jpg",
     heroImage: "/images/products/tpo-tanker.webp",
     intro:
       "Tyre Pyrolysis Oil (TPO) is a high-energy liquid derived from the thermal decomposition of end-of-life tyres. It serves as a sustainable alternative to conventional oil, helping industries lower their environmental footprint.",
