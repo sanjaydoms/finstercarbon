@@ -1,25 +1,14 @@
-import { useState, useEffect } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Reveal, SectionRise, Wipe } from "../components/Reveal";
 import { ScrollProcess } from "../components/ScrollProcess";
 import { ScrollSpecs } from "../components/ScrollSpecs";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
+import { HeroVideoGrid } from "../components/HeroVideoGrid";
 import { ValueChain } from "../components/ValueChain";
 import { products } from "../data/siteContent";
 
 export function ProductsPage() {
-  const [activeHeroProduct, setActiveHeroProduct] = useState(0);
-
-  const heroProducts = [
-    { name: "Recovered Carbon Black (rCB)", image: "/images/products/rcb-granules.webp" },
-    { name: "Tyre Pyrolysis Oil (TPO)", image: "/images/products/tpo-tanker.webp" },
-    { name: "Crumb Rubber", image: "/images/products/crumb-rubber.jpg" },
-    { name: "Black Masterbatch", image: "/images/products/black-masterbatch.jpg" },
-    { name: "Recycled Pyrolysis Steel Wire", image: "/images/products/pyrolysis-steel-wire.webp" },
-    { name: "Steel Shots", image: "/images/products/steel-shots-closeup.webp" },
-  ];
-
   // The manufacturing process is described here once, for every product (client feedback, 28 December 2026).
   const processSteps = [
     {
@@ -65,14 +54,6 @@ export function ProductsPage() {
       image: "/images/plant/testing-and-dispatch.webp",
     },
   ];
-
-  // Auto-cycle through the products every 5 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveHeroProduct((prev) => (prev + 1) % heroProducts.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [heroProducts.length]);
 
   // TPO, Black Masterbatch and the steel products carry only the values the client confirmed (December 2026).
   const technicalSpecs: {
@@ -187,74 +168,9 @@ export function ProductsPage() {
   return (
     <div className="w-full bg-[#120224] text-white">
       {/* ============================================================== */}
-      {/* 01. HERO SECTION (Dynamic Product Image Switcher)             */}
+      {/* 01. HERO SECTION (photo and video grid)                       */}
       {/* ============================================================== */}
-      <section className="relative min-h-[78vh] lg:min-h-[88vh] flex flex-col justify-center overflow-hidden pt-28 pb-16">
-        {/* Dynamic product background images with smooth crossfade */}
-        {heroProducts.map((p, idx) => (
-          <img
-            key={p.name}
-            src={p.image}
-            alt={p.name}
-            className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ease-in-out ${idx === 0 ? "brightness-[2.2]" : ""} ${
-              activeHeroProduct === idx
-                ? "opacity-75 sm:opacity-90 scale-100"
-                : "opacity-0 scale-105 pointer-events-none"
-            }`}
-          />
-        ))}
-
-        {/* Directional contrast gradient: deep backing on left for immaculate text legibility, open on right for rich image visibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#120224]/95 via-[#120224]/60 to-[#120224]/20 pointer-events-none z-[1]" />
-        
-        {/* Top vignette */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120224]/90 to-transparent pointer-events-none z-[1]" />
-
-        {/* Deep, multi-stop bottom feathering that completely and organically blends the Hero into the Portfolio section */}
-        <div className="absolute inset-x-0 bottom-0 h-64 sm:h-80 lg:h-96 bg-gradient-to-t from-[#120224] via-[#120224]/90 to-transparent pointer-events-none z-[1]" />
-        <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-[#120224] pointer-events-none z-[1]" />
-
-        <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full my-auto">
-          <div className="max-w-3xl">
-            <Reveal>
-              <SectionLabel tone="light">ENGINEERED MATERIALS</SectionLabel>
-            </Reveal>
-
-            <Reveal delay={0.06}>
-              <h1 className="mt-5 text-[clamp(2.5rem,5.5vw,5rem)] font-extrabold tracking-tight text-white leading-[1.06]">
-                Materials That Move{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-[#c084fc]">
-                  Industries Forward.
-                </span>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <p className="mt-6 text-lg sm:text-xl leading-relaxed text-purple-200/80 max-w-2xl font-light">
-                From recovered carbon materials to industrial oil solutions, discover materials developed through resource recovery and manufacturing expertise.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.18}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#portfolio"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#7c3aed] px-8 py-4 text-sm font-semibold tracking-wide text-white hover:bg-[#6d28d9] transition-all duration-300 shadow-lg shadow-purple-600/30"
-                >
-                  <span>Explore Our Materials</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="#specs"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-sm font-semibold text-white/90 hover:bg-white/10 transition-colors"
-                >
-                  Technical Datasheets
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <HeroVideoGrid />
 
       {/* ============================================================== */}
       {/* 02. PRODUCT PORTFOLIO: ASYMMETRIC / FULL-WIDTH CARDS        */}

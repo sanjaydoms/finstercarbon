@@ -103,8 +103,7 @@ export function HeroVideoGrid() {
   return (
     <section
       ref={sectionRef}
-      id="top"
-      aria-label="Finster Carbon Hero"
+      aria-label="Our products"
       className="relative w-full h-[100svh] min-h-[680px] max-h-[1200px] overflow-hidden bg-black select-none flex flex-col justify-between"
     >
       {/* ========================================================================= */}
@@ -121,12 +120,12 @@ export function HeroVideoGrid() {
           ))}
         </div>
 
-        {/* Consolidated Single-Pass Cinematic Dark Overlay (Eliminates GPU Overdraw Lag) */}
+        {/* Light shading: strongest behind the centred text and the menu, so the pictures stay visible */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.85) 100%), linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 45%, rgba(0,0,0,0.85) 100%)",
+              "radial-gradient(ellipse 75% 55% at 50% 52%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.42) 50%, transparent 100%), linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.7) 10%, rgba(0,0,0,0.25) 28%, rgba(0,0,0,0.25) 100%)",
           }}
         />
       </div>
@@ -142,17 +141,17 @@ export function HeroVideoGrid() {
       <div className="relative z-20 flex-1 flex flex-col justify-center items-center text-center px-6 sm:px-10 lg:px-16 xl:px-20 mx-auto max-w-[1440px] w-full pb-14 sm:pb-16 lg:pb-20">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
           {/* H1 Headline */}
-          <h1 className="font-extrabold tracking-tight text-white leading-[1.06] text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem] text-center">
-            <LineRise delay={0.1}>Engineering a More</LineRise>{" "}
+          <h1 className="font-extrabold tracking-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] leading-[1.06] text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem] text-center">
+            <LineRise delay={0.1}>Materials That Move</LineRise>{" "}
             <LineRise delay={0.22}>
-              <span className="text-white/95">Circular Future.</span>
+              <span className="text-white/95">Industries Forward.</span>
             </LineRise>
           </h1>
 
           {/* Subheading */}
           <Reveal delay={0.4}>
-          <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-zinc-200/90 font-normal leading-relaxed max-w-2xl mx-auto text-center">
-            Building a future where industrial expertise and responsible resource management come together to create lasting value.
+          <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-white font-medium [text-shadow:0_1px_12px_rgba(0,0,0,0.8)] leading-relaxed max-w-2xl mx-auto text-center">
+            From recovered carbon materials to industrial oil solutions, discover materials developed through resource recovery and manufacturing expertise.
           </p>
           </Reveal>
 
@@ -161,19 +160,19 @@ export function HeroVideoGrid() {
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
             {/* Primary CTA */}
             <a
-              href="#circular-process"
+              href="#portfolio"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-[#120224] text-[15px] font-medium tracking-wide transition-all duration-300 hover:bg-[#a855f7] hover:text-white shadow-lg hover:shadow-xl active:scale-[0.98] group"
             >
-              <span>Discover Our Process</span>
+              <span>Explore Our Materials</span>
               <ArrowUpRight className="h-4 w-4 stroke-[2.25] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             {/* Secondary CTA */}
             <a
-              href="#/about"
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/20 hover:border-white/40 text-white text-[15px] font-medium tracking-wide transition-all duration-300 backdrop-blur-sm group active:scale-[0.98]"
+              href="#specs"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-black/35 hover:bg-black/50 border border-white/40 hover:border-white/70 text-white text-[15px] font-medium tracking-wide transition-all duration-300 backdrop-blur-sm group active:scale-[0.98]"
             >
-              <span>Explore Our Story</span>
+              <span>Technical Datasheets</span>
               <ArrowDown className="h-4 w-4 stroke-[2] transition-transform duration-200 group-hover:translate-y-0.5 text-zinc-300 group-hover:text-white" />
             </a>
           </div>
@@ -248,8 +247,6 @@ function VideoTileItem({
           className="w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-700 hover:scale-105"
         />
       )}
-      {/* Individual tile contrast shading */}
-      <div className="absolute inset-0 bg-black/20 pointer-events-none" />
     </div>
   );
 }

@@ -45,7 +45,7 @@ export const products: Product[] = [
     applications: "PETROCHEMICAL COMPLEXES / FURNACES / FOUNDRIES",
     description: "A high-energy pyrolysis oil from the decomposition of end-of-life tyres.",
     specs: ["Industrial Oil", "Feedstock"],
-    image: "/images/products/tpo-sample.webp",
+    image: "/images/products/tpo-beaker.webp",
     ctaLabel: "Explore TPO",
     href: "#/products/tpo"
   },

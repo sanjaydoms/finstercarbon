@@ -1,4 +1,4 @@
-import { HeroVideoGrid } from "../components/HeroVideoGrid";
+import { HomeHero } from "../components/HomeHero";
 import { About } from "../components/About";
 import { MaterialsIntro, Products } from "../components/Products";
 import { CircularProcess } from "../components/CircularProcess";
@@ -12,7 +12,7 @@ export function HomePage() {
   return (
     <>
       {/* 1. Hero Section */}
-      <HeroVideoGrid />
+      <HomeHero />
       {/* 2. About Us */}
       <About />
       {/* 2.5. Materials */}
