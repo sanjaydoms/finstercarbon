@@ -48,7 +48,7 @@ export function AboutPage() {
     {
       title: "Tyre Collection & Sorting",
       description: "Structured sourcing networks collecting and screening end-of-life tyres.",
-      image: "/images/infrastructure/tyre-pile.webp",
+      image: "/images/infrastructure/tyre-yard.webp",
     },
     {
       title: "Automated Processing Facilities",

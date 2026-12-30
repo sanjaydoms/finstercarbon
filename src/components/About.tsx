@@ -1,8 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
-import { CountUp, Reveal } from "./Reveal";
-import { ProductCircles } from "./ProductCircles";
+import { CountUp, Reveal, Wipe } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
-import { companyStats } from "../data/siteContent";
+import { images, companyStats } from "../data/siteContent";
 
 export function About() {
   return (
@@ -99,9 +98,45 @@ export function About() {
             </Reveal>
           </div>
 
-          {/* Right Column: the six products */}
-          <div className="lg:col-span-6">
-            <ProductCircles />
+          {/* Right Column: Custom Card in Original Reference Emblem Shape (Clean, No Violet Shades) */}
+          <div className="lg:col-span-6 flex items-center justify-center">
+            <Wipe delay={0.1} className="w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[440px]">
+              <div className="relative aspect-[777/1143] w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[440px] group select-none">
+                {/* 1. Pure, Clean Photo Masked into the Original Emblem Shape */}
+                <div
+                  className="relative w-full h-full overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]"
+                  style={{
+                    maskImage: "url('/images/finster-card-mask.png')",
+                    WebkitMaskImage: "url('/images/finster-card-mask.png')",
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
+                >
+                  <img
+                    src={images.about}
+                    alt="Pyrolysis reactor hall at the Finster Carbon plant"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+
+                {/* 2. Crisp Vector Stroke Outline of the Original Shape */}
+                <div
+                  className="absolute inset-0 pointer-events-none select-none transition-opacity duration-300 opacity-95 group-hover:opacity-100"
+                  style={{
+                    backgroundImage: "url('/images/finster-card-stroke.png')",
+                    backgroundSize: "contain",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "center",
+                  }}
+                  aria-hidden="true"
+                />
+
+              </div>
+            </Wipe>
           </div>
         </div>
       </div>

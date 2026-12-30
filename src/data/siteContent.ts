@@ -1,5 +1,6 @@
 export const images = {
   hero: "/images/engineering.jpg",
+  about: "/images/plant/reactor-hall.webp",
   sustainability: "/images/plant/solar-roof.webp",
   cta: "/images/plant/plant-exterior.webp"
 };
