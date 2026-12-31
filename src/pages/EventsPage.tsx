@@ -13,7 +13,7 @@ export function EventsPage() {
       {/* ============================================================== */}
       {/* 01. HERO SECTION                                               */}
       {/* ============================================================== */}
-      <section className="relative min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
+      <section className="relative min-h-[max(100svh,640px)] flex items-center justify-center overflow-hidden pt-28 pb-20">
         <EventsPhotoWall />
         <HeroOverlay />
 
