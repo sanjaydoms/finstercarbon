@@ -17,7 +17,7 @@ function Column({ title, green, className, children }: { title: string; green: b
 
 /** `green` matches the Sustainability page. */
 export function Footer({ green = false }: { green?: boolean }) {
-  const year = new Date().getFullYear();
+  const year = Math.max(2027, new Date().getFullYear());
   const icon = `mt-1 h-4 w-4 flex-shrink-0 ${green ? "text-emerald-300" : "text-[#c084fc]"}`;
 
   return (
@@ -86,13 +86,19 @@ export function Footer({ green = false }: { green?: boolean }) {
 
           <Column title="Contact" green={green} className="col-span-2 lg:col-span-5">
             <address className="mt-5 space-y-4 text-[15px] not-italic">
-              <a href={`mailto:${contactDetails.email}`} className={`flex w-fit gap-3 ${linkClass}`}>
-                <Mail className={icon} aria-hidden="true" />
-                {contactDetails.email}
-              </a>
+              {["bp@finstercarbon.com", contactDetails.email].map((email) => (
+                <a key={email} href={`mailto:${email}`} className={`flex w-fit gap-3 ${linkClass}`}>
+                  <Mail className={icon} aria-hidden="true" />
+                  {email}
+                </a>
+              ))}
               <a href={`tel:${contactDetails.phone.replace(/\s/g, "")}`} className={`flex w-fit gap-3 ${linkClass}`}>
                 <Phone className={icon} aria-hidden="true" />
                 {contactDetails.phone}
+              </a>
+              <a href={contactDetails.telephone.href} className={`flex w-fit gap-3 ${linkClass}`}>
+                <Phone className={icon} aria-hidden="true" />
+                {contactDetails.telephone.label}
               </a>
               {contactDetails.addresses.map((address) => (
                 <div key={address.title} className="flex gap-3 leading-relaxed text-white/75">
@@ -111,8 +117,14 @@ export function Footer({ green = false }: { green?: boolean }) {
           </Column>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-t border-white/10 py-7 text-sm text-white/65 lg:flex-row lg:items-center lg:justify-between">
           <p>© {year} Finster Carbon. All rights reserved.</p>
+          <p className="text-white/50">
+            Designed &amp; Developed by{" "}
+            <a href="https://www.domsglobal.co/" target="_blank" rel="noopener" className={linkClass}>
+              DOMS Global
+            </a>
+          </p>
           <div className="flex gap-6">
             <a href="#/privacy-policy" className={linkClass}>
               Privacy Policy

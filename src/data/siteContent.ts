@@ -133,6 +133,8 @@ export const footerLinks = [
 export const contactDetails = {
   email: "sales@finstercarbon.com",
   phone: "+91 99675 17738",
+  // One landline with three endings: 9532, 9500 and 9565
+  telephone: { label: "+91 22 40829532 / 00 / 65", href: "tel:+912240829532" },
   addresses: [
     {
       title: "Corporate Office",
