@@ -50,6 +50,12 @@ export default {
       letterSpacing: {
         tightest: "-0.045em",
       },
+      keyframes: {
+        "photo-row": { to: { transform: "translateX(-50%)" } },
+      },
+      animation: {
+        "photo-row": "photo-row 60s linear infinite",
+      },
     },
   },
 };

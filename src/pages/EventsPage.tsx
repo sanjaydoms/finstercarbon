@@ -2,8 +2,10 @@ import { ArrowUpRight, Calendar, MapPin } from "lucide-react";
 import { Reveal, Wipe } from "../components/Reveal";
 import { SectionLabel } from "../components/SectionLabel";
 import { FinalCta } from "../components/FinalCta";
+import { EventsPhotoWall } from "../components/EventsPhotoWall";
 import { HeroOverlay } from "../components/HeroOverlay";
 import { csrActivities } from "../data/csr";
+import { pastEvents } from "../data/events";
 
 export function EventsPage() {
   return (
@@ -12,11 +14,7 @@ export function EventsPage() {
       {/* 01. HERO SECTION                                               */}
       {/* ============================================================== */}
       <section className="relative min-h-[75vh] lg:min-h-[85vh] flex items-center justify-center overflow-hidden pt-28 pb-20">
-        <img
-          src="/images/events/plastindia-2026-team.webp"
-          alt="Finster Carbon display wall at Plastindia 2026"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        <EventsPhotoWall />
         <HeroOverlay />
 
         <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-12 w-full">
@@ -35,7 +33,7 @@ export function EventsPage() {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <p className="mt-6 text-lg sm:text-xl leading-relaxed text-purple-200/80 max-w-2xl font-light">
+              <p className="mt-6 text-lg sm:text-xl leading-relaxed text-white/90 max-w-2xl">
                 From industry exhibitions to global material conferences, we connect with the people shaping the future of resource recovery.
               </p>
             </Reveal>
@@ -106,6 +104,27 @@ export function EventsPage() {
               </h2>
             </Reveal>
           </div>
+
+          {pastEvents.map((event) => (
+            <div key={event.title} className="mt-10 rounded-3xl border border-[#240643]/10 bg-[#faf9fc] p-5 sm:p-10">
+              <Reveal>
+                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">{event.title}</h3>
+                {event.place && (
+                  <p className="mt-3 flex items-center gap-2 text-[15px] font-medium text-[#4b3e5e]">
+                    <MapPin className="w-4 h-4 text-[#7c3aed]" />
+                    {event.place}
+                  </p>
+                )}
+              </Reveal>
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                {event.images.map((image, i) => (
+                  <Wipe key={image.src} delay={0.1 * i} className={i === 0 && event.images.length % 2 ? "md:col-span-2" : ""}>
+                    <img src={image.src} alt={image.alt} width={1200} height={900} className={`${event.aspect ?? "aspect-[4/3]"} w-full rounded-2xl object-cover ${i === 0 && event.images.length % 2 ? "md:aspect-[2/1]" : ""}`} />
+                  </Wipe>
+                ))}
+              </div>
+            </div>
+          ))}
 
           <Reveal delay={0.1}>
             <div className="mt-10 rounded-3xl border border-[#240643]/10 bg-[#faf9fc] p-8 sm:p-10">
